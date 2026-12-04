@@ -230,6 +230,11 @@ button.opt:active:not(:disabled){background:var(--soft)}
 .sd .ax{position:relative;height:calc(var(--u)*1.6)}
 .sd .ax span{position:absolute;transform:translateX(-50%);font-size:calc(var(--u)*1.2);color:var(--sd-mute)}
 .sd .note{font-size:calc(var(--u)*1.15);color:var(--sd-mute);margin-top:auto}
+.sd .pic{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u)*27);gap:calc(var(--u)*4);padding-right:calc(var(--u)*3.6)}
+.sd .pic figure{margin:0;position:relative;border-radius:calc(var(--u)*.8);overflow:hidden;background:var(--sd-card)}
+.sd .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.sd .pic figcaption{position:absolute;right:0;bottom:0;font-size:calc(var(--u)*.75);color:#fff;background:rgba(0,0,0,.45);padding:2px 6px}
+.sd .pic .pts{font-size:calc(var(--u)*1.95)}
 .sd .pts{margin-top:calc(var(--u)*3.4);font-size:calc(var(--u)*2.15);line-height:1.4;padding-left:calc(var(--u)*2)}
 .sd .pts li{margin-bottom:calc(var(--u)*1.2)}
 .sd .steps{list-style:none;margin:calc(var(--u)*4) 0 0;padding:0;display:grid;gap:calc(var(--u)*2.4);counter-reset:st}
@@ -237,7 +242,7 @@ button.opt:active:not(:disabled){background:var(--soft)}
 .sd .steps li::before{content:counter(st);grid-row:span 2;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;background:var(--sd-card);display:grid;place-items:center;font-weight:700;font-size:calc(var(--u)*1.7)}
 .sd .steps b{font-size:calc(var(--u)*2.2)}.sd .steps span{font-size:calc(var(--u)*1.55);color:var(--sd-mute)}
 .sd .pg{position:absolute;right:calc(var(--u)*4.5);bottom:calc(var(--u)*1.6);font-size:calc(var(--u)*.9);color:#8c8279}
-@media(max-width:700px){.sd.flow{--u:8.5px;aspect-ratio:auto}.sd.flow .sd-in{position:relative;inset:auto;padding:22px 18px 30px}.sd.flow .c3,.sd.flow .c2{grid-template-columns:minmax(0,1fr)}.sd.flow ul{font-size:15px}.sd.flow .src,.sd.flow .note,.sd.flow .trk span,.sd.flow .ax span{font-size:12px}.sd.flow .tr{grid-template-columns:76px minmax(0,1fr)}.sd.flow .tr b{font-size:13px}.sd.flow .trk span{display:none}.sd.flow .hero{min-height:260px}.sd.flow .note{margin-top:14px}.sd.flow .pg{display:none}}
+@media(max-width:700px){.sd.flow .pic{grid-template-columns:minmax(0,1fr)}.sd.flow .pic figure{height:240px}.sd.flow{--u:8.5px;aspect-ratio:auto}.sd.flow .sd-in{position:relative;inset:auto;padding:22px 18px 30px}.sd.flow .c3,.sd.flow .c2{grid-template-columns:minmax(0,1fr)}.sd.flow ul{font-size:15px}.sd.flow .src,.sd.flow .note,.sd.flow .trk span,.sd.flow .ax span{font-size:12px}.sd.flow .tr{grid-template-columns:76px minmax(0,1fr)}.sd.flow .tr b{font-size:13px}.sd.flow .trk span{display:none}.sd.flow .hero{min-height:260px}.sd.flow .note{margin-top:14px}.sd.flow .pg{display:none}}
 .deckwrap{display:grid;gap:16px;justify-items:center;padding-top:8px}
 .deckwrap .frame{width:min(100%,calc((100vh - 210px) * 16 / 9))}
 .deckbar{display:flex;align-items:center;gap:12px}
@@ -647,43 +652,43 @@ function SLIDE_HTML(i,last){
 
 // Longer deck for "slides before each battle": one slide of plain bullet points per thinker.
 const DEEP={
- 1:[['Confucius','c. 551–479 BCE · The Analects, collected by his followers over more than 200 years',[
+ 1:[['Confucius','img/confucius.jpg',[
    'Confucius thought rulers should lead by moral example and ritual instead of harsh laws.',
    'If people are governed only by punishment, they try to avoid getting caught and feel no shame.',
    'Practicing ritual (li) builds good habits until people want to do what is right.',
    'The junzi, or gentleman, does the right thing even when no one rewards him for it.',
    'Traditions can change with the times, but he refused to drop rituals that still carried meaning.']],
-  ['Mozi','c. 470–391 BCE · The Mozi, written by his followers, the Mohists',[
+  ['Mozi','img/mozi.jpg',[
    'Mozi judged every policy by whether it benefits everyone.',
    'For him, benefit meant enough food, decent shelter and a growing population.',
    'He believed Heaven and the spirits watch rulers and reward or punish them.',
    'He opposed aggressive war. If stealing a chicken is wrong, invading a whole state is much worse.',
    'He criticized expensive music and lavish funerals because they used up what ordinary people needed.']],
-  ['Mengzi','c. 372–289 BCE · The Mengzi, also known as Mencius',[
+  ['Mengzi','img/mengzi.jpg',[
    'Mengzi believed human nature is good and that everyone is born with moral “sprouts.”',
    'Anyone who sees a child about to fall into a well feels alarm and compassion right away.',
    'The sprouts need patient care. A farmer from Song pulled on his crops to make them grow faster and killed them.',
    'People turn bad when their surroundings wear their goodness down, like Ox Mountain after it was cut and grazed bare.',
    'A ruler who abuses his people loses the right to rule, so overthrowing a tyrant like King Zhòu is justified.']]],
- 2:[['The Daodejing','c. 400–250 BCE · Traditionally credited to Laozi, but likely compiled by many authors over time',[
+ 2:[['The Daodejing','img/laozi.jpg',[
    'The Dao, or “the way,” can’t be fully described in words.',
    'The text recommends wuwei, which means acting without forcing or interfering.',
    'It praises softness and yielding (yin). Water is soft, yet it wears down stone.',
    'It says Heaven and Earth are not humane, meaning they treat all things impartially.',
    'Its ideal is a small state with few desires, where people have weapons but never need them.']],
-  ['Zhuangzi','c. 369–286 BCE · The Zhuangzi, a key Daoist text',[
+  ['Zhuangzi','img/zhuangzi.jpg',[
    'Zhuangzi argued that everyone’s perspective is limited, so we should hold our views loosely.',
    'A cicada laughs at a giant bird it can’t understand, and a mushroom that lives one morning never knows a month.',
    'Labels like right and wrong or useful and useless are standards people invent.',
    'In one story, two friends drill holes into Hundun to give him senses, and he dies. Trying to improve someone can harm them.',
    'Lady Li cried when she was taken from home, then came to love her new life. Zhuangzi suggests death might be the same.']]],
- 3:[['Xunzi','c. 310–235 BCE · The Xunzi',[
+ 3:[['Xunzi','img/xunzi.jpg',[
    'Xunzi said human nature is bad, meaning we are born with desires that lead to conflict if left alone.',
    'He still believed anyone can become good through study, ritual and steady effort.',
    'Education reshapes people the way steaming straightens warped wood or a whetstone sharpens metal.',
    'The ancient sages created rituals to set limits, so people’s desires match the resources available.',
    'Heaven follows its own constant patterns, so natural disasters are not punishments for bad rulers.']],
-  ['Han Feizi','c. 280–233 BCE · The Han Feizi, a Legalist text',[
+  ['Han Feizi','img/hanfei.jpg',[
    'Han Feizi told rulers to rely on clear laws and systems instead of trusting anyone’s virtue.',
    'Ministers look out for themselves, so a ruler should never trust them blindly.',
    'A ruler should hide his likes and dislikes, or ministers will pretend to share them to gain influence.',
@@ -693,7 +698,7 @@ function deepSlides(u,n,len,qn,first){
   const S=[],D=DEEP[u];
   if(first){S.push(SLIDE_HTML(0));S.push(SLIDE_HTML(1));
     S.push({dark:false,html:`<div class="sd-in"><h2>How the game works</h2><ol class="steps"><li><b>Answer on your phone</b><span>Questions come one after another for the whole battle.</span></li><li><b>Right answer: take a province</b><span>Wrong answer: your faction loses one.</span></li><li><b>A short review before each battle</b><span>Most provinces after the last battle wins the Mandate of Heaven.</span></li></ol></div>`})}
-  D.forEach(t=>S.push({dark:false,html:`<div class="sd-in"><h2>${t[0]}</h2><div class="src">${t[1]}</div><ul class="pts">${t[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}));
+  D.forEach(t=>S.push({dark:false,html:`<div class="sd-in pic"><div><h2>${t[0]}</h2><ul class="pts">${t[2].map(x=>`<li>${x}</li>`).join('')}</ul></div><figure><img src="${t[1]}" alt="" style="object-position:${({mengzi:'center 80%',mozi:'center',xunzi:'center',laozi:'center 60%'})[t[1].slice(4,-4)]||'top center'}">${t[1].includes('hanfei')?'<figcaption>Photo: Sabinowitz, CC BY-SA 4.0</figcaption>':''}</figure></div>`}));
   S.push({dark:true,html:`<div class="sd-in hero"><h2>Battle ${n}</h2><p>${LESSONS[u].short} · ${qn} questions · ${mmss(len)}<br>Answer on your phone.</p></div>`});
   return S;
 }
