@@ -672,14 +672,14 @@ const DEEP={
 function deepSlides(u,n,len,qn,first){
   const S=[],D=DEEP[u];
   if(first){S.push(SLIDE_HTML(0));S.push(SLIDE_HTML(1));
-    S.push({dark:false,html:`<div class="sd-in"><h2>How the game works</h2><ol class="steps"><li><b>Answer on your phone</b><span>Questions come one after another for the whole battle.</span></li><li><b>Right answer: take a province</b><span>Wrong answer: your faction loses one.</span></li><li><b>A short review before each battle</b><span>Most provinces after the last battle wins the Mandate of Heaven.</span></li></ol></div>`})}
+    S.push({dark:false,html:`<div class="sd-in"><h2>How the game works</h2><ol class="steps"><li><b>Answer on your phone</b><span>Questions come one after another for the whole battle.</span></li><li><b>Right answers win ground for your faction</b><span>The map follows each faction’s average score per player, so team size doesn’t matter. Wrong answers cost a little.</span></li><li><b>A short review before each battle</b><span>Most provinces after the last battle wins the Mandate of Heaven.</span></li></ol></div>`})}
   D.forEach(t=>S.push({dark:false,html:`<div class="sd-in pic"><div><h2>${t[0]}</h2><ul class="pts">${t[2].map(x=>`<li>${x}</li>`).join('')}</ul></div><figure><img src="${t[1]}" alt="" style="object-position:${({mengzi:'center 80%',mozi:'center',xunzi:'center',laozi:'center 60%'})[t[1].slice(4,-4)]||'top center'}">${t[1].includes('hanfei')?'<figcaption>Photo: Sabinowitz, CC BY-SA 4.0</figcaption>':''}</figure></div>`}));
   S.push({dark:true,html:`<div class="sd-in hero"><h2>Battle ${n}</h2><p>${LESSONS[u].short} · ${qn} questions · ${mmss(len)}<br>Answer on your phone.</p></div>`});
   return S;
 }
 function buildDeck(){
   if(H.sm==='between')return deepSlides(H.secs[H.si],H.si+1,H.len,H.qn[H.secs[H.si]],H.si===0);
-  const last=`<h2>Battle time</h2><p>Answer on your phone. Every right answer takes a province for your faction.<br>${H.secs.length} ${H.secs.length===1?'battle':'battles'} of ${mmss(H.len)} each.</p>`;
+  const last=`<h2>Battle time</h2><p>Answer on your phone. Right answers win ground for your faction.<br>${H.secs.length} ${H.secs.length===1?'battle':'battles'} of ${mmss(H.len)} each.</p>`;
   return Array.from({length:SLIDE_COUNT},(x,i)=>SLIDE_HTML(i,last));
 }
 
@@ -870,9 +870,9 @@ const leaderOf=own=>{const c=ST.slice(0,H.ns).map((s,k)=>count(own,k)),m=Math.ma
 const leadLine=ks=>ks.length===1?`${ST[ks[0]].name} is in the lead`:`${ks.map(k=>ST[k].name).join(' and ')} are tied for the lead`;
 // Players ranked by points, then right answers, then name. Phones get the same order in payload().top.
 const ranked=()=>Object.entries(H.board).map(([id,b])=>({id,n:b.n,s:b.s,v:b.p,c:b.c,w:b.w})).sort((a,b)=>b.v-a.v||b.c-a.c||a.n.localeCompare(b.n));
-// Factions ranked by provinces, then by their players' right answers. A tie on both shares the win.
+// Factions ranked by provinces, then average score per player, then right answers. A tie on all shares the win.
 function factionRank(own,ns,board){
-  const f=ST.slice(0,ns).map((s,k)=>({k,n:count(own,k),c:Object.values(board).filter(b=>b.s===k).reduce((a,b)=>a+b.c,0)}));
+  const st=strengths(board),f=ST.slice(0,ns).map((s,k)=>({k,n:count(own,k),c:Math.round(st[k])*1e6+Object.values(board).filter(b=>b.s===k).reduce((a,b)=>a+b.c,0)}));
   f.sort((a,b)=>b.n-a.n||b.c-a.c||a.k-b.k);
   return {order:f,wins:f.filter(x=>x.n===f[0].n&&x.c===f[0].c).map(x=>x.k),tied:f.filter(x=>x.n===f[0].n).map(x=>x.k)};
 }
@@ -906,15 +906,54 @@ function hostProcess(){
   Object.values(hostAll()).forEach(p=>{
     if(p.g!==H.g)return;
     let prev=H.seen[p.id]||{c:0,w:0,i:-1};if(p.c<prev.c||p.w<prev.w)prev={c:0,w:0,i:-1};
-    const dc=Math.min(5,p.c-prev.c),dw=Math.min(5,p.w-prev.w);
-    for(let k=0;k<dc;k++){const from=grow(H.own,H.caps,p.s);moved=true;if(from>=0&&from!==p.s)H.feed.unshift({t:`${p.n} of ${ST[p.s].name} seized a ${ST[from].name} province`,c:p.s})}
-    for(let k=0;k<dw;k++){lose(H.own,H.caps,p.s);moved=true}
+    const dc=p.c-prev.c,dw=p.w-prev.w;
     if(dw>0)H.streak[p.id]=0;else if(dc>0){const was=H.streak[p.id]||0,now=was+dc;H.streak[p.id]=now;const hit=[3,5,8,12,20].find(m=>was<m&&now>=m);if(hit)H.feed.unshift({t:`${p.n} of ${ST[p.s].name} is on a ${hit}-answer streak`,c:p.s})}
     if(p.l&&p.l.i!==prev.i&&Number.isInteger(p.l.q)&&Q[p.l.q]){const s=qs[p.l.q]||(qs[p.l.q]=[0,0]);s[p.l.k?0:1]++}
     H.seen[p.id]={c:p.c,w:p.w,i:p.l?p.l.i:prev.i};
     H.board[p.id]={n:p.n,s:p.s,c:p.c,w:p.w,p:p.p};
   });
+  if(settle(2))moved=true;
   H.feed=H.feed.slice(0,5);return moved;
+}
+// ---- Territory ----
+// The map follows each faction's average score per player (points minus 50 per wrong answer),
+// so a bigger faction can't win just by being bigger, and guessing costs ground.
+// Neutral land is claimed as the class answers correctly, at a pace that scales with class size.
+// Tiles move a couple at a time toward those targets, so the map stays readable with 40 players.
+const WRONG_COST=50;
+function strengths(board){const s=ST.slice(0,H.ns).map(()=>({t:0,n:0}));
+  Object.values(board).forEach(b=>{if(s[b.s]){s[b.s].t+=Math.max(0,(b.p||0)-WRONG_COST*(b.w||0));s[b.s].n++}});return s.map(x=>x.n?x.t/x.n:0)}
+function targets(){
+  const st=strengths(H.board),tot=st.reduce((a,b)=>a+b,0),bs=Object.values(H.board);
+  const right=bs.reduce((a,b)=>a+(b.c||0),0);
+  // Aim to fill the neutral land during the first battle: about one right answer per 10 s per player, half of them right.
+  const rate=Math.max(1,Math.round(bs.length*(H.len/1000/10)*.5/(TILES.length-H.ns)));
+  const land=Math.min(TILES.length,H.ns+Math.floor(right/rate))-H.ns;
+  if(!tot||land<=0)return st.map(()=>1);
+  const raw=st.map(v=>land*v/tot),base=raw.map(Math.floor);let left=land-base.reduce((a,b)=>a+b,0);
+  raw.map((v,k)=>[v-base[k],k]).sort((a,b)=>b[0]-a[0]).forEach(([f,k])=>{if(left>0){base[k]++;left--}});
+  return base.map(v=>v+1);
+}
+function take(own,caps,o,cnt,tg){ // o grows by one: a neutral neighbour first, else a border tile of a faction over its target
+  const mine=new Set(),adj=new Set();own.forEach((v,i)=>{if(v===o)mine.add(i)});
+  mine.forEach(i=>TILES[i].nb.forEach(j=>{if(!mine.has(j))adj.add(j)}));
+  const nbOwn=i=>TILES[i].nb.filter(j=>own[j]===o).length;
+  let c=[...adj].filter(j=>own[j]<0);
+  if(!c.length)c=[...adj].filter(j=>own[j]>=0&&!caps.includes(j)&&cnt[own[j]]>tg[own[j]]);
+  if(!c.length)return -2;
+  c.sort((a,b)=>nbOwn(b)-nbOwn(a)||Math.random()-.5);const from=own[c[0]];own[c[0]]=o;return from;
+}
+function settle(maxMoves){
+  const tg=targets();let moved=0;
+  for(let m=0;m<maxMoves;m++){
+    const cnt=ST.slice(0,H.ns).map((s,k)=>count(H.own,k));
+    const need=cnt.map((c,k)=>[tg[k]-c,k]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+    let ok=false;
+    for(const [,k] of need){const from=take(H.own,H.caps,k,cnt,tg);if(from===-2)continue;ok=true;moved++;
+      if(from>=0&&Date.now()-(H.capT||0)>2500){H.capT=Date.now();H.feed.unshift({t:`${ST[k].name} took a province from ${ST[from].name}`,c:k})}break}
+    if(!ok){const over=cnt.findIndex((c,k)=>c>tg[k]);if(over<0)break;lose(H.own,H.caps,over);moved++}
+  }
+  return moved;
 }
 // Outside battles, keep points in step with phones (answers that landed in the last instant of a battle).
 function syncBoard(){let ch=false;Object.values(hostAll()).forEach(p=>{const b=H.board[p.id];if(!b||p.g!==H.g)return;
@@ -930,7 +969,7 @@ function addBots(){
   H.bots=names.map((n,i)=>({id:'bot'+i,n:n+' (demo)',s:i%H.ns,c:0,w:0,p:0,st:0,acc:.45+Math.random()*.45,next:0,g:'',l:null}));renderHost();
 }
 function hostGo(ph){ // move the class to a phase
-  if(H.ph==='war'&&ph!=='war')hostProcess(); // count answers that came in since the last tick
+  if(H.ph==='war'&&ph!=='war'){hostProcess();settle(400)} // count late answers, then let the map catch up
   H.ph=ph;H.ce=0;
   if(ph==='war'){syncSeen();H.before=ST.slice(0,H.ns).map((s,k)=>count(H.own,k));H.bstart={};Object.entries(H.board).forEach(([id,b])=>H.bstart[id]=b.p);
     H.feed=[];H.endAt=Date.now()+H.len;H.bots.forEach(b=>b.next=Date.now()+2500+Math.random()*4000);sGong()}
@@ -1105,7 +1144,7 @@ function renderJoin(){
   const live=roomState!=='off';
   app.innerHTML=`<div class="phone"><div class="pbody">
    <div class="wordmark"><span class="glyph cn">命</span>Mandate of the Sages</div>
-   <div><h1>Join the war</h1><p class="mute" style="margin-top:8px;font-size:16px">After a quick review on the big screen come the battles. Every right answer on your phone takes a province for your faction on the big screen.</p></div>
+   <div><h1>Join the war</h1><p class="mute" style="margin-top:8px;font-size:16px">After a quick review on the big screen come the battles. Right answers on your phone win ground for your faction on the big screen.</p></div>
    ${live?`<form id="jf" class="pcard" style="display:grid;gap:18px"><div class="field"><label for="nick">Your name</label><input id="nick" maxlength="18" autocomplete="off" autocapitalize="words" value="${esc(P.dn??P.n)}" placeholder="First name"></div>
      <div class="field"><label>Pick a faction</label>
      <div class="pick">${ST.slice(0,ns).map((s,k)=>`<button type="button" style="--c:${s.hex}" aria-pressed="${P.s===k}" data-k="${k}"><span class="cn">${s.cn}</span><span><b>${s.name}</b><small data-cnt="${k}">${counts[k]} ${counts[k]===1?'player':'players'}</small></span></button>`).join('')}
@@ -1144,7 +1183,7 @@ function playTick(){
 function nextQ(){if(!P.deck.length)return;const qi=P.deck[P.di%P.deck.length];P.di++;if(P.di%P.deck.length===0)P.deck=shuffle(P.deck);P.cur={qi,ord:shuffle(Q[qi].opts.map((o,i)=>i))};P.pick=-1;renderPlayer()}
 function pickAns(oi){
   if(P.pick>=0||Date.now()>P.endAt)return;const q=Q[P.cur.qi];P.pick=oi;P.i++;
-  if(oi===q.ans){P.c++;P.bc++;P.streak++;const g=100+Math.min(100,20*(P.streak-1));P.p+=g;P.bp+=g;P.lockUntil=Date.now()+700;sGood()}
+  if(oi===q.ans){P.c++;P.bc++;P.streak++;const g=100+Math.min(100,20*(P.streak-1));P.p+=g;P.bp+=g;P.gain=g;P.lockUntil=Date.now()+700;sGood()}
   else{P.w++;P.bw++;P.streak=0;P.lockUntil=Date.now()+1500;P.missed.push(P.cur.qi);sBad()}
   saveP();pres();renderPlayer();
 }
@@ -1189,7 +1228,7 @@ function renderPlayer(){
     page(clock,`<div class="pcard"><div class="qmeta"><span class="glyph cn">${sg.cn}</span>${esc(sg.name)} · Battle ${d.si+1}</div>
       <div class="q">${esc(q.text)}</div>
       <div class="opts">${P.cur.ord.map((oi,pos)=>{let cls='opt';if(done){cls+=oi===q.ans?' right':oi===P.pick?' wrong':' dim'}return `<button class="${cls}" data-o="${oi}" ${done?'disabled':''}><span class="l">${'ABCD'[pos]}</span><span>${esc(q.opts[oi])}</span></button>`}).join('')}</div>
-      ${done?`<div class="verdict ${ok?'good':'badv'}"><b>${ok?`+1 province for ${st.name}`:`${st.name} loses a province`}</b></div>`:''}</div>
+      ${done?`<div class="verdict ${ok?'good':'badv'}"><b>${ok?`Right · +${P.gain||100} points${P.streak>1?' · '+P.streak+' in a row':''}`:`Wrong · ${st.name} loses a little ground`}</b></div>`:''}</div>
       ${done?`<button class="btn wide" id="nxt" ${Date.now()<P.lockUntil?'disabled':''}>Next question</button>`:''}`);
     app.querySelectorAll('button.opt').forEach(b=>b.onclick=()=>pickAns(+b.dataset.o));
     const nb=app.querySelector('#nxt');if(nb)nb.onclick=()=>{if(Date.now()>=P.lockUntil)nextQ()};return}
