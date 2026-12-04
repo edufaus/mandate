@@ -31,6 +31,7 @@ button{cursor:pointer}
 .btn.line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.wide{width:100%}
 .btn .k{font-weight:500;opacity:.7;font-size:13px;margin-left:8px}
+.link:disabled{opacity:.45;text-decoration:none}
 .link{background:none;border:0;padding:8px 2px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:15px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* host bar */
@@ -116,6 +117,15 @@ details.set summary{cursor:pointer;font-weight:500;color:var(--mute);font-size:1
 .confirm .btn{min-height:40px;padding:8px 16px;font-size:15px}
 .ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 /* final screens */
+.huss{font-family:Archivo;font-weight:800;font-size:clamp(28px,3.4vw,56px);letter-spacing:-.01em}
+.huss span{color:var(--acc)}
+.huss.go span{opacity:0;display:inline-block;animation:huss .35s cubic-bezier(.2,.9,.3,1.3) forwards}
+.huss.go span:nth-child(1){animation-delay:.5s}.huss.go span:nth-child(2){animation-delay:1s}.huss.go span:nth-child(3){animation-delay:1.5s}
+@keyframes huss{from{opacity:0;transform:translateY(12px) scale(.8)}to{opacity:1;transform:none}}
+.laugh{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.laugh span{position:absolute;bottom:-60px;font-size:var(--z);animation:lup var(--d) ease-out var(--w) forwards}
+@keyframes lup{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(calc(-100vh - 120px)) rotate(var(--r));opacity:.2}}
+.moved{background:var(--soft);font-size:17px}
 .final{min-height:calc(100vh - 110px);display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(18px,3vh,36px);padding:2vh 0}
 .final .kick{font-size:clamp(18px,1.6vw,26px);color:var(--mute);font-weight:600}
 .final .hero{font-family:Archivo;font-weight:900;font-size:clamp(64px,10vw,170px);line-height:.95;letter-spacing:-.03em;overflow-wrap:anywhere;max-width:100%;margin:6px 0 0}
@@ -844,12 +854,31 @@ function newHost(){
   ls.set(hostKey(),null);
   const caps=capitals(cfg.ns),bots=H?H.bots:[];
   const pl=planFor(cfg.mins,cfg.secs,cfg.sm);
-  H={g:Math.random().toString(36).slice(2,8),ph:'lobby',ns:cfg.ns,secs:cfg.secs.slice(),si:0,len:pl.len*1000,qn:pl.qn,sm:cfg.sm,endAt:0,own:TILES.map(()=>-1),caps,
+  const mv=H&&H.mv||{},bv=H&&H.bv||0;
+  H={mv,bv,g:Math.random().toString(36).slice(2,8),ph:'lobby',ns:cfg.ns,secs:cfg.secs.slice(),si:0,len:pl.len*1000,qn:pl.qn,sm:cfg.sm,endAt:0,own:TILES.map(()=>-1),caps,
      seen:{},board:{},qstat:{},feed:[],streak:{},bots,win:-1,wins:[],tied:[],before:[],bstart:{}};
   caps.forEach((c,k)=>H.own[c]=k);
   H.bots.forEach(b=>Object.assign(b,{c:0,w:0,p:0,st:0,l:null,g:'',s:b.s%H.ns}));
 }
-function hostAll(){const r=roster();H.bots.forEach(b=>r[b.id]=b);Object.values(r).forEach(p=>{if(p.j===false||p.s>=H.ns)delete r[p.id]});return r}
+// "Balance teams": even out faction sizes (differ by at most 1), moving people at random from the biggest factions.
+function balanceTeams(){
+  const ps=Object.values(hostAll()),ns=H.ns,groups=ST.slice(0,ns).map((s,k)=>ps.filter(p=>p.s===k));
+  const n=ps.length,base=Math.floor(n/ns),extra=n%ns,tgt=[];
+  groups.map((g,k)=>[g.length,Math.random(),k]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,,k],i)=>tgt[k]=base+(i<extra?1:0));
+  const pool=[];groups.forEach((g,k)=>{const sh=shuffle(g);while(sh.length>tgt[k])pool.push(sh.pop())});
+  H.mv=H.mv||{};groups.forEach((g,k)=>{let need=tgt[k]-g.length;while(need-->0&&pool.length){const p=pool.pop();const b=H.bots.find(x=>x.id===p.id);if(b)b.s=k;else H.mv[p.id]=k}});
+  send();renderHost();laugh();
+}
+const unbalanced=()=>{const ps=Object.values(hostAll()),c=ST.slice(0,H.ns).map((s,k)=>ps.filter(p=>p.s===k).length);return Math.max(...c)-Math.min(...c)>1};
+function laugh(){
+  const box=document.createElement('div');box.className='laugh';const E=['😂','🤣','😆','😹'];const n=RM()?0:36;
+  for(let i=0;i<n;i++){const e=document.createElement('span');e.textContent=E[i%E.length];
+    e.style.cssText=`left:${Math.random()*96}%;--z:${32+Math.random()*48}px;--d:${1.6+Math.random()*1.4}s;--w:${Math.random()*.7}s;--r:${Math.random()*80-40}deg`;box.appendChild(e)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3600);sGood();
+}
+function hostAll(){const r=roster();H.bots.forEach(b=>r[b.id]=b);
+  if(H.mv)Object.values(r).forEach(p=>{const k=H.mv[p.id];if(k==null)return;if(p.s===k)delete H.mv[p.id];else p.s=k}); // host moved them; their phone catches up
+  Object.values(r).forEach(p=>{if(p.j===false||p.s>=H.ns)delete r[p.id]});return r}
 const choosing=()=>Object.values(roster()).filter(p=>!p.j);
 const siteCount=()=>Object.keys(hostAll()).length+choosing().length; // joined plus still choosing
 const RNAMES=['Jade Crane','Bamboo Fox','Quiet River','Iron Lotus','Red Kite','Cloud Heron','Stone Tiger','Silver Carp','Pine Owl','Autumn Wolf','River Otter','Mountain Ox','Night Swallow','Golden Pheasant','Willow Hare','Thunder Ram','Misty Deer','Ember Crow','Snow Magpie','Plum Sparrow'];
@@ -896,7 +925,7 @@ const teamTotals=k=>Object.values(H.board).filter(b=>b.s===k).reduce((a,b)=>({c:
 function payload(){
   const tm=ST.slice(0,H.ns).map((s,k)=>[count(H.own,k),count(H.own,k)-(H.before[k]??count(H.own,k))]);
   const top=ranked().slice(0,5).map(b=>[b.n,b.v,b.s]);
-  return {v:3,g:H.g,ph:H.ph,ns:H.ns,secs:H.secs,si:H.si,rem:H.ph==='war'?Math.max(0,H.endAt-Date.now()):0,len:H.len,qn:H.qn,as:H.as||{},rv:H.rv?1:0,own:H.own.map(o=>o<0?'.':String(o)).join(''),tm,top,win:H.win,wn:H.wins||[],
+  return {v:3,g:H.g,ph:H.ph,ns:H.ns,secs:H.secs,si:H.si,rem:H.ph==='war'?Math.max(0,H.endAt-Date.now()):0,len:H.len,qn:H.qn,as:H.as||{},mv:H.mv||{},rv:H.rv?1:0,own:H.own.map(o=>o<0?'.':String(o)).join(''),tm,top,win:H.win,wn:H.wins||[],
     pod:(H.pod||[]).map(x=>[x.n,x.v,x.s,x.id,x.dr]),dr:H.draw?[H.draw.names.length,H.draw.v,H.draw.need]:null,pd:H.podDone?1:0};
 }
 function send(){if(room)room.emit('state',payload()).catch(()=>{})}
@@ -1051,10 +1080,10 @@ function playPodium(){
   if(!H||H.ph!=='end'||H.rv||H.podShown||!H.pod||!H.pod.length)return;
   H.podShown=1;hostSave();
   if(RM()){H.podDone=1;hostSave();send();return}
-  H.podAnim=1;let t=400;const at=(ms,f)=>podT.push(setTimeout(()=>{if(app.querySelector('.podium'))f()},ms));
+  H.podAnim=1;const HUSS=2000;let t=400+HUSS;const at=(ms,f)=>podT.push(setTimeout(()=>{if(app.querySelector('.podium'))f()},ms));
   const on=i=>{const el=app.querySelector('.slot[data-i="'+i+'"]');if(el)el.classList.add('on');if(i===0){confetti();sGood()}};
   const jar=app.querySelector('#jar');
-  if(H.draw&&jar){jar.classList.add('tumble');t=2400;
+  if(H.draw&&jar){podT.push(setTimeout(()=>jar.classList.add('tumble'),HUSS));t=2400+HUSS;
     [2,1,0].filter(i=>H.pod[i]&&H.pod[i].dr).forEach(i=>{at(t,()=>{const ch=jar.querySelector('.jn[data-id="'+CSS.escape(H.pod[i].id)+'"]');if(ch)ch.classList.add('out');on(i)});t+=850});
     at(t,()=>{jar.classList.remove('tumble');jar.classList.add('done')});t+=500}
   [2,1,0].filter(i=>H.pod[i]&&!H.pod[i].dr).forEach(i=>{at(t,()=>on(i));t+=800});
@@ -1074,7 +1103,7 @@ function finalHTML(){
     const jar=dr&&anim?`<div class="jar" id="jar">${dr.ids.map((id,i)=>{const r=k=>Math.floor(Math.random()*k);return `<span class="jn" data-id="${esc(id)}" style="left:${4+r(56)}%;top:${8+r(64)}%;--dx:${r(60)-30}px;--dy:${r(40)-20}px;--r:${r(40)-20}deg;--dl:-${r(400)}ms">${esc(dr.names[i])}</span>`}).join('')}</div>`:'';
     const slot=i=>{const x=pod[i];return `<div class="slot p${i+1}${anim?'':' on'}" data-i="${i}"><div class="who"><span class="pl">${PL[i]}</span><b>${esc(x.n)}</b><span>${ST[x.s].name} · ${x.v} pts${x.dr?' · drawn':''}</span></div><div class="ped">${i+1}</div></div>`};
     const order=[1,0,2].filter(i=>pod[i]);
-    return `<div class="final"><div class="kick">Top players</div>${dr?`<div class="jarbox">${tieLine}${jar}</div>`:''}
+    return `<div class="final"><div class="huss${anim?' go':''}">The top 3 is… <span>huss</span> <span>huss</span> <span>huss</span></div>${dr?`<div class="jarbox">${tieLine}${jar}</div>`:''}
       <div class="podium n${pod.length}${anim?' wait':''}">${order.map(slot).join('')}</div>
       <button class="btn acc" id="adv">Reveal the winning faction<span class="k">Enter</span></button></div>`;
   }
@@ -1101,7 +1130,7 @@ function renderHost(){
       <div class="onsite"><b>${onSite}</b> on the site <span>·</span> ${ps.length} joined${ch.length?` <span>·</span> ${ch.length} still choosing`:''}${ch.length?`<p class="mute">Anyone still choosing gets a random name or faction when you start, so nobody is left out.${ch.some(p=>p.n)?' Typing now: '+ch.filter(p=>p.n).map(p=>esc(p.n)).join(', ')+'.':''}</p>`:''}</div>
       <div class="roster">${ST.slice(0,H.ns).map((s,k)=>{const m=ps.filter(p=>p.s===k);return `<div class="frow"><span class="glyph cn" style="background:${s.hex}">${s.cn}</span><b>${s.name}</b><span class="num">${m.length}</span>${m.length?`<ul>${m.map(p=>`<li>${esc(p.n)}</li>`).join('')}</ul>`:''}</div>`}).join('')}</div>
       <div class="go"><button class="btn acc wide" id="adv" ${onSite?'':'disabled'}>Start the slides<span class="k">Enter</span></button>${settingsHTML()}
-      <div class="ctl">${H.bots.length?'<button class="link" id="nobots">Remove demo players</button>':'<button class="link" id="bots">Add 12 demo players</button>'}<button class="link" id="back">Exit host mode</button></div></div></div></div>`;
+      <div class="ctl"><button class="link" id="bal" ${unbalanced()?'':'disabled title="Teams are already even"'}>Balance teams 😂</button>${H.bots.length?'<button class="link" id="nobots">Remove demo players</button>':'<button class="link" id="bots">Add 12 demo players</button>'}<button class="link" id="back">Exit host mode</button></div></div></div></div>`;
   } else if(H.ph==='slides'){
     if(!H.dk)H.dk=buildDeck();const sl=H.dk[H.sl]||H.dk[0];
     body=`<div class="deckwrap"><div class="frame"><div class="sd${sl.dark?' dk':''}">${sl.html}</div></div>
@@ -1120,7 +1149,7 @@ function renderHost(){
   const setOpen=!!(app.querySelector('details.set')||{}).open;
   app.innerHTML=`<div class="wrap">${hostBar()}${body}</div>`;
   bindTop();{const d=app.querySelector('details.set');if(d&&setOpen)d.open=true}
-  if(H.ph==='lobby'){bindSettings();const b=app.querySelector('#bots');if(b)b.onclick=addBots;const nb=app.querySelector('#nobots');if(nb)nb.onclick=()=>{H.bots=[];renderHost()}}
+  if(H.ph==='lobby'){bindSettings();const bl=app.querySelector('#bal');if(bl)bl.onclick=balanceTeams;const b=app.querySelector('#bots');if(b)b.onclick=addBots;const nb=app.querySelector('#nobots');if(nb)nb.onclick=()=>{H.bots=[];renderHost()}}
   if(app.querySelector('#back'))app.querySelector('#back').onclick=()=>{role=null;ls.set(hostKey(),null);clearInterval(hostTimer);clearInterval(pulse);renderJoin()};
   if(H.ph==='war')updateWar(H.endAt-Date.now());
   const ag=app.querySelector('#again');if(ag)ag.onclick=()=>{newHost();send();renderHost()};
@@ -1195,6 +1224,7 @@ function localAdvance(){
 }
 function apply(d,force){
   const prev=P.hs;P.hs=d;
+  if(P.joined&&!P.local&&d.mv&&Number.isInteger(d.mv[P.id])&&d.mv[P.id]!==P.s&&d.mv[P.id]>=0&&d.mv[P.id]<d.ns){P.s=d.mv[P.id];P.moved=Date.now();saveP();pres();force=true}
   if(!P.joined&&!P.local&&d.ph!=='lobby'&&d.as&&Array.isArray(d.as[P.id])){const [n,k]=d.as[P.id];
     if(typeof n==='string'&&Number.isInteger(k)&&k>=0&&k<d.ns){P.n=n.slice(0,18);P.s=k;P.joined=true;role='player';saveP();pres();force=true}}
   if(!P.joined&&!P.local&&P.rj&&P.g===d.g&&P.n&&P.s>=0&&P.s<d.ns){P.joined=true;role='player';pres();force=true}
@@ -1213,7 +1243,7 @@ function renderPlayer(){
   const tilesStat=myTiles!=null?`<div class="stat"><b>${myTiles}</b><span>provinces</span></div>`:'';
   if(!d||d.ph==='lobby'){
     const mates=Object.values(roster()).filter(p=>p.j&&p.s===P.s).length;
-    page('',`<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">You're with ${st.name}</div>
+    page('',`${P.moved&&Date.now()-P.moved<20000?'<div class="pcard center moved">😂 The host balanced the teams and moved you.</div>':''}<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">You're with ${st.name}</div>
       <p class="mute" style="margin-top:8px">${mates} ${mates===1?'player':'players'} in your faction so far.<br>Watch the big screen. The review starts soon.</p></div>
       <div class="foot"><button class="link" id="chg">Change name or faction</button></div>`);
     app.querySelector('#chg').onclick=()=>{P.joined=false;saveP();renderJoin()};return}
