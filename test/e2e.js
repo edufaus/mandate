@@ -107,7 +107,7 @@ await sleep(2500);await play(4000);
 // force a tie: 2 clear leaders, 5 tied for 3rd (demo players)
 await host.evaluate(()=>{const H=gameState().H;H.bots.forEach((b,i)=>{b.next=1e15;b.g=H.g;b.p=i===0?7000:i===1?6000:i<7?5000:100;b.c=b.p/100|0})});
 await sleep(1500);
-await host.click('#endg');await sleep(300);await host.click('#endy');await sleep(1200);
+await host.click('#endg');await sleep(300);await host.click('#endy');await sleep(3200); // 2 s of "huss huss huss" first
 await host.screenshot({path:S+'draw-mid.png'});
 check(!!(await host.$('.jar.tumble')),'name jar is drawing');
 console.log(' tie line:',(await host.textContent('.jarbox .sub')).trim());
