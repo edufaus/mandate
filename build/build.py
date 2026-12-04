@@ -26,7 +26,7 @@ rep('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/
 rep("const JOIN_URL='https://claude.ai/artifact/15v7Ddkh1n3JysQ6vM5xuj';", "const JOIN_URL=MQ.joinUrl();")
 # lobby: show the code instead of the Claude sign-in note
 rep("""<div class="url">${esc(JOIN_URL.replace('https://',''))}</div><p class="mute" style="font-size:14px;margin-top:4px">Sign in to Claude on your phone first.</p>""",
-    """<div class="url">${esc(MQ.shortUrl())}</div><p class="mute" style="font-size:15px;margin-top:6px">No QR? Open the link and enter game code <b style="color:var(--text);font-size:20px;letter-spacing:.08em">${esc(MQ.code)}</b></p>""")
+    """<div class="url">${esc(MQ.shortUrl())}</div><div class="gcode">Game code <b>${esc(MQ.code)}</b></div>""")
 # join screen: code entry when no game code, connection message otherwise
 rep(""":`<div class="pcard"><b>The live game isn't available here.</b><p class="mute" style="margin-top:6px;font-size:15px">Everyone needs to be signed in to Claude and invited to this page. You can still practice on your own.</p></div>`}""",
     """:MQ.code?`<div class="pcard"><b>Connecting to game ${esc(MQ.code)}…</b><p class="mute" style="margin-top:6px;font-size:15px">${roomState==='off'?'Couldn\\'t reach the game server. Check your Wi‑Fi and reload, or practice on your own.':'One moment.'}</p></div>`
@@ -39,7 +39,7 @@ rep("""app.querySelector('#back').onclick=()=>{role=null;""", """app.querySelect
 # boot: hosts come back straight into host mode
 rep("""    },()=>{});
     if(!role)renderJoin();""", """    },()=>{});
-    if(MQ.host&&!role){role='host';newHost();send();renderHost();hostLoop()}else if(!role)renderJoin();""")
+    if(MQ.host&&!role){role='host';if(!resumeHost())newHost();send();renderHost();hostLoop()}else if(!role)renderJoin();""")
 rep("""  claude.use('room').then(r=>{clearTimeout(watchdog);""", """  if(MQ.host)app.innerHTML='<div class="phone"><div class="pbody"><div class="pcard">Starting game '+MQ.code+'…</div></div></div>';
   claude.use('room').then(r=>{clearTimeout(watchdog);""")
 s = s.rstrip() + '\n</body>\n</html>\n'

@@ -82,31 +82,75 @@ body[data-mode=player] .up{color:var(--ok)}body[data-mode=player] .dn{color:var(
 .clock.low{color:#ff7a5c}
 .burn{height:6px;background:var(--soft);border-radius:3px;margin-top:14px;overflow:hidden}.burn b{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform .25s linear}
 /* lobby */
-.lobby h1{font-size:clamp(48px,5vw,76px);font-weight:900}
-.joinrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin:22px 0}
-@media(max-width:700px){.joinrow{grid-template-columns:1fr}}
-.qr{width:min(300px,70vw);aspect-ratio:1;background:#fff;border-radius:18px;padding:14px}.qr svg{width:100%;height:100%;display:block}
-.steps3{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
-.steps3 li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;font-size:19px;counter-increment:s}
-.steps3 li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:Archivo;font-weight:800}
-.url{font-family:Archivo;font-weight:700;font-size:18px;color:var(--mute);overflow-wrap:anywhere;margin-top:16px}
-.facs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.fac{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;min-height:150px}
-.fac .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.fac .glyph{width:40px;height:40px;font-size:26px;background:var(--c)}
-.fac .hd b{font-family:Archivo;font-size:20px}
-.fac .hd .num{margin-left:auto;font-size:30px;font-weight:800}
-.fac ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)}
-details.set{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-details.set summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:15px}
-.set .lab{font-size:13px;color:var(--mute);margin:14px 0 6px}
+.lobby{display:grid;gap:clamp(28px,4vw,72px);align-items:start;padding-top:8px}
+@media(min-width:1000px){.lobby{grid-template-columns:auto minmax(0,1fr)}}
+.lobby h1{font-size:clamp(44px,4.4vw,68px);font-weight:900;margin-bottom:22px}
+.qr{width:min(400px,46vh,80vw);aspect-ratio:1;background:#fff;border-radius:16px;padding:16px}.qr svg{width:100%;height:100%;display:block}
+.url{font-family:Archivo;font-weight:700;font-size:20px;color:var(--mute);overflow-wrap:anywhere;margin-top:18px}
+.gcode{display:flex;align-items:baseline;gap:14px;margin-top:6px;color:var(--mute);font-size:16px}
+.gcode b{font-family:Archivo;font-weight:900;font-size:clamp(44px,4vw,64px);letter-spacing:.1em;color:var(--text);line-height:1}
+.steps3{margin:0 0 28px;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+.steps3 li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;font-size:18px;counter-increment:s}
+.steps3 li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line);font-family:Archivo;font-weight:800;font-size:15px;color:var(--mute)}
+.onsite{font-size:17px;margin:0 0 6px}.onsite b{font-family:Archivo;font-size:26px}.onsite span{color:var(--mute);margin:0 4px}.onsite p{font-size:14px;margin-top:4px}
+.roster{display:grid;margin-bottom:22px}
+.frow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.frow .glyph{width:26px;height:26px;font-size:17px;border-radius:6px}
+.frow b{font-family:Archivo;font-size:18px}
+.frow .num{font-size:22px;font-weight:800}
+.frow ul{grid-column:2/-1;list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px;color:var(--mute)}
+.lobby .side{max-width:680px}
+.lobby .go{display:grid;gap:14px}
+details.set{border-top:1px solid var(--line);padding:12px 0 0}
+details.set summary{cursor:pointer;font-weight:500;color:var(--mute);font-size:15px}
+.set .lab{font-size:13px;color:var(--mute);margin:16px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.onsite{font-size:17px;margin:-4px 0 14px}.onsite b{font-family:Archivo;font-size:22px}.onsite span{color:var(--mute);margin:0 4px}.onsite p{font-size:14px;margin-top:4px}
 .lead{font-size:17px;color:var(--mute);margin:0 0 16px}
-.mvp .mvpn{font-family:Archivo;font-weight:800;font-size:44px;line-height:1.05;margin:4px 0 6px;overflow-wrap:anywhere}
-.slide-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.slide-row{display:flex;align-items:center;gap:12px}
 .slide-row input{flex:1;accent-color:var(--text)}
-.slide-row output{font-family:Archivo;font-weight:700;min-width:56px;text-align:right}
+.slide-row output{font-family:Archivo;font-weight:700;min-width:64px;text-align:right}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+/* in-page confirm */
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px}
+.confirm span{margin-right:4px}
+.confirm .btn{min-height:40px;padding:8px 16px;font-size:15px}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* final screens */
+.final{min-height:calc(100vh - 110px);display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(18px,3vh,36px);padding:2vh 0}
+.final .kick{font-size:clamp(18px,1.6vw,26px);color:var(--mute);font-weight:600}
+.final .hero{font-family:Archivo;font-weight:900;font-size:clamp(64px,10vw,170px);line-height:.95;letter-spacing:-.03em;overflow-wrap:anywhere;max-width:100%;margin:6px 0 0}
+.final .sub{font-size:clamp(20px,2vw,32px);color:var(--mute);margin-top:14px}
+.final .sub b{color:var(--text)}
+.final .badge{width:clamp(72px,8vw,120px);height:clamp(72px,8vw,120px);font-size:clamp(46px,5.2vw,78px);border-radius:18px}
+.fcounts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px clamp(28px,4vw,64px)}
+.fcounts div{display:grid;justify-items:center;gap:6px;min-width:110px}
+.fcounts .glyph{width:34px;height:34px;font-size:22px;border-radius:8px}
+.fcounts .num{font-size:clamp(40px,4.4vw,72px);font-weight:900;line-height:1}
+.fcounts small{font-size:clamp(15px,1.2vw,19px);color:var(--mute)}
+.fcounts .won .num{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.final .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.map.small{max-width:640px;margin:0 auto}
+/* podium + name jar */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(12px,2vw,32px);width:min(100%,1180px)}
+.podium.n1{grid-template-columns:minmax(0,1fr);width:min(100%,520px)}.podium.n2{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,860px)}
+.slot{display:grid;gap:14px;align-content:end;min-width:0}
+.slot .who{display:grid;gap:4px;justify-items:center;transition:opacity .45s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+.slot .pl{font-size:clamp(16px,1.4vw,22px);color:var(--mute);font-weight:600}
+.slot b{font-family:Archivo;font-weight:900;font-size:clamp(28px,3.4vw,56px);line-height:1.02;letter-spacing:-.02em;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slot.p1 b{font-size:clamp(40px,5.4vw,92px)}
+.slot .who span{font-size:clamp(15px,1.3vw,21px);color:var(--mute)}
+.slot .ped{background:var(--soft);border-radius:14px 14px 0 0;display:grid;place-items:center;font-family:Archivo;font-weight:900;font-size:clamp(30px,3vw,52px);color:var(--mute)}
+.slot.p1 .ped{height:clamp(120px,18vh,190px);background:var(--line);color:var(--text)}.slot.p2 .ped{height:clamp(88px,13vh,140px)}.slot.p3 .ped{height:clamp(60px,9vh,96px)}
+.podium.wait .slot:not(.on) .who{opacity:0;transform:translateY(24px) scale(.96)}
+.jarbox{display:grid;gap:12px;justify-items:center;width:min(100%,640px)}
+.jar{position:relative;width:100%;height:clamp(150px,24vh,230px);border-radius:28px;box-shadow:inset 0 0 0 2px var(--line);background:var(--panel);overflow:hidden;transition:opacity .5s}
+.jar.done{opacity:0}
+.jn{position:absolute;max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:600;font-size:clamp(14px,1.2vw,18px);transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .55s}
+.jar.tumble .jn{animation:tumble .42s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes tumble{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+.jar .jn.out{animation:none;transform:translateY(-220%) scale(1.25);opacity:0}
+@media(prefers-reduced-motion:reduce){.jar.tumble .jn{animation:none}.slot .who,.jn{transition:none}}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .chip{border:0;background:var(--soft);border-radius:999px;padding:8px 13px;font-size:14px;min-height:38px;color:var(--text)}
 .chip[aria-pressed=true]{background:var(--text);color:var(--bg)}
 .chip small{opacity:.6}
@@ -131,10 +175,6 @@ details.set summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:1
 .hq .q{font-weight:600;font-size:17px;line-height:1.35}
 .hq .a{color:#4cc38a;font-weight:600;margin-top:8px}
 .hq .e{color:var(--mute);font-size:14px;margin-top:6px}
-.winner{border-radius:20px;padding:24px 26px;color:#fff;display:grid;gap:14px;justify-items:start}
-.winner .glyph{width:72px;height:72px;font-size:48px;background:rgba(0,0,0,.25)}
-.winner h1{font-size:clamp(30px,2.5vw,40px);font-weight:900}
-.winner p{opacity:.85;margin-top:6px;font-size:17px}
 .review{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:14px}
 /* ---------- player ---------- */
 .phone{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
@@ -683,13 +723,17 @@ document.getElementById('qbank').textContent.split('\n@').forEach(b=>{
 });
 const poolOf=u=>Q.map((q,i)=>i).filter(i=>SAGES[Q[i].sage].unit===u);
 // The bank lists the Quick Round (Kahoot short) questions first, so a short game uses the first CORE[u].
-const CORE={1:12,2:8,3:7},SHORT_MIN=13,LONG_MIN=25;
+const CORE={1:12,2:8,3:7},SHORT_MIN=13,LONG_MIN=25,MIN_MINS=8,MAX_MINS=40,MIN_BATTLE=45,MAX_BATTLE=480;
 // Turn "how long is the presentation" into battle length and questions per section.
+// Time budget (minutes): 1 for the lobby, the slides, then each battle plus about 1 for its recap.
+// Battles take whatever is left, in 15-second steps, between 45 sec and 8 min.
+// Questions per section grow from the Kahoot Quick Round set (13 min) to the full bank (25 min and up).
 function planFor(mins,secs,sm){
-  const n=secs.length,slides=sm==='between'?1.5+n*1.3:3,battle=Math.max(45,Math.min(300,Math.round(((mins-1-slides-n)*60/n)/15)*15));
+  const n=secs.length,slides=sm==='between'?1.5+n*1.3:3,raw=(mins-1-slides-n)*60/n;
+  const battle=Math.max(MIN_BATTLE,Math.min(MAX_BATTLE,Math.round(raw/15)*15));
   const f=Math.max(0,Math.min(1,(mins-SHORT_MIN)/(LONG_MIN-SHORT_MIN))),qn={};
   secs.forEach(u=>{const full=poolOf(u).length;qn[u]=Math.min(full,Math.round(CORE[u]+f*(full-CORE[u])))});
-  return {len:battle,qn,slides,total:Object.values(qn).reduce((a,b)=>a+b,0)};
+  return {len:battle,qn,slides,total:Object.values(qn).reduce((a,b)=>a+b,0),mins:1+slides+n*(battle/60+1),capped:raw>MAX_BATTLE+7};
 }
 const deckOf=(d,u)=>{const p=poolOf(u);return d.qn&&d.qn[u]?p.slice(0,d.qn[u]):p};
 
@@ -771,7 +815,7 @@ function trackHTML(secs,ph,si){
   return `<ol class="track">${items.map((x,i)=>`<li class="${i===ci?'on':i<ci?'done':''}"><span>${x[1]}</span></li>`).join('')}</ol>`;
 }
 function hostBar(){
-  return `<div class="bar"><div class="brand"><span class="glyph cn">命</span>Mandate of the Sages</div>${trackHTML(H.secs,H.ph,H.si)}<div class="meta"><span class="tag"><b id="pcount">${Object.keys(hostAll()).length}</b> players${room&&room.connected()?'':' · offline'}</span><button class="toggle" id="snd">Sound ${sound?'on':'off'}</button></div></div>`;
+  return `<div class="bar"><div class="brand"><span class="glyph cn">命</span>Mandate of the Sages</div>${trackHTML(H.secs,H.ph,H.si)}<div class="meta"><span class="tag"><b id="pcount">${siteCount()}</b> on the site${room&&room.connected()?'':' · offline'}</span><button class="toggle" id="snd">Sound ${sound?'on':'off'}</button></div></div>`;
 }
 function bindTop(){const b=app.querySelector('#snd');if(b)b.onclick=()=>{sound=!sound;ls.set('sages-sound',sound);b.textContent='Sound '+(sound?'on':'off')}}
 function band(right){const st=ST[P.s]||ST[0];return `<div class="band" style="--c:${st.hex}"><span class="glyph cn">${st.cn}</span><div class="who"><b>${esc(P.n)}</b><span>${st.name}</span></div>${right||''}</div>`}
@@ -779,8 +823,11 @@ function band(right){const st=ST[P.s]||ST[0];return `<div class="band" style="--
 // ---------- runtime ----------
 let room=null,canHost=false,roomState='connecting',role=null,H=null,hostTimer=null,pulse=null,playTimer=null;
 let cfg=Object.assign({ns:4,secs:[1,2,3],mins:SHORT_MIN,sm:'first'},ls.get('sages-cfg4')||{});
-let P=Object.assign({id:Math.random().toString(36).slice(2,10),n:'',s:-1},ls.get('sages-player')||{});
-Object.assign(P,{joined:false,hs:null,g:null,bk:null,deck:[],di:0,c:0,w:0,p:0,bc:0,bw:0,bp:0,streak:0,i:0,cur:null,pick:-1,lockUntil:0,missed:[],endAt:0,local:false});
+cfg.mins=Math.max(MIN_MINS,Math.min(MAX_MINS,Math.round(+cfg.mins)||SHORT_MIN));
+const SV=ls.get('sages-player')||{};
+let P=Object.assign({id:Math.random().toString(36).slice(2,10),n:'',s:-1},SV);
+// A reload keeps the game, score and "joined" flag; apply() rejoins automatically if the same game is still on.
+Object.assign(P,{joined:false,rj:SV.j===1,hs:null,g:typeof SV.g==='string'?SV.g:null,bk:null,deck:[],di:0,c:SV.c|0,w:SV.w|0,p:SV.p|0,bc:0,bw:0,bp:0,streak:0,i:SV.i|0,cur:null,pick:-1,lockUntil:0,missed:[],endAt:0,local:false});
 
 function roster(){
   const out={};if(!room)return out;
@@ -794,15 +841,17 @@ function roster(){
 
 // ================= HOST =================
 function newHost(){
+  ls.set(hostKey(),null);
   const caps=capitals(cfg.ns),bots=H?H.bots:[];
   const pl=planFor(cfg.mins,cfg.secs,cfg.sm);
   H={g:Math.random().toString(36).slice(2,8),ph:'lobby',ns:cfg.ns,secs:cfg.secs.slice(),si:0,len:pl.len*1000,qn:pl.qn,sm:cfg.sm,endAt:0,own:TILES.map(()=>-1),caps,
-     seen:{},board:{},qstat:{},feed:[],streak:{},bots,win:-1,before:[],bstart:{}};
+     seen:{},board:{},qstat:{},feed:[],streak:{},bots,win:-1,wins:[],tied:[],before:[],bstart:{}};
   caps.forEach((c,k)=>H.own[c]=k);
   H.bots.forEach(b=>Object.assign(b,{c:0,w:0,p:0,st:0,l:null,g:'',s:b.s%H.ns}));
 }
 function hostAll(){const r=roster();H.bots.forEach(b=>r[b.id]=b);Object.values(r).forEach(p=>{if(p.j===false||p.s>=H.ns)delete r[p.id]});return r}
 const choosing=()=>Object.values(roster()).filter(p=>!p.j);
+const siteCount=()=>Object.keys(hostAll()).length+choosing().length; // joined plus still choosing
 const RNAMES=['Jade Crane','Bamboo Fox','Quiet River','Iron Lotus','Red Kite','Cloud Heron','Stone Tiger','Silver Carp','Pine Owl','Autumn Wolf','River Otter','Mountain Ox','Night Swallow','Golden Pheasant','Willow Hare','Thunder Ram','Misty Deer','Ember Crow','Snow Magpie','Plum Sparrow'];
 // When the host starts, anyone still choosing gets the missing name and/or faction filled in.
 function assignChoosers(){
@@ -819,11 +868,36 @@ function assignChoosers(){
 }
 const leaderOf=own=>{const c=ST.slice(0,H.ns).map((s,k)=>count(own,k)),m=Math.max(...c);return c.map((v,k)=>v===m?k:-1).filter(k=>k>=0)};
 const leadLine=ks=>ks.length===1?`${ST[ks[0]].name} is in the lead`:`${ks.map(k=>ST[k].name).join(' and ')} are tied for the lead`;
+// Players ranked by points, then right answers, then name. Phones get the same order in payload().top.
+const ranked=()=>Object.entries(H.board).map(([id,b])=>({id,n:b.n,s:b.s,v:b.p,c:b.c,w:b.w})).sort((a,b)=>b.v-a.v||b.c-a.c||a.n.localeCompare(b.n));
+// Factions ranked by provinces, then by their players' right answers. A tie on both shares the win.
+function factionRank(own,ns,board){
+  const f=ST.slice(0,ns).map((s,k)=>({k,n:count(own,k),c:Object.values(board).filter(b=>b.s===k).reduce((a,b)=>a+b.c,0)}));
+  f.sort((a,b)=>b.n-a.n||b.c-a.c||a.k-b.k);
+  return {order:f,wins:f.filter(x=>x.n===f[0].n&&x.c===f[0].c).map(x=>x.k),tied:f.filter(x=>x.n===f[0].n).map(x=>x.k)};
+}
+// Top 3 by points. A group that fits on the podium goes straight on (in ranking order);
+// a tie that spills past the last spot is drawn at random, once. The first name drawn takes the lowest open place.
+function podiumOf(rows,rnd){
+  rnd=rnd||Math.random;const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const sc=rows.filter(r=>r.v>0),pod=[];let draw=null;
+  for(let i=0;i<sc.length&&pod.length<3;){const v=sc[i].v,g=sc.filter(r=>r.v===v);i+=g.length;
+    if(pod.length+g.length<=3)g.forEach(r=>pod.push(Object.assign({dr:0},r)));
+    else{const need=3-pod.length;sh(g).slice(0,need).forEach((r,k)=>pod[2-k]=Object.assign({dr:1},r));draw={v,need,names:g.map(r=>r.n),ids:g.map(r=>r.id)}}}
+  return {pod,draw};
+}
+function setPodium(){const r=podiumOf(ranked());H.pod=r.pod;H.draw=r.draw;H.podShown=0;H.podDone=0}
+// A host reload during the final screens comes back to the same results (no new draw).
+const hostKey=()=>'sages-host-'+((window.MQ&&MQ.code)||'');
+const hostSave=()=>ls.set(hostKey(),H&&H.ph==='end'?H:null);
+function resumeHost(){const h=ls.get(hostKey());if(!h||h.ph!=='end'||!Array.isArray(h.pod))return false;H=Object.assign(h,{podShown:1,podDone:1,podAnim:0,ce:0});return true}
+function setWinners(){const r=factionRank(H.own,H.ns,H.board);H.wins=r.wins;H.win=r.wins[0];H.tied=r.tied}
 const teamTotals=k=>Object.values(H.board).filter(b=>b.s===k).reduce((a,b)=>({c:a.c+b.c,w:a.w+b.w}),{c:0,w:0});
 function payload(){
   const tm=ST.slice(0,H.ns).map((s,k)=>[count(H.own,k),count(H.own,k)-(H.before[k]??count(H.own,k))]);
-  const top=Object.values(H.board).sort((a,b)=>b.p-a.p).slice(0,5).map(b=>[b.n,b.p,b.s]);
-  return {v:3,g:H.g,ph:H.ph,ns:H.ns,secs:H.secs,si:H.si,rem:H.ph==='war'?Math.max(0,H.endAt-Date.now()):0,len:H.len,qn:H.qn,as:H.as||{},rv:H.rv?1:0,own:H.own.map(o=>o<0?'.':String(o)).join(''),tm,top,win:H.win};
+  const top=ranked().slice(0,5).map(b=>[b.n,b.v,b.s]);
+  return {v:3,g:H.g,ph:H.ph,ns:H.ns,secs:H.secs,si:H.si,rem:H.ph==='war'?Math.max(0,H.endAt-Date.now()):0,len:H.len,qn:H.qn,as:H.as||{},rv:H.rv?1:0,own:H.own.map(o=>o<0?'.':String(o)).join(''),tm,top,win:H.win,wn:H.wins||[],
+    pod:(H.pod||[]).map(x=>[x.n,x.v,x.s,x.id,x.dr]),dr:H.draw?[H.draw.names.length,H.draw.v,H.draw.need]:null,pd:H.podDone?1:0};
 }
 function send(){if(room)room.emit('state',payload()).catch(()=>{})}
 function syncSeen(){Object.values(hostAll()).forEach(p=>{H.seen[p.id]={c:p.c,w:p.w,i:p.l?p.l.i:-1}})}
@@ -842,6 +916,9 @@ function hostProcess(){
   });
   H.feed=H.feed.slice(0,5);return moved;
 }
+// Outside battles, keep points in step with phones (answers that landed in the last instant of a battle).
+function syncBoard(){let ch=false;Object.values(hostAll()).forEach(p=>{const b=H.board[p.id];if(!b||p.g!==H.g)return;
+  if(p.p>b.p||p.c+p.w>b.c+b.w){Object.assign(b,{c:p.c,w:p.w,p:p.p});ch=true}});return ch}
 function botsTick(){
   if(!H||H.ph!=='war')return;const now=Date.now();
   H.bots.forEach(b=>{if(now<b.next)return;const d=deckOf(H,H.secs[H.si]),qi=d[(b.c+b.w)%d.length],ok=Math.random()<b.acc;
@@ -853,16 +930,18 @@ function addBots(){
   H.bots=names.map((n,i)=>({id:'bot'+i,n:n+' (demo)',s:i%H.ns,c:0,w:0,p:0,st:0,acc:.45+Math.random()*.45,next:0,g:'',l:null}));renderHost();
 }
 function hostGo(ph){ // move the class to a phase
-  H.ph=ph;
+  if(H.ph==='war'&&ph!=='war')hostProcess(); // count answers that came in since the last tick
+  H.ph=ph;H.ce=0;
   if(ph==='war'){syncSeen();H.before=ST.slice(0,H.ns).map((s,k)=>count(H.own,k));H.bstart={};Object.entries(H.board).forEach(([id,b])=>H.bstart[id]=b.p);
     H.feed=[];H.endAt=Date.now()+H.len;H.bots.forEach(b=>b.next=Date.now()+2500+Math.random()*4000);sGong()}
-  if(ph==='recap'){hostProcess();sGong()}
-  if(ph==='end'){H.rv=0;H.win=ST.slice(0,H.ns).map((s,k)=>k).sort((a,b)=>count(H.own,b)-count(H.own,a)||teamTotals(b).c-teamTotals(a).c)[0];sGong()}
+  if(ph==='recap')sGong();
+  if(ph==='end'){H.rv=0;syncBoard();setWinners();setPodium();sGong()}
+  hostSave();
   send();renderHost();
 }
 function hostAdvance(){
   if(H.ph==='lobby'){assignChoosers();H.sl=0;H.dk=buildDeck();hostGo('slides')}
-  else if(H.ph==='end'){if(!H.rv){H.rv=1;sGong();send();renderHost()}}
+  else if(H.ph==='end'){if(!H.rv){clearPodium();syncBoard();setWinners();H.rv=1;H.podDone=1;hostSave();sGong();send();renderHost()}}
   else if(H.ph==='slides'){if(H.sl<H.dk.length-1){H.sl++;renderHost()}else hostGo('war')}
   else if(H.ph==='war')hostGo('recap');
   else if(H.ph==='recap'){if(H.si+1<H.secs.length){H.si++;if(H.sm==='between'){H.sl=0;H.dk=buildDeck();hostGo('slides')}else hostGo('war')}else hostGo('end')}
@@ -871,7 +950,9 @@ function hostLoop(){
   clearInterval(hostTimer);clearInterval(pulse);
   pulse=setInterval(()=>{if(role==='host'&&H)send()},1500);
   hostTimer=setInterval(()=>{
-    if(role!=='host'||!H||H.ph!=='war')return;
+    if(role!=='host'||!H)return;
+    if(H.ph==='recap'||H.ph==='end'){if(syncBoard()){if(H.ph==='end'&&!H.rv)setWinners();if(!H.podAnim)renderHost()}return}
+    if(H.ph!=='war')return;
     botsTick();const moved=hostProcess(),left=H.endAt-Date.now();
     if(left<=0){hostGo('recap');return}
     if(moved)paintMap(app.querySelector('#hostmap'),H.own,H.caps,H.ns);
@@ -891,26 +972,26 @@ function updateWar(left){
   const sd=app.querySelector('#stand');if(sd)sd.innerHTML=standingsHTML(false);
   const fd=app.querySelector('#feed');if(fd)fd.innerHTML=H.feed.map(f=>`<li><span class="dot" style="background:${ST[f.c].hex}"></span>${esc(f.t)}</li>`).join('')||'<li class="mute">Armies are marching…</li>';
   const tp=app.querySelector('#topm');if(tp)tp.innerHTML=topList(Object.values(H.board).map(b=>({n:b.n,s:b.s,v:b.p})).sort((a,b)=>b.v-a.v),5);
-  const pc=app.querySelector('#pcount');if(pc)pc.textContent=Object.keys(hostAll()).length;
+  const pc=app.querySelector('#pcount');if(pc)pc.textContent=siteCount();
 }
 function qrSVG(){try{const q=qrcode(0,'M');q.addData(JOIN_URL);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){return ''}}
 function settingsHTML(){
-  const pl=planFor(cfg.mins,cfg.secs,cfg.sm),bl=pl.len<120?pl.len+' sec':(pl.len/60)+' min';
+  const pl=planFor(cfg.mins,cfg.secs,cfg.sm);
   return `<details class="set"><summary>Settings · ${cfg.mins} min presentation · ${cfg.ns} factions</summary>
    <div class="lab">How long is the presentation?</div>
-   <div class="chips" id="c-mode"><button class="chip" aria-pressed="${cfg.mins===SHORT_MIN}" data-v="${SHORT_MIN}">Short · ${SHORT_MIN} min</button><button class="chip" aria-pressed="${cfg.mins===LONG_MIN}" data-v="${LONG_MIN}">Long · ${LONG_MIN} min</button></div>
-   <div class="slide-row"><input type="range" id="c-min" min="8" max="30" step="1" value="${cfg.mins}" aria-label="Presentation minutes"><output id="o-min">${cfg.mins} min</output></div>
-   <p class="mute" id="o-plan" style="font-size:13px;margin-top:6px">${planLine(pl,cfg.secs)}</p>
+   <div class="slide-row"><input type="range" id="c-min" min="${MIN_MINS}" max="${MAX_MINS}" step="1" value="${cfg.mins}" aria-label="Presentation minutes"><output id="o-min">${cfg.mins} min</output></div>
+   <p id="o-plan" style="font-size:14px;margin-top:6px">${planLine(pl,cfg.secs)}</p>
+   <p class="hint">≈${SHORT_MIN} min matches the Kahoot Quick Round, ≈${LONG_MIN} min the full Kahoot</p>
    <div class="lab">Slides</div><div class="chips" id="c-sm"><button class="chip" aria-pressed="${cfg.sm!=='between'}" data-v="0">All at the start · 6 slides</button><button class="chip" aria-pressed="${cfg.sm==='between'}" data-v="1">Before each battle · longer</button></div>
    <div class="lab">Factions</div><div class="chips" id="c-ns">${[2,3,4,5,6].map(v=>`<button class="chip" aria-pressed="${cfg.ns===v}" data-v="${v}">${v}</button>`).join('')}</div>
    <div class="lab">Sections</div><div class="chips" id="c-sc">${[1,2,3].map(u=>`<button class="chip" aria-pressed="${cfg.secs.includes(u)}" data-v="${u}">${LESSONS[u].short}</button>`).join('')}</div></details>`;
 }
-function planLine(pl,secs){const bl=pl.len<120?pl.len+' sec':(pl.len%60?mmss(pl.len*1000):pl.len/60+' min');
-  return `${secs.length} ${secs.length===1?'battle':'battles'} of ${bl} · ${pl.total} questions (${secs.map(u=>pl.qn[u]).join(' / ')}) · about ${Math.round(1+pl.slides+secs.length*(pl.len/60+1))} min in all with slides and recaps`}
+function planLine(pl,secs){const bl=pl.len<60?pl.len+' sec':(pl.len%60?mmss(pl.len*1000):pl.len/60+' min');
+  return `${secs.length} ${secs.length===1?'battle':'battles'} × ${bl} · ${secs.map(u=>pl.qn[u]).join(' / ')} questions per section · about ${Math.round(pl.mins)} min in all${pl.capped?' (battles max out at '+MAX_BATTLE/60+' min)':''}`}
 function bindSettings(){
   const redo=()=>{ls.set('sages-cfg4',cfg);newHost();send();renderHost();const d=app.querySelector('details.set');if(d)d.open=true};
   const bind=(id,f)=>app.querySelectorAll('#'+id+' .chip').forEach(b=>b.onclick=()=>{f(+b.dataset.v);redo()});
-  bind('c-ns',v=>cfg.ns=v);bind('c-mode',v=>cfg.mins=v);bind('c-sm',v=>cfg.sm=v?'between':'first');
+  bind('c-ns',v=>cfg.ns=v);bind('c-sm',v=>cfg.sm=v?'between':'first');
   bind('c-sc',v=>{cfg.secs=cfg.secs.includes(v)?cfg.secs.filter(u=>u!==v):[...cfg.secs,v].sort();if(!cfg.secs.length)cfg.secs=[v]});
   const r=app.querySelector('#c-min');if(r){
     r.oninput=()=>{const m=+r.value;app.querySelector('#o-min').textContent=m+' min';app.querySelector('#o-plan').textContent=planLine(planFor(m,cfg.secs,cfg.sm),cfg.secs)};
@@ -918,59 +999,104 @@ function bindSettings(){
 }
 function hardOf(stats,min){return Object.entries(stats).filter(([q,s])=>s[0]+s[1]>=min).map(([q,s])=>({q:+q,acc:s[0]/(s[0]+s[1]),n:s[0]+s[1]})).sort((a,b)=>a.acc-b.acc)}
 const hqHTML=h=>{const q=Q[h.q];return `<div class="box hq"><h3>${esc(SAGES[q.sage].name)} · ${Math.round(h.acc*100)}% of ${h.n} answers right</h3><p class="q">${esc(q.text)}</p><p class="a">${esc(q.opts[q.ans])}</p></div>`};
+const RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+// Small canvas confetti, about 3 seconds.
+function confetti(){if(RM())return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
+  const W=c.width=innerWidth,Hh=c.height=innerHeight,x=c.getContext('2d'),cols=['#f3efe7','#d9432a','#b7801a','#2f4f8f','#2e7a58'],t0=performance.now();
+  const ps=Array.from({length:170},()=>({x:W/2+(Math.random()-.5)*W*.3,y:Hh*.35,vx:(Math.random()-.5)*16,vy:-6-Math.random()*12,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const f=now=>{const t=now-t0;x.clearRect(0,0,W,Hh);ps.forEach(p=>{p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-Math.max(0,t-2200)/900);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(t<3100)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
+// Podium reveal: name-jar draw for open spots (lowest place first), then the rest 3rd → 1st, confetti on 1st. Plays once.
+let podT=[];function clearPodium(){podT.forEach(clearTimeout);podT=[];H.podAnim=0}
+function playPodium(){
+  if(!H||H.ph!=='end'||H.rv||H.podShown||!H.pod||!H.pod.length)return;
+  H.podShown=1;hostSave();
+  if(RM()){H.podDone=1;hostSave();send();return}
+  H.podAnim=1;let t=400;const at=(ms,f)=>podT.push(setTimeout(()=>{if(app.querySelector('.podium'))f()},ms));
+  const on=i=>{const el=app.querySelector('.slot[data-i="'+i+'"]');if(el)el.classList.add('on');if(i===0){confetti();sGood()}};
+  const jar=app.querySelector('#jar');
+  if(H.draw&&jar){jar.classList.add('tumble');t=2400;
+    [2,1,0].filter(i=>H.pod[i]&&H.pod[i].dr).forEach(i=>{at(t,()=>{const ch=jar.querySelector('.jn[data-id="'+CSS.escape(H.pod[i].id)+'"]');if(ch)ch.classList.add('out');on(i)});t+=850});
+    at(t,()=>{jar.classList.remove('tumble');jar.classList.add('done')});t+=500}
+  [2,1,0].filter(i=>H.pod[i]&&!H.pod[i].dr).forEach(i=>{at(t,()=>on(i));t+=800});
+  at(t,()=>{H.podAnim=0;H.podDone=1;hostSave();send();const tl=app.querySelector('.jarbox .sub');if(tl&&H.draw)tl.innerHTML=`${H.draw.names.length} players tied with <b>${H.draw.v}</b> points. ${H.draw.need===1?'One was drawn':H.draw.need+' were drawn'} at random.`});
+}
+// "End game" link, then a small in-page confirm. Shown during slides, battles and recaps.
+const endCtl=()=>H.ce?`<div class="confirm" role="group" aria-label="End the game"><span>End the game now and show the final results?</span><button class="btn acc" id="endy">End game</button><button class="btn line" id="endn">Keep playing</button></div>`:`<button class="link" id="endg">End game</button>`;
+function finalHTML(){
+  const lead=ranked(),mvp=lead[0],pct=x=>x.c+x.w?' ('+Math.round(100*x.c/(x.c+x.w))+'%)':'';
+  const all={};Object.values(H.qstat).forEach(qs=>Object.entries(qs).forEach(([q,s])=>{const a=all[q]||(all[q]=[0,0]);a[0]+=s[0];a[1]+=s[1]}));
+  const hard=hardOf(all,2).filter(h=>h.acc<.75).slice(0,4);
+  const nb=H.secs.length,bt=`${nb} ${nb===1?'battle':'battles'}`;
+  if(!H.rv){
+    const pod=H.pod||[],dr=H.draw,PL=['1st','2nd','3rd'],anim=!H.podShown&&!RM();
+    if(!pod.length)return `<div class="final"><div><div class="kick">Top players</div><div class="hero">Nobody scored</div><p class="sub">No right answers this game.</p></div><button class="btn acc" id="adv">Reveal the winning faction<span class="k">Enter</span></button></div>`;
+    const tieLine=dr?`<p class="sub" style="margin:0">${dr.names.length} players tied with <b>${dr.v}</b> points. ${H.podDone?(dr.need===1?'One was drawn':dr.need+' were drawn')+' at random.':'Drawing '+dr.need+'.'}</p>`:'';
+    const jar=dr&&anim?`<div class="jar" id="jar">${dr.ids.map((id,i)=>{const r=k=>Math.floor(Math.random()*k);return `<span class="jn" data-id="${esc(id)}" style="left:${4+r(56)}%;top:${8+r(64)}%;--dx:${r(60)-30}px;--dy:${r(40)-20}px;--r:${r(40)-20}deg;--dl:-${r(400)}ms">${esc(dr.names[i])}</span>`}).join('')}</div>`:'';
+    const slot=i=>{const x=pod[i];return `<div class="slot p${i+1}${anim?'':' on'}" data-i="${i}"><div class="who"><span class="pl">${PL[i]}</span><b>${esc(x.n)}</b><span>${ST[x.s].name} · ${x.v} pts${x.dr?' · drawn':''}</span></div><div class="ped">${i+1}</div></div>`};
+    const order=[1,0,2].filter(i=>pod[i]);
+    return `<div class="final"><div class="kick">Top players</div>${dr?`<div class="jarbox">${tieLine}${jar}</div>`:''}
+      <div class="podium n${pod.length}${anim?' wait':''}">${order.map(slot).join('')}</div>
+      <button class="btn acc" id="adv">Reveal the winning faction<span class="k">Enter</span></button></div>`;
+  }
+  const r=factionRank(H.own,H.ns,H.board),ws=(H.wins||[H.win]).map(k=>ST[k]),others=(H.tied||[]).filter(k=>!H.wins.includes(k));
+  return `<div class="final"><div>
+      <div>${ws.map(w=>`<span class="glyph cn badge" style="background:${w.hex}">${w.cn}</span>`).join(' ')}</div>
+      <div class="hero">${ws.map(w=>w.name).join(' &amp; ')}</div>
+      <p class="sub">${ws.length>1?'share':'wins'} the Mandate of Heaven · <b>${count(H.own,H.win)}</b> of ${TILES.length} provinces${ws.length>1?' each':''} after ${bt}</p>
+      ${ws.length>1?'<p class="hint">Tied on provinces and on right answers.</p>':others.length?`<p class="hint">Tied with ${others.map(k=>ST[k].name).join(' and ')} on provinces; more right answers decided it.</p>`:''}</div>
+    <div class="fcounts">${r.order.map(x=>`<div class="${H.wins.includes(x.k)?'won':''}"><span class="glyph cn" style="background:${ST[x.k].hex}">${ST[x.k].cn}</span><span class="num">${x.n}</span><small>${ST[x.k].name} · ${x.c} right</small></div>`).join('')}</div>
+    ${mvp?`<p class="sub" style="margin:0">Top player: <b>${esc(mvp.n)}</b> · ${ST[mvp.s].name} · ${mvp.v} points</p>`:''}
+    <div class="acts"><button class="btn acc" id="again">New game with the same players</button><button class="btn line" id="back">Exit host mode</button></div></div>
+    <div class="map small" id="hostmap">${mapSVG(H.own,H.caps,H.ns,'Final territory map')}</div>
+    ${hard.length?`<h2 style="font-size:30px;margin:34px 0 0">Worth one more look</h2><div class="review">${hard.map(hqHTML).join('')}</div>`:''}`;
+}
 function renderHost(){
   document.body.dataset.mode='host';
   const map=`<div class="map" id="hostmap">${mapSVG(H.own,H.caps,H.ns,'Territory map')}</div>`;
   let body='';
   if(H.ph==='lobby'){
     const ps=Object.values(hostAll()),ch=choosing(),onSite=ps.length+ch.length;
-    body=`<div class="stage"><div class="lobby"><h1>Join the war</h1>
-      <div class="joinrow"><div class="qr">${qrSVG()}</div><div><ol class="steps3"><li>Scan the code with your phone camera</li><li>Type your name, then pick a faction or tap Random</li><li>Watch this screen: a quick review, then three battles</li></ol><div class="url">${esc(JOIN_URL.replace('https://',''))}</div><p class="mute" style="font-size:14px;margin-top:4px">Sign in to Claude on your phone first.</p></div></div>
+    body=`<div class="lobby"><div><h1>Join the war</h1><div class="qr">${qrSVG()}</div><div class="url">${esc(JOIN_URL.replace('https://',''))}</div><p class="mute" style="font-size:14px;margin-top:4px">Sign in to Claude on your phone first.</p></div>
+     <div class="side"><ol class="steps3"><li>Scan the code with your phone camera</li><li>Type your name, then pick a faction or tap Random</li><li>Watch this screen: a quick review, then the battles</li></ol>
       <div class="onsite"><b>${onSite}</b> on the site <span>·</span> ${ps.length} joined${ch.length?` <span>·</span> ${ch.length} still choosing`:''}${ch.length?`<p class="mute">Anyone still choosing gets a random name or faction when you start, so nobody is left out.${ch.some(p=>p.n)?' Typing now: '+ch.filter(p=>p.n).map(p=>esc(p.n)).join(', ')+'.':''}</p>`:''}</div>
-      <div class="facs">${ST.slice(0,H.ns).map((s,k)=>{const m=ps.filter(p=>p.s===k);return `<div class="fac" style="--c:${s.hex}"><div class="hd"><span class="glyph cn">${s.cn}</span><b>${s.name}</b><span class="num">${m.length}</span></div><ul>${m.map(p=>`<li>${esc(p.n)}</li>`).join('')||'<li>Waiting for players</li>'}</ul></div>`}).join('')}</div></div>
-     <div class="rail">${map}<button class="btn acc wide" id="adv" ${onSite?'':'disabled'}>Start the slides<span class="k">Enter</span></button>${settingsHTML()}
-      <div style="display:flex;justify-content:space-between;gap:12px">${H.bots.length?'<button class="link" id="nobots">Remove demo players</button>':'<button class="link" id="bots">Add 12 demo players</button>'}<button class="link" id="back">Exit host mode</button></div></div></div>`;
+      <div class="roster">${ST.slice(0,H.ns).map((s,k)=>{const m=ps.filter(p=>p.s===k);return `<div class="frow"><span class="glyph cn" style="background:${s.hex}">${s.cn}</span><b>${s.name}</b><span class="num">${m.length}</span>${m.length?`<ul>${m.map(p=>`<li>${esc(p.n)}</li>`).join('')}</ul>`:''}</div>`}).join('')}</div>
+      <div class="go"><button class="btn acc wide" id="adv" ${onSite?'':'disabled'}>Start the slides<span class="k">Enter</span></button>${settingsHTML()}
+      <div class="ctl">${H.bots.length?'<button class="link" id="nobots">Remove demo players</button>':'<button class="link" id="bots">Add 12 demo players</button>'}<button class="link" id="back">Exit host mode</button></div></div></div></div>`;
   } else if(H.ph==='slides'){
     if(!H.dk)H.dk=buildDeck();const sl=H.dk[H.sl]||H.dk[0];
     body=`<div class="deckwrap"><div class="frame"><div class="sd${sl.dark?' dk':''}">${sl.html}</div></div>
-      <div class="deckbar"><button class="btn line" id="sback" ${H.sl?'':'disabled'}>← Back</button><span class="count">${H.sl+1} / ${H.dk.length}</span><button class="btn acc" id="adv">${H.sl<H.dk.length-1?'Next':'Start Battle '+(H.si+1)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
+      <div class="deckbar"><button class="btn line" id="sback" ${H.sl?'':'disabled'}>← Back</button><span class="count">${H.sl+1} / ${H.dk.length}</span><button class="btn acc" id="adv">${H.sl<H.dk.length-1?'Next':'Start Battle '+(H.si+1)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div>${endCtl()}</div>`;
   } else if(H.ph==='war'){
     body=`<div class="stage">${map}<div class="rail"><div class="box"><h3>Battle ${H.si+1} · ${esc(LESSONS[H.secs[H.si]].short)}</h3><div class="clock" id="clock">${mmss(H.endAt-Date.now())}</div><div class="burn"><b></b></div></div>
       <div class="box"><div class="rows" id="stand"></div></div><div class="box"><h3>Battle reports</h3><ul class="list feed" id="feed"></ul></div><div class="box"><h3>Top players</h3><ol class="list" id="topm"></ol></div>
-      <button class="link" id="adv">End this battle early</button></div></div>`;
+      <div class="ctl"><button class="link" id="adv">End this battle early</button>${endCtl()}</div></div></div>`;
   } else if(H.ph==='recap'){
-    const gained=Object.entries(H.board).map(([id,b])=>({n:b.n,s:b.s,v:b.p-(H.bstart[id]||0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+    const gained=Object.entries(H.board).map(([id,b])=>({n:b.n,s:b.s,v:b.p-(H.bstart[id]||0),c:b.c})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v||b.c-a.c||a.n.localeCompare(b.n));
     const hard=hardOf(H.qstat[H.si]||{},2)[0],last=H.si+1>=H.secs.length;
     body=`<div class="stage">${map}<div class="rail"><div class="box"><h2 style="font-size:30px;margin-bottom:4px">Battle ${H.si+1} results</h2><p class="lead">${last?'That was the final battle. Top player and winning faction are next.':leadLine(leaderOf(H.own))+' after '+(H.si+1)+' of '+H.secs.length+' battles.'}</p><div class="rows">${standingsHTML(true)}</div></div>
       <div class="box"><h3>Best this battle</h3><ol class="list">${topList(gained,3)}</ol></div>${hard?hqHTML(hard):''}
-      <button class="btn acc wide" id="adv">${last?'Reveal the top player':H.sm==='between'?'Review for Battle '+(H.si+2):'Start Battle '+(H.si+2)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
-  } else {
-    const w=ST[H.win],lead=Object.values(H.board).map(b=>({n:b.n,s:b.s,v:b.p,c:b.c,w:b.w})).sort((a,b)=>b.v-a.v),mvp=lead[0];
-    const all={};Object.values(H.qstat).forEach(qs=>Object.entries(qs).forEach(([q,s])=>{const a=all[q]||(all[q]=[0,0]);a[0]+=s[0];a[1]+=s[1]}));
-    const hard=hardOf(all,2).filter(h=>h.acc<.75).slice(0,4);
-    const mvpBox=mvp?`<div class="box mvp"><h3>Top player</h3><div class="mvpn">${esc(mvp.n)}</div><p class="mute">${ST[mvp.s].name} · ${mvp.v} points · ${mvp.c} right${mvp.c+mvp.w?' ('+Math.round(100*mvp.c/(mvp.c+mvp.w))+'%)':''}</p></div>`:'';
-    body=!H.rv?`<div class="stage">${map}<div class="rail">${mvpBox}<div class="box"><h3>Top players</h3><ol class="list">${topList(lead,5)}</ol></div>
-      <button class="btn acc wide" id="adv">Reveal the winning faction<span class="k">Enter</span></button></div></div>`
-    :`<div class="stage">${map}<div class="rail"><div class="winner" style="background:${w.hex}"><span class="glyph cn">${w.cn}</span><div><h1>${w.name} wins the Mandate of Heaven</h1><p>${count(H.own,H.win)} of ${TILES.length} provinces after ${H.secs.length} ${H.secs.length===1?'battle':'battles'}</p></div></div>
-      <div class="box"><div class="rows">${standingsHTML(false)}</div></div>${mvp?`<div class="box"><h3>Top player</h3><p style="font-size:18px"><b>${esc(mvp.n)}</b> <span class="mute">· ${ST[mvp.s].name} · ${mvp.v} points</span></p></div>`:''}
-      <button class="btn line wide" id="again">New game with the same players</button></div></div>
-      ${hard.length?`<h2 style="font-size:30px;margin:34px 0 0">Worth one more look</h2><div class="review">${hard.map(hqHTML).join('')}</div>`:''}`;
-  }
+      <button class="btn acc wide" id="adv">${last?'Reveal the top player':H.sm==='between'?'Review for Battle '+(H.si+2):'Start Battle '+(H.si+2)+' · '+mmss(H.len)}<span class="k">Enter</span></button>${last?'':endCtl()}</div></div>`;
+  } else body=finalHTML();
   const setOpen=!!(app.querySelector('details.set')||{}).open;
   app.innerHTML=`<div class="wrap">${hostBar()}${body}</div>`;
   bindTop();{const d=app.querySelector('details.set');if(d&&setOpen)d.open=true}
-  if(H.ph==='lobby'){bindSettings();const b=app.querySelector('#bots');if(b)b.onclick=addBots;const nb=app.querySelector('#nobots');if(nb)nb.onclick=()=>{H.bots=[];renderHost()};
-    app.querySelector('#back').onclick=()=>{role=null;clearInterval(hostTimer);clearInterval(pulse);renderJoin()}}
+  if(H.ph==='lobby'){bindSettings();const b=app.querySelector('#bots');if(b)b.onclick=addBots;const nb=app.querySelector('#nobots');if(nb)nb.onclick=()=>{H.bots=[];renderHost()}}
+  if(app.querySelector('#back'))app.querySelector('#back').onclick=()=>{role=null;ls.set(hostKey(),null);clearInterval(hostTimer);clearInterval(pulse);renderJoin()};
   if(H.ph==='war')updateWar(H.endAt-Date.now());
   const ag=app.querySelector('#again');if(ag)ag.onclick=()=>{newHost();send();renderHost()};
+  if(H.ph==='end'&&!H.rv)playPodium();
   const adv=app.querySelector('#adv');if(adv)adv.onclick=hostAdvance;
   const sb=app.querySelector('#sback');if(sb)sb.onclick=()=>{if(H.sl>0){H.sl--;renderHost()}};
+  const eg=app.querySelector('#endg');if(eg)eg.onclick=()=>{H.ce=1;renderHost();const y=app.querySelector('#endy');if(y)y.focus()};
+  const ey=app.querySelector('#endy');if(ey)ey.onclick=()=>{H.ce=0;hostGo('end')};
+  const en=app.querySelector('#endn');if(en)en.onclick=()=>{H.ce=0;renderHost()};
 }
 
 // ================= PLAYER =================
 const pres=()=>{if(!room||P.local||role==='host'||(window.MQ&&MQ.host))return;const j=!!P.joined;room.presence({id:P.id,j:j?1:0,n:j?P.n:(P.dn??P.n??''),s:j?P.s:(P.s>=0?P.s:-1),g:P.g,c:P.c,w:P.w,p:P.p,l:P.cur&&P.pick>=0?{q:P.cur.qi,k:P.pick===Q[P.cur.qi].ans?1:0,i:P.i}:null}).catch(()=>{})};
 let presT=null;const presSoon=()=>{clearTimeout(presT);presT=setTimeout(pres,700)};
-const saveP=()=>ls.set('sages-player',{id:P.id,n:P.n,s:P.s,g:P.g,c:P.c,w:P.w,p:P.p,i:P.i});
+const saveP=()=>{if(!P.local)ls.set('sages-player',{id:P.id,n:P.n,s:P.s,g:P.g,c:P.c,w:P.w,p:P.p,i:P.i,j:P.joined?1:0,bk:P.bk,bc:P.bc,bw:P.bw,bp:P.bp})};
 function renderJoin(){
   role=null;clearInterval(playTimer);document.body.dataset.mode='player';
   const ns=P.hs?P.hs.ns:cfg.ns,r=Object.values(roster()).filter(p=>p.j);
@@ -1003,9 +1129,10 @@ function renderJoin(){
     P.hs=null;P.g=null;apply({v:3,g:'solo'+Date.now(),ph:'war',ns:4,secs:cfg.secs.slice(),si:0,rem:60000,len:60000,qn:planFor(cfg.mins,cfg.secs,cfg.sm).qn,own:'',tm:[],top:[],win:-1},true)};
 }
 function startBattle(d){
-  P.bk=d.g+':'+d.si;
-  if(P.g!==d.g){const sv=ls.get('sages-player');if(sv&&sv.g===d.g){P.c=sv.c|0;P.w=sv.w|0;P.p=sv.p|0;P.i=sv.i|0}else{P.c=P.w=P.p=P.i=0}P.g=d.g;P.missed=[]}
-  P.bc=P.bw=P.bp=0;P.streak=0;P.deck=shuffle(deckOf(d,d.secs[d.si]));P.di=0;P.endAt=Date.now()+d.rem;sGong();nextQ();
+  const key=d.g+':'+d.si,sv=ls.get('sages-player')||{};
+  if(P.g!==d.g){P.c=P.w=P.p=P.i=0;P.g=d.g;P.missed=[]}
+  if(!P.local&&sv.g===d.g&&sv.bk===key){P.bc=sv.bc|0;P.bw=sv.bw|0;P.bp=sv.bp|0}else P.bc=P.bw=P.bp=0; // reloaded mid-battle
+  P.bk=key;P.streak=0;P.deck=shuffle(deckOf(d,d.secs[d.si]));P.di=0;P.endAt=Date.now()+d.rem;sGong();nextQ();
   clearInterval(playTimer);playTimer=setInterval(playTick,200);
 }
 function playTick(){
@@ -1031,10 +1158,13 @@ function apply(d,force){
   const prev=P.hs;P.hs=d;
   if(!P.joined&&!P.local&&d.ph!=='lobby'&&d.as&&Array.isArray(d.as[P.id])){const [n,k]=d.as[P.id];
     if(typeof n==='string'&&Number.isInteger(k)&&k>=0&&k<d.ns){P.n=n.slice(0,18);P.s=k;P.joined=true;role='player';saveP();pres();force=true}}
+  if(!P.joined&&!P.local&&P.rj&&P.g===d.g&&P.n&&P.s>=0&&P.s<d.ns){P.joined=true;role='player';pres();force=true}
+  P.rj=false;
   if(!P.joined){if((!prev||prev.ns!==d.ns)&&!app.querySelector('#nick:focus'))renderJoin();return}
+  if(!P.local&&P.g!==d.g){P.c=P.w=P.p=P.i=0;P.g=d.g;P.missed=[];P.bk=null;saveP();pres()} // a new game starts from zero
   if(P.s>=d.ns){P.joined=false;P.s=-1;renderJoin();return}
   if(d.ph==='war'){if(P.bk!==d.g+':'+d.si)startBattle(d);else P.endAt=Math.min(P.endAt,Date.now()+d.rem+500);if(!prev||prev.ph!=='war')renderPlayer();return}
-  if(force||!prev||prev.ph!==d.ph||prev.si!==d.si||prev.rv!==d.rv){clearInterval(playTimer);if((d.ph==='end'||d.ph==='recap')&&!(prev&&prev.ph===d.ph&&prev.si===d.si))sGong();if(d.ph==='lobby'&&P.g!==d.g){P.c=P.w=P.p=P.i=0;P.g=null}renderPlayer()}
+  if(force||!prev||prev.ph!==d.ph||prev.si!==d.si||prev.rv!==d.rv||prev.pd!==d.pd){clearInterval(playTimer);if((d.ph==='end'||d.ph==='recap')&&!(prev&&prev.ph===d.ph&&prev.si===d.si))sGong();renderPlayer()}
 }
 function renderPlayer(){
   document.body.dataset.mode='player';
@@ -1047,7 +1177,7 @@ function renderPlayer(){
     page('',`<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">You're with ${st.name}</div>
       <p class="mute" style="margin-top:8px">${mates} ${mates===1?'player':'players'} in your faction so far.<br>Watch the big screen. The review starts soon.</p></div>
       <div class="foot"><button class="link" id="chg">Change name or faction</button></div>`);
-    app.querySelector('#chg').onclick=()=>{P.joined=false;renderJoin()};return}
+    app.querySelector('#chg').onclick=()=>{P.joined=false;saveP();renderJoin()};return}
   if(d.ph==='slides'){
     page(tilesStat,`<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">Eyes on the big screen</div>
       <p class="mute" style="margin-top:8px">Quick review first. Battle ${d.si+1} starts on your phone right after the slides.</p></div>`);return}
@@ -1071,13 +1201,22 @@ function renderPlayer(){
       <div class="stats" style="margin-top:16px"><div><b>${P.bc}</b><span>right</span></div><div><b>${P.bw}</b><span>wrong</span></div><div><b>+${P.bp}</b><span>points</span></div></div></div>
       ${P.local?`<button class="btn acc wide" id="ladv">${d.si+1<d.secs.length?'Start Battle '+(d.si+2):'See results'}</button>`:'<p class="mute center" style="font-size:14px">Look up for the hardest question of the round.</p>'}`);
     const la=app.querySelector('#ladv');if(la)la.onclick=localAdvance;return}
-  const w=!P.local&&d.rv?ST[d.win]:null;
-  page(tilesStat,`<div class="pcard center">${w?`<div class="waitglyph cn" style="--c:${w.hex}">${w.cn}</div><div class="big">${w.name} wins</div><p class="mute" style="margin-top:6px">${d.win===P.s?'Your faction won the realm.':`${st.name} finished with ${myTiles} ${myTiles===1?'province':'provinces'}.`}</p>`:(P.local?'<div class="big">Practice complete</div>':'<div class="big">Final scores are in</div><p class="mute" style="margin-top:6px">Look up: top player first, then the winning faction.</p>')}
+  const wn=!P.local&&d.rv?(Array.isArray(d.wn)&&d.wn.length?d.wn:[d.win]).filter(k=>ST[k]):[],w=wn.length?ST[wn[0]]:null;
+  page(tilesStat,`<div class="pcard center">${w?`<div class="waitglyph cn" style="--c:${w.hex}">${w.cn}</div><div class="big">${wn.length>1?wn.map(k=>ST[k].name).join(' and ')+' share the win':w.name+' wins'}</div><p class="mute" style="margin-top:6px">${wn.includes(P.s)?(wn.length>1?'Your faction shares the win.':'Your faction won the realm.'):`${st.name} finished with ${myTiles} ${myTiles===1?'province':'provinces'}.`}</p>`:(P.local?'<div class="big">Practice complete</div>':podPhone(d))}
      <div class="stats" style="margin-top:16px"><div><b>${P.c}</b><span>right</span></div><div><b>${P.w}</b><span>wrong</span></div><div><b>${P.p}</b><span>points</span></div></div>
      ${d.top&&d.top.length?`<ol class="list" style="margin-top:18px;text-align:left">${d.top.map((x,i)=>`<li><span class="rk">${i+1}</span><span class="dot" style="background:${(ST[x[2]]||ST[0]).hex}"></span>${esc(x[0])}<span class="v">${+x[1]||0}</span></li>`).join('')}</ol>`:''}</div>
      ${P.local?'<button class="btn wide" id="re">Done</button>':''}
      ${P.missed.length?`<div class="big" style="font-size:22px;margin-top:8px">Review what you missed</div><div class="rev">${[...new Set(P.missed)].map(qi=>{const q=Q[qi];return `<div class="pcard"><div class="w">${esc(SAGES[q.sage].name)}</div><div class="q2">${esc(q.text)}</div><div class="a">${esc(q.opts[q.ans])}</div></div>`}).join('')}</div>`:''}`);
   const re=app.querySelector('#re');if(re)re.onclick=()=>{P.local=false;P.joined=false;P.hs=null;P.g=null;renderJoin()};
+}
+// Phone view of the podium: waits for the big-screen reveal, then shows the same 3 places the host drew.
+function podPhone(d){
+  const PL=['1st','2nd','3rd'],pod=Array.isArray(d.pod)?d.pod.filter(x=>Array.isArray(x)):[];
+  if(!d.pd)return `<div class="big">Final scores are in</div><p class="mute" style="margin-top:6px">Look up: the top players${d.dr?' (a tie is being drawn)':''}, then the winning faction.</p>`;
+  if(!pod.length)return '<div class="big">Final scores are in</div><p class="mute" style="margin-top:6px">Nobody scored this game.</p>';
+  const me=pod.findIndex(x=>x[3]===P.id);
+  return `<div class="big">${me>=0?'You placed '+PL[me]:'Final scores are in'}</div>${d.dr?`<p class="mute" style="margin-top:6px">${+d.dr[0]} tied with ${+d.dr[1]} points; ${+d.dr[2]} drawn at random.</p>`:''}
+    <ol class="list" style="margin-top:14px;text-align:left">${pod.map((x,i)=>`<li><span class="rk" style="width:2.2em">${PL[i]}</span><span class="dot" style="background:${(ST[x[2]]||ST[0]).hex}"></span><b style="overflow-wrap:anywhere">${esc(x[0])}</b><span class="v">${+x[1]||0}</span></li>`).join('')}</ol>`;
 }
 function onState(m){
   if(role==='host'||P.local)return;
@@ -1085,6 +1224,7 @@ function onState(m){
   apply(d,false);
 }
 
+function gameState(){return {P,H,cfg}}
 // ================= boot =================
 function boot(){
   renderJoin();
@@ -1096,7 +1236,7 @@ function boot(){
     room=r;roomState='on';if(P.joined&&!P.local)pres();
     room.on('state',onState,()=>{roomState='off';if(!role)renderJoin()});
     room.onPeers(ch=>{
-      if(role==='host'&&H){if(ch.joined.length)send();if(H.ph==='lobby')renderHost();else{const pc=app.querySelector('#pcount');if(pc)pc.textContent=Object.keys(hostAll()).length}}
+      if(role==='host'&&H){if(ch.joined.length)send();if(H.ph==='lobby')renderHost();else{const pc=app.querySelector('#pcount');if(pc)pc.textContent=siteCount()}}
       else if(!role&&!P.joined){const r=Object.values(roster()).filter(p=>p.j&&p.id!==P.id);app.querySelectorAll('[data-cnt]').forEach(el=>{const n=r.filter(p=>p.s===+el.dataset.cnt).length;el.textContent=n+(n===1?' player':' players')})}
       else if(role==='player'&&(!P.hs||P.hs.ph==='lobby'))renderPlayer();
     },()=>{});
@@ -1106,7 +1246,9 @@ function boot(){
 document.addEventListener('keydown',e=>{
   if(role!=='host'||!H||e.metaKey||e.ctrlKey||e.altKey||/INPUT|BUTTON/.test(e.target.tagName))return;
   if(e.key==='ArrowLeft'&&H.ph==='slides'&&H.sl>0){e.preventDefault();H.sl--;renderHost();return}
-  if((e.key==='Enter'||e.key==='ArrowRight')&&H.ph!=='war'&&H.ph!=='end'){const a=app.querySelector('#adv');if(a&&!a.disabled){e.preventDefault();hostAdvance()}}
+  if(e.key==='Escape'&&H.ce){H.ce=0;renderHost();return}
+  if(H.ce)return;
+  if((e.key==='Enter'||e.key==='ArrowRight')&&H.ph!=='war'&&!(H.ph==='end'&&H.rv)){const a=app.querySelector('#adv');if(a&&!a.disabled){e.preventDefault();hostAdvance()}}
 });
 boot();
 }
