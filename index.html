@@ -230,19 +230,14 @@ button.opt:active:not(:disabled){background:var(--soft)}
 .sd .ax{position:relative;height:calc(var(--u)*1.6)}
 .sd .ax span{position:absolute;transform:translateX(-50%);font-size:calc(var(--u)*1.2);color:var(--sd-mute)}
 .sd .note{font-size:calc(var(--u)*1.15);color:var(--sd-mute);margin-top:auto}
-.sd .one{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:calc(var(--u)*4.5);align-items:center}
-.sd .one h2{font-size:calc(var(--u)*4.6)}
-.sd .one .src{font-size:calc(var(--u)*1.35);margin-top:calc(var(--u)*.8)}
-.sd .one .idea{font-size:calc(var(--u)*2.3);margin:calc(var(--u)*2.4) 0 0}
-.sd .one dl{margin:0;display:grid;gap:calc(var(--u)*1.7)}
-.sd .one dt{font-size:calc(var(--u)*1.15);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sd-mute);margin-bottom:calc(var(--u)*.3)}
-.sd .one dd{margin:0;font-size:calc(var(--u)*1.7);line-height:1.36}
+.sd .pts{margin-top:calc(var(--u)*3.4);font-size:calc(var(--u)*2.15);line-height:1.4;padding-left:calc(var(--u)*2)}
+.sd .pts li{margin-bottom:calc(var(--u)*1.2)}
 .sd .steps{list-style:none;margin:calc(var(--u)*4) 0 0;padding:0;display:grid;gap:calc(var(--u)*2.4);counter-reset:st}
 .sd .steps li{display:grid;grid-template-columns:calc(var(--u)*4.4) 1fr;column-gap:calc(var(--u)*1.6);counter-increment:st;margin:0}
 .sd .steps li::before{content:counter(st);grid-row:span 2;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;background:var(--sd-card);display:grid;place-items:center;font-weight:700;font-size:calc(var(--u)*1.7)}
 .sd .steps b{font-size:calc(var(--u)*2.2)}.sd .steps span{font-size:calc(var(--u)*1.55);color:var(--sd-mute)}
 .sd .pg{position:absolute;right:calc(var(--u)*4.5);bottom:calc(var(--u)*1.6);font-size:calc(var(--u)*.9);color:#8c8279}
-@media(max-width:700px){.sd.flow .one{grid-template-columns:minmax(0,1fr)}.sd.flow{--u:8.5px;aspect-ratio:auto}.sd.flow .sd-in{position:relative;inset:auto;padding:22px 18px 30px}.sd.flow .c3,.sd.flow .c2{grid-template-columns:minmax(0,1fr)}.sd.flow ul{font-size:15px}.sd.flow .src,.sd.flow .note,.sd.flow .trk span,.sd.flow .ax span{font-size:12px}.sd.flow .tr{grid-template-columns:76px minmax(0,1fr)}.sd.flow .tr b{font-size:13px}.sd.flow .trk span{display:none}.sd.flow .hero{min-height:260px}.sd.flow .note{margin-top:14px}.sd.flow .pg{display:none}}
+@media(max-width:700px){.sd.flow{--u:8.5px;aspect-ratio:auto}.sd.flow .sd-in{position:relative;inset:auto;padding:22px 18px 30px}.sd.flow .c3,.sd.flow .c2{grid-template-columns:minmax(0,1fr)}.sd.flow ul{font-size:15px}.sd.flow .src,.sd.flow .note,.sd.flow .trk span,.sd.flow .ax span{font-size:12px}.sd.flow .tr{grid-template-columns:76px minmax(0,1fr)}.sd.flow .tr b{font-size:13px}.sd.flow .trk span{display:none}.sd.flow .hero{min-height:260px}.sd.flow .note{margin-top:14px}.sd.flow .pg{display:none}}
 .deckwrap{display:grid;gap:16px;justify-items:center;padding-top:8px}
 .deckwrap .frame{width:min(100%,calc((100vh - 210px) * 16 / 9))}
 .deckbar{display:flex;align-items:center;gap:12px}
@@ -626,13 +621,13 @@ const SLIDE_THINKERS=[
  {t:'Confucius, Mozi and Mengzi: becoming good',k:'c3',c:[
   ['Confucius','The Analects','Ritual and role models, not punishment',['Ritual (li) builds habits until you want to do right','Govern by punishment and people dodge it with no shame','The junzi does right even if no one notices']],
   ['Mozi','The Mozi','Judge everything by benefit to all',['Benefit means food, shelter and population','Heaven and ghosts reward and punish','Against aggressive war, lavish music and costly funerals']],
-  ['Mengzi','The Mengzi','Human nature is good, starting as sprouts',['Child at the well: compassion is instant','Don’t yank sprouts (the farmer of Song)','A ruler who abandons humaneness is no ruler']]]},
+  ['Mengzi','The Mengzi','Human nature is good, starting as sprouts',['Anyone who sees a child near a well feels compassion','Pulling on sprouts kills them, as the farmer of Song learned','A ruler who abandons humaneness is no ruler']]]},
  {t:'Daodejing and Zhuangzi: stop forcing it',k:'c2',c:[
-  ['The Daodejing','Attributed to Laozi, “Old Master”','The Dao can’t be defined; the soft (yin) wins',['Wuwei: act without interfering','Heaven and Earth are not humane: they play no favorites','Small states with few desires don’t wage war']],
-  ['Zhuangzi','The Zhuangzi','Every perspective is limited',['Cicada and morning mushroom: our view is small','Labels are arbitrary standards we invent','Hundun: “helping” someone can destroy them']]]},
+  ['The Daodejing','Attributed to Laozi, “Old Master”','The Dao can’t be defined, and softness (yin) wins',['Wuwei means acting without interfering','Heaven and Earth are not humane and play no favorites','Small states with few desires don’t wage war']],
+  ['Zhuangzi','The Zhuangzi','Every perspective is limited',['The cicada and morning mushroom show how small our view is','Labels are arbitrary standards we invent','Hundun dies when his friends try to improve him']]]},
  {t:'Xunzi and Han Feizi: order has to be built',k:'c2',c:[
-  ['Xunzi','The Xunzi','Human nature is bad: desires need shaping',['Straighten wood, sharpen metal: education reshapes us','Sages made ritual so desires and resources fit','Heaven is constant; disasters aren’t punishments']],
-  ['Han Feizi','The Han Feizi','Rule by system, not by trusting virtue',['Never show your desires; ministers will fake them','Match name and result, then reward or punish','A ruler can lead the wise without being wise']]]}];
+  ['Xunzi','The Xunzi','Human nature is bad, so desires need shaping',['Education reshapes us like steam straightens wood','Sages made ritual so desires and resources fit','Heaven is constant; disasters aren’t punishments']],
+  ['Han Feizi','The Han Feizi','Rule by system, not by trusting virtue',['Hide your desires so ministers can’t fake them','Match name and result, then reward or punish','A ruler can lead the wise without being wise']]]}];
 const SLIDE_COUNT=6;
 function SLIDE_HTML(i,last){
   const pg=n=>`<div class="pg">${n}</div>`;
@@ -650,48 +645,55 @@ function SLIDE_HTML(i,last){
   return {dark:true,html:`<div class="sd-in hero">${last}</div>`};
 }
 
-// Longer deck for "slides before each battle": one fuller slide per thinker.
+// Longer deck for "slides before each battle": one slide of plain bullet points per thinker.
 const DEEP={
- 1:[['Confucius','c. 551–479 BCE · The Analects, compiled by his followers over 200+ years','Good order comes from virtue and ritual, not punishment.',[
-   ['The problem','Rule by laws and punishments and people only learn to dodge them. They feel no shame.'],
-   ['His answer','Ritual (li) and good role models train habits until people want to do right on their own.'],
-   ['The ideal person','The junzi does right because it is right, even when nobody notices or rewards him.'],
-   ['Tradition','Rituals can adapt to the present, but only so far: “You begrudge the lamb, I begrudge the ritual.”']]],
-  ['Mozi','c. 470–391 BCE · The Mozi, from the Mohist school','Judge every practice by one test: does it benefit everyone?',[
-   ['The problem','Rulers waste resources on war, lavish music and costly funerals while the people go without.'],
-   ['His answer','Measure everything by benefit to all: food, shelter and a growing population.'],
-   ['Why be good','Heaven and the ghosts watch rulers and reward or punish them. Fate decides nothing; we are responsible.'],
-   ['Against war','Everyone agrees stealing a chicken is wrong. Seizing a whole state is the same act, only far worse.']]],
-  ['Mengzi','c. 372–289 BCE · The Mengzi (Mencius)','Human nature is good: everyone is born with moral sprouts.',[
-   ['The evidence','See a child about to fall into a well and anyone feels alarm and compassion. That is the sprout of humaneness.'],
-   ['Growing it','Sprouts need steady care. The farmer of Song pulled on his to speed them up and killed them all.'],
-   ['Why people go bad','Ox Mountain was green until people cut and grazed it bare. A bad environment strips goodness away.'],
-   ['Rulers','A king who plunders his people loses the title. Killing King Zhòu was killing an outcast, not a ruler.']]]],
- 2:[['The Daodejing','c. 400–250 BCE, compiled over time · attributed to Laozi, “Old Master,” who may be legendary','The Dao, the way, can’t be put into words. The soft and yielding wins.',[
-   ['The problem','Forcing things, with rules, ambition and war, creates the very disorder it tries to fix.'],
-   ['Its answer','Wuwei: act without interfering. Like water (yin), stay soft and low, and you still wear down stone.'],
-   ['Heaven','Heaven and Earth are not humane. They play no favorites and treat all things alike.'],
-   ['The ideal state','Small, with few desires. It has boats and weapons but never uses them, and no reason to go to war.']]],
-  ['Zhuangzi','c. 369–286 BCE · The Zhuangzi, a Daoist text','Every perspective is limited, so hold your views loosely.',[
-   ['Small views','The cicada laughs at the giant bird, and the morning mushroom never sees a full month. Our view of life is that small.'],
-   ['Labels','Right and wrong, useful and useless: these are standards we invent and then judge everything by.'],
-   ['Helping','Two friends drilled holes in faceless Hundun to give him senses, and he died. Forcing “improvement” can destroy.'],
-   ['Death','Lady Li wept when she was taken from home, then loved her new life. Maybe death is like that.']]]],
- 3:[['Xunzi','c. 310–235 BCE · The Xunzi','Human nature is bad, but anyone can become good through effort.',[
-   ['The problem','We are born with desires. With too few goods to go around, unregulated desire leads to conflict.'],
-   ['His answer','Education reshapes us, the way steam straightens wood and a whetstone sharpens metal.'],
-   ['Ritual','The sages created ritual to set limits, so people’s desires and the world’s resources fit.'],
-   ['Heaven','Heaven is constant. It doesn’t change for a good king or a bad one, so disasters aren’t punishments.']]],
-  ['Han Feizi','c. 280–233 BCE · The Han Feizi, a Legalist text','Don’t trust anyone’s virtue. Rule by a system.',[
-   ['The problem','Ministers serve their own interests. Lose an inch to them and they gain a yard.'],
-   ['Hide your desires','A ruler who shows what he likes lets ministers fake it and manipulate him.'],
-   ['Name and result','Compare what an official promised with what he actually did.'],
-   ['The two handles','Then reward or punish. With this system, even an ordinary ruler can lead the wise.']]]]};
+ 1:[['Confucius','c. 551–479 BCE · The Analects, collected by his followers over more than 200 years',[
+   'Confucius thought rulers should lead by moral example and ritual instead of harsh laws.',
+   'If people are governed only by punishment, they try to avoid getting caught and feel no shame.',
+   'Practicing ritual (li) builds good habits until people want to do what is right.',
+   'The junzi, or gentleman, does the right thing even when no one rewards him for it.',
+   'Traditions can change with the times, but he refused to drop rituals that still carried meaning.']],
+  ['Mozi','c. 470–391 BCE · The Mozi, written by his followers, the Mohists',[
+   'Mozi judged every policy by whether it benefits everyone.',
+   'For him, benefit meant enough food, decent shelter and a growing population.',
+   'He believed Heaven and the spirits watch rulers and reward or punish them.',
+   'He opposed aggressive war. If stealing a chicken is wrong, invading a whole state is much worse.',
+   'He criticized expensive music and lavish funerals because they used up what ordinary people needed.']],
+  ['Mengzi','c. 372–289 BCE · The Mengzi, also known as Mencius',[
+   'Mengzi believed human nature is good and that everyone is born with moral “sprouts.”',
+   'Anyone who sees a child about to fall into a well feels alarm and compassion right away.',
+   'The sprouts need patient care. A farmer from Song pulled on his crops to make them grow faster and killed them.',
+   'People turn bad when their surroundings wear their goodness down, like Ox Mountain after it was cut and grazed bare.',
+   'A ruler who abuses his people loses the right to rule, so overthrowing a tyrant like King Zhòu is justified.']]],
+ 2:[['The Daodejing','c. 400–250 BCE · Traditionally credited to Laozi, but likely compiled by many authors over time',[
+   'The Dao, or “the way,” can’t be fully described in words.',
+   'The text recommends wuwei, which means acting without forcing or interfering.',
+   'It praises softness and yielding (yin). Water is soft, yet it wears down stone.',
+   'It says Heaven and Earth are not humane, meaning they treat all things impartially.',
+   'Its ideal is a small state with few desires, where people have weapons but never need them.']],
+  ['Zhuangzi','c. 369–286 BCE · The Zhuangzi, a key Daoist text',[
+   'Zhuangzi argued that everyone’s perspective is limited, so we should hold our views loosely.',
+   'A cicada laughs at a giant bird it can’t understand, and a mushroom that lives one morning never knows a month.',
+   'Labels like right and wrong or useful and useless are standards people invent.',
+   'In one story, two friends drill holes into Hundun to give him senses, and he dies. Trying to improve someone can harm them.',
+   'Lady Li cried when she was taken from home, then came to love her new life. Zhuangzi suggests death might be the same.']]],
+ 3:[['Xunzi','c. 310–235 BCE · The Xunzi',[
+   'Xunzi said human nature is bad, meaning we are born with desires that lead to conflict if left alone.',
+   'He still believed anyone can become good through study, ritual and steady effort.',
+   'Education reshapes people the way steaming straightens warped wood or a whetstone sharpens metal.',
+   'The ancient sages created rituals to set limits, so people’s desires match the resources available.',
+   'Heaven follows its own constant patterns, so natural disasters are not punishments for bad rulers.']],
+  ['Han Feizi','c. 280–233 BCE · The Han Feizi, a Legalist text',[
+   'Han Feizi told rulers to rely on clear laws and systems instead of trusting anyone’s virtue.',
+   'Ministers look out for themselves, so a ruler should never trust them blindly.',
+   'A ruler should hide his likes and dislikes, or ministers will pretend to share them to gain influence.',
+   'He should compare what officials promise with what they actually deliver.',
+   'Rewards and punishments, the “two handles,” keep officials in line, so even an average ruler can govern well.']]]};
 function deepSlides(u,n,len,qn,first){
   const S=[],D=DEEP[u];
   if(first){S.push(SLIDE_HTML(0));S.push(SLIDE_HTML(1));
     S.push({dark:false,html:`<div class="sd-in"><h2>How the game works</h2><ol class="steps"><li><b>Answer on your phone</b><span>Questions come one after another for the whole battle.</span></li><li><b>Right answer: take a province</b><span>Wrong answer: your faction loses one.</span></li><li><b>A short review before each battle</b><span>Most provinces after the last battle wins the Mandate of Heaven.</span></li></ol></div>`})}
-  D.forEach(t=>S.push({dark:false,html:`<div class="sd-in one"><div class="lf"><h2>${t[0]}</h2><div class="src">${t[1]}</div><p class="idea">${t[2]}</p></div><dl>${t[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div>`}));
+  D.forEach(t=>S.push({dark:false,html:`<div class="sd-in"><h2>${t[0]}</h2><div class="src">${t[1]}</div><ul class="pts">${t[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}));
   S.push({dark:true,html:`<div class="sd-in hero"><h2>Battle ${n}</h2><p>${LESSONS[u].short} · ${qn} questions · ${mmss(len)}<br>Answer on your phone.</p></div>`});
   return S;
 }
