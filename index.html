@@ -98,7 +98,6 @@ body[data-mode=player] .up{color:var(--ok)}body[data-mode=player] .dn{color:var(
 .url{font-family:Archivo;font-weight:700;font-size:18px;color:var(--mute);overflow-wrap:anywhere;margin-top:16px}
 .facs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .fac{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;min-height:150px}
-.fac::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
 .fac .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .fac .glyph{width:40px;height:40px;font-size:26px;background:var(--c)}
 .fac .hd b{font-family:Archivo;font-size:20px}
@@ -108,6 +107,12 @@ details.set{background:var(--panel);border:1px solid var(--line);border-radius:1
 details.set summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:15px}
 .set .lab{font-size:13px;color:var(--mute);margin:14px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.onsite{font-size:17px;margin:-4px 0 14px}.onsite b{font-family:Archivo;font-size:22px}.onsite span{color:var(--mute);margin:0 4px}.onsite p{font-size:14px;margin-top:4px}
+.lead{font-size:17px;color:var(--mute);margin:0 0 16px}
+.mvp .mvpn{font-family:Archivo;font-weight:800;font-size:44px;line-height:1.05;margin:4px 0 6px;overflow-wrap:anywhere}
+.slide-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.slide-row input{flex:1;accent-color:var(--text)}
+.slide-row output{font-family:Archivo;font-weight:700;min-width:56px;text-align:right}
 .chip{border:0;background:var(--soft);border-radius:999px;padding:8px 13px;font-size:14px;min-height:38px;color:var(--text)}
 .chip[aria-pressed=true]{background:var(--text);color:var(--bg)}
 .chip small{opacity:.6}
@@ -225,8 +230,19 @@ button.opt:active:not(:disabled){background:var(--soft)}
 .sd .ax{position:relative;height:calc(var(--u)*1.6)}
 .sd .ax span{position:absolute;transform:translateX(-50%);font-size:calc(var(--u)*1.2);color:var(--sd-mute)}
 .sd .note{font-size:calc(var(--u)*1.15);color:var(--sd-mute);margin-top:auto}
+.sd .one{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:calc(var(--u)*4.5);align-items:center}
+.sd .one h2{font-size:calc(var(--u)*4.6)}
+.sd .one .src{font-size:calc(var(--u)*1.35);margin-top:calc(var(--u)*.8)}
+.sd .one .idea{font-size:calc(var(--u)*2.3);margin:calc(var(--u)*2.4) 0 0}
+.sd .one dl{margin:0;display:grid;gap:calc(var(--u)*1.7)}
+.sd .one dt{font-size:calc(var(--u)*1.15);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sd-mute);margin-bottom:calc(var(--u)*.3)}
+.sd .one dd{margin:0;font-size:calc(var(--u)*1.7);line-height:1.36}
+.sd .steps{list-style:none;margin:calc(var(--u)*4) 0 0;padding:0;display:grid;gap:calc(var(--u)*2.4);counter-reset:st}
+.sd .steps li{display:grid;grid-template-columns:calc(var(--u)*4.4) 1fr;column-gap:calc(var(--u)*1.6);counter-increment:st;margin:0}
+.sd .steps li::before{content:counter(st);grid-row:span 2;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;background:var(--sd-card);display:grid;place-items:center;font-weight:700;font-size:calc(var(--u)*1.7)}
+.sd .steps b{font-size:calc(var(--u)*2.2)}.sd .steps span{font-size:calc(var(--u)*1.55);color:var(--sd-mute)}
 .sd .pg{position:absolute;right:calc(var(--u)*4.5);bottom:calc(var(--u)*1.6);font-size:calc(var(--u)*.9);color:#8c8279}
-@media(max-width:700px){.sd.flow{--u:8.5px;aspect-ratio:auto}.sd.flow .sd-in{position:relative;inset:auto;padding:22px 18px 30px}.sd.flow .c3,.sd.flow .c2{grid-template-columns:minmax(0,1fr)}.sd.flow ul{font-size:15px}.sd.flow .src,.sd.flow .note,.sd.flow .trk span,.sd.flow .ax span{font-size:12px}.sd.flow .tr{grid-template-columns:76px minmax(0,1fr)}.sd.flow .tr b{font-size:13px}.sd.flow .trk span{display:none}.sd.flow .hero{min-height:260px}.sd.flow .note{margin-top:14px}.sd.flow .pg{display:none}}
+@media(max-width:700px){.sd.flow .one{grid-template-columns:minmax(0,1fr)}.sd.flow{--u:8.5px;aspect-ratio:auto}.sd.flow .sd-in{position:relative;inset:auto;padding:22px 18px 30px}.sd.flow .c3,.sd.flow .c2{grid-template-columns:minmax(0,1fr)}.sd.flow ul{font-size:15px}.sd.flow .src,.sd.flow .note,.sd.flow .trk span,.sd.flow .ax span{font-size:12px}.sd.flow .tr{grid-template-columns:76px minmax(0,1fr)}.sd.flow .tr b{font-size:13px}.sd.flow .trk span{display:none}.sd.flow .hero{min-height:260px}.sd.flow .note{margin-top:14px}.sd.flow .pg{display:none}}
 .deckwrap{display:grid;gap:16px;justify-items:center;padding-top:8px}
 .deckwrap .frame{width:min(100%,calc((100vh - 210px) * 16 / 9))}
 .deckbar{display:flex;align-items:center;gap:12px}
@@ -242,12 +258,12 @@ body{margin:0}
 @analects
 Who produced the Analects?
 - Confucius himself, in a single sitting
-+ A community of Confucius's followers and their successors, over 200+ years
++ Confucius's followers and successors, over 200+ years
 - Sima Qian, a Han dynasty historian
 - Mengzi, about a century later
 @analects
 According to the Analects, what does ritual (li) do?
-- Forces people to obey through fear of punishment
+- Forces obedience through fear of punishment
 - Proves that Heaven rewards the virtuous
 - Keeps rulers' power hereditary
 + Cultivates moral habits so people internalize what is right
@@ -259,22 +275,10 @@ What happens when people are governed mainly through punishment?
 - They internalize ritual more quickly
 @analects
 Should a gentleman (junzi) expect recognition or reward for good conduct?
-- Yes, Heaven and ghosts will reward him in this life
+- Yes, Heaven and ghosts reward him in this life
 - Yes, rewards are what motivate virtue
-+ No, he does the right thing because it is right, even if never recognized
++ No, he does right because it is right, even if unrecognized
 - Only if he serves as a ruler
-@analects
-In Analects 3.17, Zigong wants to skip the sacrificial lamb. Confucius says, "You begrudge the lamb, I begrudge the ritual." What does this show?
-- Costly rituals should be dropped whenever possible
-+ Tradition can be adapted to the present, but only up to a limit
-- Tradition must be copied exactly, with no change
-- Animal sacrifice matters more than filial piety
-@analects
-The "golden rule" in Analects 15.24 (reciprocity) quietly assumes what?
-- That Heaven enforces reciprocity
-- That punishment is needed to make people kind
-- That rulers are always virtuous
-+ That people are fundamentally similar in what they want
 @mozi
 What external standard does Mozi use to evaluate practices and policies?
 - Whether they match early Zhou ritual
@@ -288,35 +292,23 @@ Which set best matches what Mozi means by "benefit"?
 - Fame, wealth, and long life
 - Land, armies, and ancestral sacrifices
 @mozi
-In Mozi's meritocracy, rulers may still inherit power without merit. Who or what holds the ruler accountable?
-- A popular election
-- The ruler's own family
-- Hereditary nobles
-+ Heaven (and the ghosts that watch over rulers)
-@mozi
 What is Mozi's memorable argument against aggressive warfare?
 - War is wrong only when a state loses
-+ Moral rules must be applied consistently: if stealing a chicken is wrong, seizing a state is far worse
++ Be consistent: stealing a chicken is wrong, seizing a state is worse
 - Heaven forbids all fighting, even defense
 - Ancient rulers never waged war
 @mozi
 What is Mozi's precise target in condemning musical performances?
 - Music itself, because it is immoral
 - Songs sung at funerals only
-+ Costly performances enjoyed by the affluent that drain resources and time from the people's welfare
++ Costly elite performances that drain resources from the people
 - Foreign instruments
-@mozi
-Why does Mozi reject fatalism?
-+ It would undercut human responsibility and his system of rewards and punishments
-- It contradicts the ritual of mourning
-- It denies that Heaven has a will
-- He believes ghosts do not exist
 @mengzi
 What is the central claim of Mengzi's theory of human nature?
 - Humans are born with no moral inclinations
 - Humans are born fully virtuous and need no care
 - Human nature is a blank slate that goes in any direction
-+ Humans have innate moral tendencies ("sprouts") that must be cultivated
++ Humans have innate moral "sprouts" that must be cultivated
 @mengzi
 The child at the well (2A.6) reveals which sprout, and which virtue does it grow into?
 - Shame → righteousness
@@ -331,30 +323,140 @@ Why does the farmer from Song kill his sprouts?
 - He plants them in the wrong season
 @mengzi
 If human nature is good, why do some people turn out bad? (Ox Mountain, 6A.8)
-+ Environment and neglect destroy sprouts, as a once-fertile mountain is stripped by cutting and grazing
++ Environment and neglect destroy the sprouts, like a stripped mountain
 - They were born without sprouts
 - Heaven punishes them
 - Their sprouts were never real
+@ddj
+True or false: Laozi is verified to have existed and wrote the entire Daodejing himself.
+- True
++ False
+@ddj
+How does the Daodejing define Dao?
+- A knife that can be used to cut wood
+- A way to fix society through filial piety and ritual
++ A "way" never fully defined, because it cannot be defined
+- Doing actions without interference
+@ddj
+Is the Daodejing more associated with yin or yang?
++ Yin
+- Yang
+@ddj
+What is wuwei?
+- Doing things the "natural" way
+- A Chinese master known for his lost philosophy of "Wuwei-ism"
++ Doing actions without interference
+- Confucius's rule to aid your father if he steals a sheep
+@ddj
+What does the Daodejing say about Heaven?
+- It is humane.
++ It is inhumane.
+- It sends ghosts and spirits to enforce its will.
+- It selects rulers by merit.
+@zhuangzi
+What do the cicada, the morning mushroom, and the cap seller of Song traveling to Yue represent?
+- Every reason Confucius's philosophy was wrong
++ People have a limited perspective on life
+- People have a wide perspective on life
+- The risks of desiring artificial needs and wants
+@zhuangzi
+What does the Zhuangzi think about labels?
+- Arbitrary but necessary to preserve order
+- They were left by the Yellow Emperor
++ Arbitrary: making them creates a standard we judge things by
+- Only rulers can make them, since Heaven sent them
+@zhuangzi
+Swoosh and Oblivion drill holes in Hundun (Chaotic Blob) to help him, and he dies. What does this suggest?
+- Hundun was a tyrant, so killing him wasn't murdering a ruler
+- It was regrettable, but he is in a better place now
+- Gently cultivate virtues instead of forcing sprouts to grow
++ Trying to help someone "gain" virtues can actually harm them
+@xunzi
+What does Xunzi really mean when he says "human nature is bad"?
+- People are born evil and can never improve
++ We're born with desires; unregulated, they lead to conflict and chaos
+- Heaven made humans to suffer
+- People are born with moral sprouts that eventually rot
+@xunzi
+Xunzi's images of straightening wood and sharpening metal suggest what about education?
+- It should be gentle, like letting a sprout grow
+- Learning is useless, like Zhuangzi's twisted tree
+- Only craftsmen can be educated
++ It actively reshapes our raw material
+@xunzi
+"Heaven's activities do not persist because of Yao, nor perish because of Jie." What does Xunzi mean?
+- Heaven rewards good kings like Yao
+- Heaven destroyed the tyrant Jie
+- Yao and Jie controlled the seasons
++ Heaven is constant and indifferent; disasters aren't punishments
+@hanfei
+Han Feizi warns the ruler never to reveal his desires. Why?
++ Ministers will wear whatever mask pleases him and manipulate him
+- Heaven punishes rulers who show emotion
+- Revealing desires breaks ritual propriety
+- The people would demand the same things
+@hanfei
+Why doesn't Han Feizi just tell the ruler to pick virtuous ministers and trust them?
+- There are no wise people in his state
+- Heaven chooses the ministers
+- Trusting people goes against the Daodejing
++ Ministers have their own interests: "lose an inch, they gain a yard"
+@hanfei
+What does it mean for Han Feizi's ruler to make "name and result" match?
+- Officials must use their family names at court
+- Every object needs a clear label
++ Compare what an official promised with what he did, then reward or punish
+- The ruler should change his title every year
+@debate3
+Xunzi emphasizes ritual; Han Feizi emphasizes rewards and punishments. Which best describes the difference?
++ Xunzi reshapes desires from within; Han Feizi steers behavior from outside
+- Both rely only on punishment
+- Han Feizi transforms desires; Xunzi only uses rewards
+- Neither cares about guiding behavior
+@analects
+Analects 3.17: "You begrudge the lamb, I begrudge the ritual." What does this show?
+- Costly rituals should be dropped whenever possible
++ Tradition can be adapted to the present, but only up to a limit
+- Tradition must be copied exactly, with no change
+- Animal sacrifice matters more than filial piety
+@analects
+The "golden rule" in Analects 15.24 (reciprocity) quietly assumes what?
+- That Heaven enforces reciprocity
+- That punishment is needed to make people kind
+- That rulers are always virtuous
++ That people are fundamentally similar in what they want
+@mozi
+In Mozi's meritocracy, rulers may still inherit power. Who or what holds the ruler accountable?
+- A popular election
+- The ruler's own family
+- Hereditary nobles
++ Heaven (and the ghosts that watch over rulers)
+@mozi
+Why does Mozi reject fatalism?
++ It undercuts responsibility and his system of rewards and punishments
+- It contradicts the ritual of mourning
+- It denies that Heaven has a will
+- He believes ghosts do not exist
 @mengzi
 How does Mengzi justify the execution of King Zhòu (1B.8)?
 - Any subject may kill a ruler who taxes heavily
-+ By plundering humanity and righteousness, Zhòu forfeited his title: he was an outcast, not a ruling lord
++ Zhòu forfeited his title by plundering humanity: an outcast, not a lord
 - Heaven requires every bad ruler to die
 - Mengzi condemns regicide but excuses King Wu
 @mengzi
 Why does Mengzi say Shun was still filial when he married without telling his parents?
-- Filiality means literal obedience, and his parents secretly approved
+- Filiality is obedience, and his parents secretly approved
 - Rulers are exempt from filial duties
 - Heaven ordered the marriage
-+ Having an heir fulfills the deeper purpose of filiality, and his father would have blocked the marriage
++ An heir fulfills filiality's deeper purpose; his father would block it
 @debate1
-In Mengzi, the "sprout" metaphor is used for ___, while the "root" metaphor (from Analects 1.2) is used for ___.
+Mengzi uses the "sprout" metaphor for ___, and the "root" metaphor (Analects 1.2) for ___.
 + Human nature; the family as the foundation of society
 - The family; human nature
 - Heaven; the ruler
 - Ritual; music
 @debate1
-Mengzi says a man should save his drowning sister-in-law even though men and women should not touch. What does this show?
+Mengzi says a man should save his drowning sister-in-law even though men and women shouldn't touch. This shows:
 - Ritual is meaningless
 - Ritual binds only women
 + Ritual rules can have exceptions when circumstances demand it
@@ -362,7 +464,7 @@ Mengzi says a man should save his drowning sister-in-law even though men and wom
 @debate1
 Which pairing correctly contrasts the Analects and Mozi on motivation for good conduct?
 - Analects: Heaven's rewards; Mozi: internal virtue
-+ Analects: internal virtue, no expectation of reward; Mozi: rewards and punishments from Heaven and ghosts are essential
++ Analects: internal virtue; Mozi: Heaven's and ghosts' rewards/punishments
 - Both rely on punishment as the main tool
 - Both reject every form of motivation
 @debate1
@@ -370,10 +472,10 @@ How do Mozi and Mengzi differ on funerals (3A.5)?
 - Mozi demands three years of mourning; Mengzi wants none
 - Both abolish funerals
 - Mengzi wants lavish funerals; Mozi wants none
-+ Mozi wants frugal, moderate funerals; Mengzi says a proper burial expresses real love and respect
++ Mozi: frugal funerals; Mengzi: proper burial expresses real love
 @debate1
 How do Mengzi and Mozi differ on rulers enjoying music?
-+ Mozi sees elaborate music as wasteful; Mengzi accepts it when the people are secure and can share the joy
++ Mozi: wasteful; Mengzi: fine if the people are secure and share the joy
 - Mengzi bans music; Mozi permits it
 - Both ban it completely
 - Both approve it if Heaven wills it
@@ -381,302 +483,82 @@ How do Mengzi and Mozi differ on rulers enjoying music?
 Mengzi accuses Mohists of giving love "two roots." What does he mean?
 - Mohists follow two rulers at once
 - Mohists have two sets of sprouts
-+ Mohists claim to love everyone equally, yet natural love begins with one's parents; the two sources conflict
++ Equal love for all conflicts with natural love that starts with parents
 - Mohists rely on both Heaven and ghosts
 @ddj
-In earlier texts like the Analects, "dao" mostly means a path or teaching. How is it used differently in the Daodejing?
-- As the name of Laozi's own school of followers
-- As the ritual path laid down by the early Zhou kings
-+ As the generative source from which all things arise, change, and return
-- As a set of written laws for rulers
+True or false: The Daodejing called for being immoral.
+- True
++ False
 @ddj
-The Daodejing opens with "A Dao that may be spoken is not the enduring Dao." What does this tell us about how to read the text?
-+ Don't read it with rigid, exact interpretation; its poetic, riddle-like style invites creative reading
-- The text should only be memorized, never discussed
-- Only rulers are allowed to understand it
-- Words are useless, so the text should be ignored
+Why does the Daodejing call for keeping states and populations small?
+- Because Laozi hates people
+- A natural life means giving up all desires, even for children
++ Small, self-sustaining populations have no desire to wage war
+- Tight-knit communities don't want to fight each other
 @ddj
-What does wuwei ("non-action") actually mean in the Daodejing?
-- Doing absolutely nothing and withdrawing from the world
-+ Acting without forcing things against their natural flow
-- Following ritual so strictly that it becomes automatic
-- Letting the strongest minister make every decision
-@ddj
-If opposites are interdependent, why does the Daodejing emphasize softness and yin (water, the feminine)?
-- Because yin is permanently superior and yang should be eliminated
-- Because the text was written by women for women
-- Because Heaven commanded rulers to be weak
-+ To restore balance: most others already stressed yang, and the text was addressed to male rulers
-@ddj
-Chapter 3 says "Do not prize rare things. This will keep the people from becoming thieves." According to the text, where does excessive desire come from?
-+ Social labels and rulers who display and praise things, like calling diamonds precious
-- People's greedy nature from birth
-- Heaven testing the people
-- Not enough moral education
-@ddj
-"Empty their minds and fill their bellies" (Ch. 3) can be read two ways. What is the paternalistic reading?
-- Good government interferes as little as possible
-- The ruler should feed the people only during famine
-+ The ruler deliberately keeps the people simple, unambitious, and politically passive
-- The people should overthrow a ruler who starves them
-@ddj
-Chapter 19 says "Cut off ren! Cast out right!" but then says the people will "return to filiality." Why attack some virtues while praising filiality?
-- The DDJ is anti-moral and wants people to be cruel
-+ Ancient Chinese had no scare quotes: it rejects "virtues" as imposed doctrines but praises the genuine care that returns once those doctrines are dropped
-- Filiality was a Mohist idea the DDJ borrowed
-- It is a copying mistake in the manuscript
-@ddj
-The DDJ says "Cut off sagehood!" but also praises the sage. How do we make sense of this?
-+ There are two kinds of sage: the conventional sage who imposes teachings and moral standards, and the ideal sage who follows the Dao through wuwei
-- The text was written by two authors who disagreed
-- The sage is praised only when he is also a general
-- The text means every sage should be ignored
-@ddj
-"Heaven and earth are not ren: they treat the things of the world as straw dogs" (Ch. 5). What does this show?
-- Heaven punishes those who are not humane
-- Heaven loves humans above all other things
-- The sage should sacrifice people in rituals
-+ Heaven is impartial and gives humans no special treatment (anti-anthropocentrism)
-@ddj
-"The highest good is like water" (Ch. 8). Which qualities of water does the DDJ praise?
-- Its power to flood and destroy enemies
-+ It nourishes things, is flexible, and does not contend
-- It is hard and strong like a weapon
-- It is rare and precious
-@ddj
-In the Chapter 80 utopia, why does the community have boats, carriages, and weapons but never use them, and never visit neighbors it can see and hear?
-- The ruler banned travel as a punishment
-- They are saving everything for a future invasion
-+ The people are content with what they have, so they don't need to trade, expand, or compare themselves with others
-- The neighboring state is hostile
+Why should the ideal community have boats, carriages, armor, and weapons but never use them?
+- As a deterrent against other states
+- To waste surplus resources and spur competition
++ People would have enough that they'd never need to visit other states
+- So the ruler can cement his rule
 @zhuangzi
-What do we know about who wrote the Zhuangzi?
-- Zhuangzi wrote it alone as the founder of the Daoist school
-- It was written by Laozi's disciples
-- Confucius wrote it late in life
-+ It is an anthology by many people who did not see themselves as a "Daoist" school, and Zhuangzi may be partly a literary character
+Historians classify followers of Zhuangzi under which school of thought?
+- Zhuangism
++ Daoism
+- Confucianism
+- Legalism
 @zhuangzi
-Huizi complains that his huge Stinktree is twisted and useless. If the tree stands for the Zhuangzi itself, what kind of reading does the passage invite?
-- Straighten the text into a clear system using a ruler and T-square
-+ Wander and linger in the text instead of forcing it into a standard doctrine; its "uselessness" opens other possibilities
-- Throw the text away since it can't be used
-- Read it as a carpentry manual
+What story does the Zhuangzi use as an analogy for death?
+- Cook Ding and the King
+- The carpenter and the crooked tree
+- Confucius and Yan Hui
++ Lady Li
 @zhuangzi
-What do the cicada laughing at the giant bird, the morning mushroom, and the cap salesman from Song have in common?
-+ They all have a limited perspective and mistake it for a universal one
-- They are all symbols of the sage
-- They are all punished by Heaven
-- They are all examples of filial piety
+Why does the Zhuangzi's Confucius call the ex-convict with an amputated foot a sage?
+- He followed all the ways of the old kings
+- He practiced filial piety
+- His wise words on wuwei genuinely enlightened Confucius
++ Despite losing a foot, he didn't seem bothered by it
 @zhuangzi
-In the dialogue between Gnawgap and Baby Sovereign, humans, eels, and monkeys prefer different homes, and deer run away from a famous human beauty. What is the point?
-- Humans are the true standard for beauty
-- Animals have no real preferences
-+ Judgments depend on the standpoint and purposes of the perceiver, so we should make more precise claims
-- Nothing can ever be known at all
+What does Confucius mean by "heart-fasting" in the Zhuangzi?
++ Don't approach things in life with a fixed agenda
+- Exercise daily to live a long and healthy life
+- Save food for your parents, even if you want to eat it
+- To sway a ruler, appeal to his desires
 @zhuangzi
-"Courses are formed by walking them. Things are so by being called so." What does this mean?
-+ A teaching (dao) gets established by people repeatedly following it, even though many other paths were possible
-- Only one true path exists, and Heaven laid it down
-- Walking is a daily ritual Zhuangzi recommends
-- Names perfectly describe reality as it already is
-@zhuangzi
-Of the three kinds of "piping," what is the piping of Heaven?
-- Music played on bamboo pipes at court
-- Wind blowing through the earth's hollows
-- Thunder punishing evil rulers
-+ The larger process that lets each thing produce its own distinctive voice
-@zhuangzi
-Lady Li wept when she was captured, then regretted her tears once she lived in the palace. Zhuangzi uses this to raise doubt about death. Where does the analogy break down?
-- Lady Li was never actually sad
-+ Lady Li was still alive and could compare before and after; we don't know whether the dead have any perspective at all
-- The palace turned out worse than her home
-- Zhuangzi claims death is definitely better than life
-@zhuangzi
-Cook Ding's knife never dulls because he follows the gaps in the ox instead of hacking through bone. What can this represent?
-+ Navigating life's obstacles by following the openings instead of forcing your way through (like wuwei)
-- Working harder and pushing through every obstacle
-- A literal guide to butchering oxen for the king's banquet
-- Proof that skill comes naturally without practice
-@zhuangzi
-Confucius tells Yan Hui to practice "heart-fasting" before trying to reform a tyrant. What is heart-fasting?
-- Not eating so you can focus on ritual
-- Memorizing the right moral arguments before you speak
-+ Emptying your heart of fixed agendas and judgments so you can respond to what actually arises
-- Nourishing your moral sprouts until they grow
-@zhuangzi
-Swoosh and Oblivion drill seven holes into Chaotic Blob (Hundun) to repay his kindness, and he dies. What is one message of the story?
-- Kindness should always be repaid
-+ Assuming that what is good for you is good for others can be destructive, which challenges the Analects' golden rule
-- The senses are the source of all virtue
-- Rulers should never meet in neutral territory
-@zhuangzi
-On the bridge over the Hao river, Huizi asks how Zhuangzi can know the fish are happy. Zhuangzi says he knows it "from right here, up above the Hao river." What does this show?
-- Zhuangzi can secretly read the minds of fish
-- Huizi wins the argument and Zhuangzi gives up
-- All knowledge is impossible
-+ Zhuangzi places his knowledge in his own standpoint instead of claiming a view from nowhere
-@zhuangzi
-How is the story of Carpenter Stoney and the shrine tree different from Huizi's useless tree?
-+ The tree speaks in a dream and challenges the carpenter's right to judge it, since both are just "things"
-- The carpenter cuts the tree down and builds a temple with it
-- The tree turns out to be great lumber
-- Confucius appears and calls the tree a sage
-@debate2
-Both the DDJ and the Zhuangzi question labels and fixed distinctions. What is a key difference in focus?
-- The DDJ ignores politics, while the Zhuangzi is a guidebook for rulers
-+ The DDJ is largely addressed to rulers and social order (e.g. Ch. 80), while the Zhuangzi is less concerned with social order and more with individual ease and perspective
-- Both are mainly about warfare
-- The Zhuangzi defends ritual, while the DDJ attacks it
-@debate2
-Mengzi uses water to show ___, while the DDJ uses water to show ___.
-+ that people tend toward goodness the way water flows downward; softness, nourishing without being seen, and not contending
-- Heaven's punishment; ritual purity
-- that floods ruin crops; that rulers must build dams
-- that human nature is bad; that human nature is good
-@debate2
-Mengzi uses plants (sprouts) to talk about ___, while the Zhuangzi uses a useless twisted tree to talk about ___.
-- the family; Heaven
-- ritual; music
-+ human nature; the text itself and how to read it
-- the ruler; the army
-@xunzi
-What does Xunzi really mean when he says "human nature is bad"?
-- People are born evil and can never improve
-+ People are born with desires, and since resources are limited, unregulated desires lead to conflict and chaos
-- Heaven made humans to suffer
-- People are born with moral sprouts that eventually rot
+True or false: The Zhuangzi offers an accurate portrayal of Confucius's teachings.
+- True
++ False
 @xunzi
 Does Xunzi think people can become good?
 - No, only sages are born good
 - Only if Heaven rewards them
-+ Yes, through education, ritual, and deliberate effort that transform their starting desires
++ Yes, through education, ritual, and deliberate effort
 - Only if they leave society behind
 @xunzi
-For Xunzi, why is "this feels natural" not enough to justify an action?
-+ Our starting point is desire, not a moral sprout, so immediate reactions carry no moral authority and guidance must come from outside
-- Natural feelings are sent by ghosts
-- Only sages have natural feelings
-- Heaven forbids spontaneity
-@xunzi
-Xunzi keeps using images of straightening wood, sharpening metal, and making vessels from clay. What do they suggest about education?
-- Education should be gentle, like letting a sprout grow
-- Learning is useless, like Zhuangzi's twisted tree
-- Only craftsmen can be educated
-+ Education actively reshapes our raw material, closer to Gaozi's bowls made from willow wood than to Mengzi's sprouts
-@xunzi
-Xunzi says a fragrant root becomes repellent when it is soaked in foul water. Which part of education does this illustrate?
+Xunzi: a fragrant root soaked in foul water becomes repellent. Which part of education does this show?
 + Environment
 - Accumulation
 - Heaven's will
 - Innate goodness
 @xunzi
-Hunger is natural, but a taste for elaborate cuisine is not. What point is Xunzi making?
-- Rich people are born with better taste
-+ Social rank and upbringing shape our desires, and ritual reinforces these distinctions (who eats what)
-- Everyone should eat the same simple food, as Mozi says
-- Food must be offered to Heaven before eating
-@xunzi
-Xunzi argues that "we desire goodness because we lack it." How might Mengzi reply?
-- He would agree completely
-- Goodness only comes from Heaven
-+ Goodness may be present but undeveloped, like a sprout, and it can come in degrees rather than all-or-nothing
-- Desire is always evil, so wanting goodness is impossible
-@xunzi
 According to Xunzi, where does ritual come from, and what does it do to our desires?
-+ Sages created it through deliberate effort; it doesn't eliminate desires but sets up divisions and measures so desires and resources can support each other
-- It grows naturally out of moral sprouts and eliminates all desire
-- Heaven handed it down to force people to want nothing
++ Sages created it; it sets measures so desires and resources fit
+- It grows from moral sprouts and eliminates all desire
+- Heaven handed it down to make people want nothing
 - Ghosts invented it to punish the greedy
 @xunzi
-Why does Xunzi say burial objects should look like ordinary objects but not actually work?
-- To save money, like Mozi's frugal funerals
-- So grave robbers won't bother stealing them
-- Because the dead will repair them in the afterlife
-+ We serve the dead "as if" they were alive: the objects carry symbolic meaning for the living without wasting usable goods
-@xunzi
-"Heaven's activities do not persist because of Yao, and they do not perish because of Jie." What does Xunzi mean?
-- Heaven rewards good kings like Yao
-- Heaven destroyed the tyrant Jie
-- Yao and Jie controlled the seasons
-+ Heaven follows a constant course and is indifferent to whether rulers are good or bad, so disasters are not punishments
-@xunzi
-If Heaven does not respond to human wishes, why does Xunzi still defend the rain sacrifice?
-- Because it secretly does make it rain
-- Because Heaven gets angry without it
-+ Because the ritual comforts people, holds society together, and maintains the hierarchy, even though it doesn't control nature
+If Heaven doesn't respond to humans, why does Xunzi still defend the rain sacrifice?
+- It secretly does make it rain
+- Heaven gets angry without it
++ It comforts people and holds society and hierarchy together
 - He doesn't; he wants it banned
-@xunzi
-How does Xunzi's view of Heaven differ from Mozi's?
-- Both say Heaven rewards and punishes
-+ Mozi's Heaven has a will, sets the standard of impartiality, and rewards and punishes; Xunzi's Heaven just runs the seasons and does not judge
-- Xunzi's Heaven has a will, while Mozi's does not
-- Neither one talks about Heaven
 @hanfei
-Han Feizi warns the ruler never to reveal his desires. Why?
-+ His ministers will put on whatever mask pleases him and use it to manipulate him
-- Heaven punishes rulers who show emotion
-- Revealing desires breaks ritual propriety
-- The people would demand the same things
-@hanfei
-Why doesn't Han Feizi simply tell the ruler to pick wise, virtuous ministers and trust them?
-- There are no wise people in his state
-- Heaven chooses the ministers
-- Trusting people goes against the Daodejing
-+ Ministers have their own interests and cliques, so "if the ruler loses an inch, his subordinates gain a yard"
-@hanfei
-What does it mean for the ruler to make "name and result" match?
-- Officials must use their family names at court
-- Every object needs a clear label
-+ He compares what an official said he would do and the duties of his office (the name) with what he actually accomplished (the result), then rewards or punishes
-- The ruler should change his title every year
-@hanfei
-Mozi relies on Heaven to keep the ruler in line. How does Han Feizi say a ruler can lead the worthy without being worthy himself?
+How can Han Feizi's ruler lead the worthy without being worthy himself?
 - By praying to Heaven and the ghosts
-+ By using administrative techniques: checking claims against results, applying rewards and punishments, and hiding his desires
++ Techniques: check claims vs. results, reward/punish, hide his desires
 - By studying the classics until he becomes a sage
 - By letting the most virtuous minister rule in his place
-@hanfei
-Han Feizi says ministers' wealth, friendships, and even "righteous deeds in their own name" are threats. Why?
-- Good deeds anger Heaven
-- Righteousness is a Mohist idea
-- Wealthy ministers stop paying taxes
-+ They let ministers build their own following and power that can rival the ruler
-@hanfei
-"Be like Heaven, be like earth; then who will be close to you, who will be distant?" Which Daodejing idea does this echo?
-- Heaven rewards the virtuous
-- Small state, few people
-+ Heaven and earth are not humane (Ch. 5): impartial and playing no favorites, though Han Feizi uses this as a tool for the ruler's control
-- The highest good is like water
-@debate3
-Xunzi emphasizes ritual, while Han Feizi emphasizes standards, rewards, and punishments. Which best describes the difference?
-+ Xunzi reshapes people's desires from within through ritual and education; Han Feizi steers behavior from outside with incentives and penalties
-- Both rely only on punishment
-- Han Feizi wants to transform desires, while Xunzi only uses rewards
-- Neither cares about guiding behavior
-@debate3
-Xunzi and Zhuangzi both say that names depend on human agreement. What conclusions do they draw?
-- Both say names should be abolished
-+ Xunzi: since names are conventional, we must settle and maintain shared names; Zhuangzi: since they're arbitrary, question and play with them
-- Xunzi wants to play with names, while Zhuangzi wants to fix them
-- Both say the ruler should choose names at random
-@debate3
-Xunzi says "There are not two Ways for the world." Which Zhuangzi idea clashes most directly with this?
-+ The Dao-pivot: moving between different courses depending on the situation
-- Cook Ding's love of the Course
-- Hiding the world in the world
-- Heaven's proper seasons
-@debate3
-Xunzi criticized Zhuangzi for being "fixated on the Heavenly" and failing to understand ___.
-- ritual music
-- the art of war
-- the ghosts
-+ the value of the human
-@debate3
-Each text diagnoses the cause of disorder differently. Which pairing is correct?
-- Mozi: too little ritual; Xunzi: too much education
-- Daodejing: not enough laws; Zhuangzi: not enough war
-+ Analects: departing from early Zhou tradition; Xunzi: unmanaged desire
-- Mengzi: people born bad; Mozi: people born good
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -768,6 +650,57 @@ function SLIDE_HTML(i,last){
   return {dark:true,html:`<div class="sd-in hero">${last}</div>`};
 }
 
+// Longer deck for "slides before each battle": one fuller slide per thinker.
+const DEEP={
+ 1:[['Confucius','c. 551–479 BCE · The Analects, compiled by his followers over 200+ years','Good order comes from virtue and ritual, not punishment.',[
+   ['The problem','Rule by laws and punishments and people only learn to dodge them. They feel no shame.'],
+   ['His answer','Ritual (li) and good role models train habits until people want to do right on their own.'],
+   ['The ideal person','The junzi does right because it is right, even when nobody notices or rewards him.'],
+   ['Tradition','Rituals can adapt to the present, but only so far: “You begrudge the lamb, I begrudge the ritual.”']]],
+  ['Mozi','c. 470–391 BCE · The Mozi, from the Mohist school','Judge every practice by one test: does it benefit everyone?',[
+   ['The problem','Rulers waste resources on war, lavish music and costly funerals while the people go without.'],
+   ['His answer','Measure everything by benefit to all: food, shelter and a growing population.'],
+   ['Why be good','Heaven and the ghosts watch rulers and reward or punish them. Fate decides nothing; we are responsible.'],
+   ['Against war','Everyone agrees stealing a chicken is wrong. Seizing a whole state is the same act, only far worse.']]],
+  ['Mengzi','c. 372–289 BCE · The Mengzi (Mencius)','Human nature is good: everyone is born with moral sprouts.',[
+   ['The evidence','See a child about to fall into a well and anyone feels alarm and compassion. That is the sprout of humaneness.'],
+   ['Growing it','Sprouts need steady care. The farmer of Song pulled on his to speed them up and killed them all.'],
+   ['Why people go bad','Ox Mountain was green until people cut and grazed it bare. A bad environment strips goodness away.'],
+   ['Rulers','A king who plunders his people loses the title. Killing King Zhòu was killing an outcast, not a ruler.']]]],
+ 2:[['The Daodejing','c. 400–250 BCE, compiled over time · attributed to Laozi, “Old Master,” who may be legendary','The Dao, the way, can’t be put into words. The soft and yielding wins.',[
+   ['The problem','Forcing things, with rules, ambition and war, creates the very disorder it tries to fix.'],
+   ['Its answer','Wuwei: act without interfering. Like water (yin), stay soft and low, and you still wear down stone.'],
+   ['Heaven','Heaven and Earth are not humane. They play no favorites and treat all things alike.'],
+   ['The ideal state','Small, with few desires. It has boats and weapons but never uses them, and no reason to go to war.']]],
+  ['Zhuangzi','c. 369–286 BCE · The Zhuangzi, a Daoist text','Every perspective is limited, so hold your views loosely.',[
+   ['Small views','The cicada laughs at the giant bird, and the morning mushroom never sees a full month. Our view of life is that small.'],
+   ['Labels','Right and wrong, useful and useless: these are standards we invent and then judge everything by.'],
+   ['Helping','Two friends drilled holes in faceless Hundun to give him senses, and he died. Forcing “improvement” can destroy.'],
+   ['Death','Lady Li wept when she was taken from home, then loved her new life. Maybe death is like that.']]]],
+ 3:[['Xunzi','c. 310–235 BCE · The Xunzi','Human nature is bad, but anyone can become good through effort.',[
+   ['The problem','We are born with desires. With too few goods to go around, unregulated desire leads to conflict.'],
+   ['His answer','Education reshapes us, the way steam straightens wood and a whetstone sharpens metal.'],
+   ['Ritual','The sages created ritual to set limits, so people’s desires and the world’s resources fit.'],
+   ['Heaven','Heaven is constant. It doesn’t change for a good king or a bad one, so disasters aren’t punishments.']]],
+  ['Han Feizi','c. 280–233 BCE · The Han Feizi, a Legalist text','Don’t trust anyone’s virtue. Rule by a system.',[
+   ['The problem','Ministers serve their own interests. Lose an inch to them and they gain a yard.'],
+   ['Hide your desires','A ruler who shows what he likes lets ministers fake it and manipulate him.'],
+   ['Name and result','Compare what an official promised with what he actually did.'],
+   ['The two handles','Then reward or punish. With this system, even an ordinary ruler can lead the wise.']]]]};
+function deepSlides(u,n,len,qn,first){
+  const S=[],D=DEEP[u];
+  if(first){S.push(SLIDE_HTML(0));S.push(SLIDE_HTML(1));
+    S.push({dark:false,html:`<div class="sd-in"><h2>How the game works</h2><ol class="steps"><li><b>Answer on your phone</b><span>Questions come one after another for the whole battle.</span></li><li><b>Right answer: take a province</b><span>Wrong answer: your faction loses one.</span></li><li><b>A short review before each battle</b><span>Most provinces after the last battle wins the Mandate of Heaven.</span></li></ol></div>`})}
+  D.forEach(t=>S.push({dark:false,html:`<div class="sd-in one"><div class="lf"><h2>${t[0]}</h2><div class="src">${t[1]}</div><p class="idea">${t[2]}</p></div><dl>${t[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div>`}));
+  S.push({dark:true,html:`<div class="sd-in hero"><h2>Battle ${n}</h2><p>${LESSONS[u].short} · ${qn} questions · ${mmss(len)}<br>Answer on your phone.</p></div>`});
+  return S;
+}
+function buildDeck(){
+  if(H.sm==='between')return deepSlides(H.secs[H.si],H.si+1,H.len,H.qn[H.secs[H.si]],H.si===0);
+  const last=`<h2>Battle time</h2><p>Answer on your phone. Every right answer takes a province for your faction.<br>${H.secs.length} ${H.secs.length===1?'battle':'battles'} of ${mmss(H.len)} each.</p>`;
+  return Array.from({length:SLIDE_COUNT},(x,i)=>SLIDE_HTML(i,last));
+}
+
 const SAGES={
   analects:{cn:'孔',name:'Kongzi',unit:1},mozi:{cn:'墨',name:'Mozi',unit:1},mengzi:{cn:'孟',name:'Mengzi',unit:1},debate1:{cn:'百',name:'Hundred Schools',unit:1},
   ddj:{cn:'老',name:'Laozi',unit:2},zhuangzi:{cn:'莊',name:'Zhuangzi',unit:2},debate2:{cn:'百',name:'Hundred Schools',unit:2},
@@ -801,12 +734,22 @@ const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e
 // ---------- questions ----------
 const Q=[];
 document.getElementById('qbank').textContent.split('\n@').forEach(b=>{
-  const L=b.replace(/^@/,'').trim().split('\n').map(s=>s.trim()).filter(Boolean);if(L.length<6)return;
+  const L=b.replace(/^@/,'').trim().split('\n').map(s=>s.trim()).filter(Boolean);if(L.length<4)return;
   const q={sage:L[0],text:L[1],opts:[],ans:0};
   L.slice(2).forEach(l=>{if(l[0]==='+'||l[0]==='-'){if(l[0]==='+')q.ans=q.opts.length;q.opts.push(l.slice(1).trim())}});
-  if(SAGES[q.sage]&&q.opts.length===4)Q.push(q);
+  if(SAGES[q.sage]&&q.opts.length>=2)Q.push(q);
 });
 const poolOf=u=>Q.map((q,i)=>i).filter(i=>SAGES[Q[i].sage].unit===u);
+// The bank lists the Quick Round (Kahoot short) questions first, so a short game uses the first CORE[u].
+const CORE={1:12,2:8,3:7},SHORT_MIN=13,LONG_MIN=25;
+// Turn "how long is the presentation" into battle length and questions per section.
+function planFor(mins,secs,sm){
+  const n=secs.length,slides=sm==='between'?1.5+n*1.3:3,battle=Math.max(45,Math.min(300,Math.round(((mins-1-slides-n)*60/n)/15)*15));
+  const f=Math.max(0,Math.min(1,(mins-SHORT_MIN)/(LONG_MIN-SHORT_MIN))),qn={};
+  secs.forEach(u=>{const full=poolOf(u).length;qn[u]=Math.min(full,Math.round(CORE[u]+f*(full-CORE[u])))});
+  return {len:battle,qn,slides,total:Object.values(qn).reduce((a,b)=>a+b,0)};
+}
+const deckOf=(d,u)=>{const p=poolOf(u);return d.qn&&d.qn[u]?p.slice(0,d.qn[u]):p};
 
 // ---------- map ----------
 const R=28,HW=Math.sqrt(3)*R;
@@ -882,7 +825,7 @@ const sBad=()=>{tone(110,0,1.2,'sine',.3);tone(165,0,.9,'sine',.1)};
 const sGong=()=>{tone(110,0,3,'sine',.3);tone(165,0,2.2,'sine',.12);tone(231,0,1.4,'sine',.06)};
 function trackHTML(secs,ph,si){
   const items=[['lobby','Join'],['slides','Review']];secs.forEach((u,i)=>items.push(['war'+i,'Battle '+(i+1)]));items.push(['end','Victory']);
-  const cur=ph==='lobby'||ph==='slides'||ph==='end'?ph:'war'+si;const ci=items.findIndex(x=>x[0]===cur);
+  const cur=ph==='lobby'||ph==='end'||(ph==='slides'&&!si)?ph:'war'+si;const ci=items.findIndex(x=>x[0]===cur);
   return `<ol class="track">${items.map((x,i)=>`<li class="${i===ci?'on':i<ci?'done':''}"><span>${x[1]}</span></li>`).join('')}</ol>`;
 }
 function hostBar(){
@@ -893,15 +836,16 @@ function band(right){const st=ST[P.s]||ST[0];return `<div class="band" style="--
 
 // ---------- runtime ----------
 let room=null,canHost=false,roomState='connecting',role=null,H=null,hostTimer=null,pulse=null,playTimer=null;
-let cfg=Object.assign({ns:4,secs:[1,2,3],len:90},ls.get('sages-cfg3')||{});
+let cfg=Object.assign({ns:4,secs:[1,2,3],mins:SHORT_MIN,sm:'first'},ls.get('sages-cfg4')||{});
 let P=Object.assign({id:Math.random().toString(36).slice(2,10),n:'',s:-1},ls.get('sages-player')||{});
 Object.assign(P,{joined:false,hs:null,g:null,bk:null,deck:[],di:0,c:0,w:0,p:0,bc:0,bw:0,bp:0,streak:0,i:0,cur:null,pick:-1,lockUntil:0,missed:[],endAt:0,local:false});
 
 function roster(){
   const out={};if(!room)return out;
   room.peers().forEach(p=>{const v=p.presence||{};
-    if(typeof v.id!=='string'||typeof v.n!=='string'||!Number.isInteger(v.s)||v.s<0||v.s>5)return;
-    out[v.id.slice(0,12)]={id:v.id.slice(0,12),n:v.n.slice(0,18)||'Minister',s:v.s,g:typeof v.g==='string'?v.g:'',
+    if(typeof v.id!=='string'||typeof v.n!=='string'||!Number.isInteger(v.s)||v.s<-2||v.s>5)return;
+    const j=v.j===undefined?(v.s>=0&&!!v.n):v.j===1;if(j&&v.s<0)return;
+    out[v.id.slice(0,12)]={id:v.id.slice(0,12),j,n:v.n.slice(0,18)||(j?'Minister':''),s:v.s,g:typeof v.g==='string'?v.g:'',
       c:Math.max(0,+v.c|0),w:Math.max(0,+v.w|0),p:Math.max(0,+v.p|0),l:v.l&&typeof v.l==='object'?v.l:null}});
   return out;
 }
@@ -909,17 +853,35 @@ function roster(){
 // ================= HOST =================
 function newHost(){
   const caps=capitals(cfg.ns),bots=H?H.bots:[];
-  H={g:Math.random().toString(36).slice(2,8),ph:'lobby',ns:cfg.ns,secs:cfg.secs.slice(),si:0,len:cfg.len*1000,endAt:0,own:TILES.map(()=>-1),caps,
+  const pl=planFor(cfg.mins,cfg.secs,cfg.sm);
+  H={g:Math.random().toString(36).slice(2,8),ph:'lobby',ns:cfg.ns,secs:cfg.secs.slice(),si:0,len:pl.len*1000,qn:pl.qn,sm:cfg.sm,endAt:0,own:TILES.map(()=>-1),caps,
      seen:{},board:{},qstat:{},feed:[],streak:{},bots,win:-1,before:[],bstart:{}};
   caps.forEach((c,k)=>H.own[c]=k);
   H.bots.forEach(b=>Object.assign(b,{c:0,w:0,p:0,st:0,l:null,g:'',s:b.s%H.ns}));
 }
-function hostAll(){const r=roster();H.bots.forEach(b=>r[b.id]=b);Object.values(r).forEach(p=>{if(p.s>=H.ns)delete r[p.id]});return r}
+function hostAll(){const r=roster();H.bots.forEach(b=>r[b.id]=b);Object.values(r).forEach(p=>{if(p.j===false||p.s>=H.ns)delete r[p.id]});return r}
+const choosing=()=>Object.values(roster()).filter(p=>!p.j);
+const RNAMES=['Jade Crane','Bamboo Fox','Quiet River','Iron Lotus','Red Kite','Cloud Heron','Stone Tiger','Silver Carp','Pine Owl','Autumn Wolf','River Otter','Mountain Ox','Night Swallow','Golden Pheasant','Willow Hare','Thunder Ram','Misty Deer','Ember Crow','Snow Magpie','Plum Sparrow'];
+// When the host starts, anyone still choosing gets the missing name and/or faction filled in.
+function assignChoosers(){
+  const as={},taken=new Set(Object.values(hostAll()).map(p=>p.n.toLowerCase())),sizes=ST.slice(0,H.ns).map((s,k)=>Object.values(hostAll()).filter(p=>p.s===k).length);
+  let ri=Math.floor(Math.random()*RNAMES.length);
+  choosing().forEach(p=>{
+    let n=(p.n||'').trim().slice(0,18);
+    if(!n){for(let t=0;t<40;t++){const c=RNAMES[(ri++)%RNAMES.length]+(t>=RNAMES.length?' '+(t-RNAMES.length+2):'');if(!taken.has(c.toLowerCase())){n=c;break}}}
+    taken.add(n.toLowerCase());
+    let k=p.s>=0&&p.s<H.ns?p.s:-1;
+    if(k<0){const m=Math.min(...sizes),o=sizes.map((c,i)=>c===m?i:-1).filter(i=>i>=0);k=o[Math.floor(Math.random()*o.length)]}
+    sizes[k]++;as[p.id]=[n,k]});
+  H.as=as;
+}
+const leaderOf=own=>{const c=ST.slice(0,H.ns).map((s,k)=>count(own,k)),m=Math.max(...c);return c.map((v,k)=>v===m?k:-1).filter(k=>k>=0)};
+const leadLine=ks=>ks.length===1?`${ST[ks[0]].name} is in the lead`:`${ks.map(k=>ST[k].name).join(' and ')} are tied for the lead`;
 const teamTotals=k=>Object.values(H.board).filter(b=>b.s===k).reduce((a,b)=>({c:a.c+b.c,w:a.w+b.w}),{c:0,w:0});
 function payload(){
   const tm=ST.slice(0,H.ns).map((s,k)=>[count(H.own,k),count(H.own,k)-(H.before[k]??count(H.own,k))]);
   const top=Object.values(H.board).sort((a,b)=>b.p-a.p).slice(0,5).map(b=>[b.n,b.p,b.s]);
-  return {v:3,g:H.g,ph:H.ph,ns:H.ns,secs:H.secs,si:H.si,rem:H.ph==='war'?Math.max(0,H.endAt-Date.now()):0,len:H.len,own:H.own.map(o=>o<0?'.':String(o)).join(''),tm,top,win:H.win};
+  return {v:3,g:H.g,ph:H.ph,ns:H.ns,secs:H.secs,si:H.si,rem:H.ph==='war'?Math.max(0,H.endAt-Date.now()):0,len:H.len,qn:H.qn,as:H.as||{},rv:H.rv?1:0,own:H.own.map(o=>o<0?'.':String(o)).join(''),tm,top,win:H.win};
 }
 function send(){if(room)room.emit('state',payload()).catch(()=>{})}
 function syncSeen(){Object.values(hostAll()).forEach(p=>{H.seen[p.id]={c:p.c,w:p.w,i:p.l?p.l.i:-1}})}
@@ -940,7 +902,7 @@ function hostProcess(){
 }
 function botsTick(){
   if(!H||H.ph!=='war')return;const now=Date.now();
-  H.bots.forEach(b=>{if(now<b.next)return;const d=poolOf(H.secs[H.si]),qi=d[(b.c+b.w)%d.length],ok=Math.random()<b.acc;
+  H.bots.forEach(b=>{if(now<b.next)return;const d=deckOf(H,H.secs[H.si]),qi=d[(b.c+b.w)%d.length],ok=Math.random()<b.acc;
     if(ok){b.c++;b.st++;b.p+=100+Math.min(100,20*(b.st-1))}else{b.w++;b.st=0}
     b.l={q:qi,k:ok?1:0,i:b.c+b.w};b.g=H.g;b.next=now+(ok?3000:5500)+Math.random()*5000});
 }
@@ -953,14 +915,15 @@ function hostGo(ph){ // move the class to a phase
   if(ph==='war'){syncSeen();H.before=ST.slice(0,H.ns).map((s,k)=>count(H.own,k));H.bstart={};Object.entries(H.board).forEach(([id,b])=>H.bstart[id]=b.p);
     H.feed=[];H.endAt=Date.now()+H.len;H.bots.forEach(b=>b.next=Date.now()+2500+Math.random()*4000);sGong()}
   if(ph==='recap'){hostProcess();sGong()}
-  if(ph==='end'){H.win=ST.slice(0,H.ns).map((s,k)=>k).sort((a,b)=>count(H.own,b)-count(H.own,a)||teamTotals(b).c-teamTotals(a).c)[0];sGong()}
+  if(ph==='end'){H.rv=0;H.win=ST.slice(0,H.ns).map((s,k)=>k).sort((a,b)=>count(H.own,b)-count(H.own,a)||teamTotals(b).c-teamTotals(a).c)[0];sGong()}
   send();renderHost();
 }
 function hostAdvance(){
-  if(H.ph==='lobby'){H.sl=0;hostGo('slides')}
-  else if(H.ph==='slides'){if(H.sl<SLIDE_COUNT-1){H.sl++;renderHost()}else hostGo('war')}
+  if(H.ph==='lobby'){assignChoosers();H.sl=0;H.dk=buildDeck();hostGo('slides')}
+  else if(H.ph==='end'){if(!H.rv){H.rv=1;sGong();send();renderHost()}}
+  else if(H.ph==='slides'){if(H.sl<H.dk.length-1){H.sl++;renderHost()}else hostGo('war')}
   else if(H.ph==='war')hostGo('recap');
-  else if(H.ph==='recap'){if(H.si+1<H.secs.length){H.si++;hostGo('war')}else hostGo('end')}
+  else if(H.ph==='recap'){if(H.si+1<H.secs.length){H.si++;if(H.sm==='between'){H.sl=0;H.dk=buildDeck();hostGo('slides')}else hostGo('war')}else hostGo('end')}
 }
 function hostLoop(){
   clearInterval(hostTimer);clearInterval(pulse);
@@ -990,16 +953,26 @@ function updateWar(left){
 }
 function qrSVG(){try{const q=qrcode(0,'M');q.addData(JOIN_URL);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){return ''}}
 function settingsHTML(){
-  return `<details class="set"><summary>Settings · ${cfg.ns} factions · ${cfg.secs.length} sections · ${cfg.len<120?cfg.len+' sec':cfg.len/60+' min'} battles</summary>
+  const pl=planFor(cfg.mins,cfg.secs,cfg.sm),bl=pl.len<120?pl.len+' sec':(pl.len/60)+' min';
+  return `<details class="set"><summary>Settings · ${cfg.mins} min presentation · ${cfg.ns} factions</summary>
+   <div class="lab">How long is the presentation?</div>
+   <div class="chips" id="c-mode"><button class="chip" aria-pressed="${cfg.mins===SHORT_MIN}" data-v="${SHORT_MIN}">Short · ${SHORT_MIN} min</button><button class="chip" aria-pressed="${cfg.mins===LONG_MIN}" data-v="${LONG_MIN}">Long · ${LONG_MIN} min</button></div>
+   <div class="slide-row"><input type="range" id="c-min" min="8" max="30" step="1" value="${cfg.mins}" aria-label="Presentation minutes"><output id="o-min">${cfg.mins} min</output></div>
+   <p class="mute" id="o-plan" style="font-size:13px;margin-top:6px">${planLine(pl,cfg.secs)}</p>
+   <div class="lab">Slides</div><div class="chips" id="c-sm"><button class="chip" aria-pressed="${cfg.sm!=='between'}" data-v="0">All at the start · 6 slides</button><button class="chip" aria-pressed="${cfg.sm==='between'}" data-v="1">Before each battle · longer</button></div>
    <div class="lab">Factions</div><div class="chips" id="c-ns">${[2,3,4,5,6].map(v=>`<button class="chip" aria-pressed="${cfg.ns===v}" data-v="${v}">${v}</button>`).join('')}</div>
-   <div class="lab">Battles (one per section)</div><div class="chips" id="c-sc">${[1,2,3].map(u=>`<button class="chip" aria-pressed="${cfg.secs.includes(u)}" data-v="${u}">${LESSONS[u].short} <small>${poolOf(u).length}</small></button>`).join('')}</div>
-   <div class="lab">Battle length</div><div class="chips" id="c-ln">${[60,90,120,180].map(v=>`<button class="chip" aria-pressed="${cfg.len===v}" data-v="${v}">${v<120?v+' sec':v/60+' min'}</button>`).join('')}</div>
-   <p class="mute" style="font-size:13px;margin-top:12px">About ${Math.round(4+cfg.secs.length*(cfg.len/60+.75)+1)} minutes in total, including about 3 minutes of review slides.</p></details>`;
+   <div class="lab">Sections</div><div class="chips" id="c-sc">${[1,2,3].map(u=>`<button class="chip" aria-pressed="${cfg.secs.includes(u)}" data-v="${u}">${LESSONS[u].short}</button>`).join('')}</div></details>`;
 }
+function planLine(pl,secs){const bl=pl.len<120?pl.len+' sec':(pl.len%60?mmss(pl.len*1000):pl.len/60+' min');
+  return `${secs.length} ${secs.length===1?'battle':'battles'} of ${bl} · ${pl.total} questions (${secs.map(u=>pl.qn[u]).join(' / ')}) · about ${Math.round(1+pl.slides+secs.length*(pl.len/60+1))} min in all with slides and recaps`}
 function bindSettings(){
-  const bind=(id,f)=>app.querySelectorAll('#'+id+' .chip').forEach(b=>b.onclick=()=>{f(+b.dataset.v);ls.set('sages-cfg3',cfg);newHost();send();renderHost();const d=app.querySelector('details.set');if(d)d.open=true});
-  bind('c-ns',v=>cfg.ns=v);bind('c-ln',v=>cfg.len=v);
+  const redo=()=>{ls.set('sages-cfg4',cfg);newHost();send();renderHost();const d=app.querySelector('details.set');if(d)d.open=true};
+  const bind=(id,f)=>app.querySelectorAll('#'+id+' .chip').forEach(b=>b.onclick=()=>{f(+b.dataset.v);redo()});
+  bind('c-ns',v=>cfg.ns=v);bind('c-mode',v=>cfg.mins=v);bind('c-sm',v=>cfg.sm=v?'between':'first');
   bind('c-sc',v=>{cfg.secs=cfg.secs.includes(v)?cfg.secs.filter(u=>u!==v):[...cfg.secs,v].sort();if(!cfg.secs.length)cfg.secs=[v]});
+  const r=app.querySelector('#c-min');if(r){
+    r.oninput=()=>{const m=+r.value;app.querySelector('#o-min').textContent=m+' min';app.querySelector('#o-plan').textContent=planLine(planFor(m,cfg.secs,cfg.sm),cfg.secs)};
+    r.onchange=()=>{cfg.mins=+r.value;redo()}}
 }
 function hardOf(stats,min){return Object.entries(stats).filter(([q,s])=>s[0]+s[1]>=min).map(([q,s])=>({q:+q,acc:s[0]/(s[0]+s[1]),n:s[0]+s[1]})).sort((a,b)=>a.acc-b.acc)}
 const hqHTML=h=>{const q=Q[h.q];return `<div class="box hq"><h3>${esc(SAGES[q.sage].name)} · ${Math.round(h.acc*100)}% of ${h.n} answers right</h3><p class="q">${esc(q.text)}</p><p class="a">${esc(q.opts[q.ans])}</p></div>`};
@@ -1008,16 +981,17 @@ function renderHost(){
   const map=`<div class="map" id="hostmap">${mapSVG(H.own,H.caps,H.ns,'Territory map')}</div>`;
   let body='';
   if(H.ph==='lobby'){
-    const ps=Object.values(hostAll());
+    const ps=Object.values(hostAll()),ch=choosing(),onSite=ps.length+ch.length;
     body=`<div class="stage"><div class="lobby"><h1>Join the war</h1>
       <div class="joinrow"><div class="qr">${qrSVG()}</div><div><ol class="steps3"><li>Scan the code with your phone camera</li><li>Type your name, then pick a faction or tap Random</li><li>Watch this screen: a quick review, then three battles</li></ol><div class="url">${esc(MQ.shortUrl())}</div><p class="mute" style="font-size:15px;margin-top:6px">No QR? Open the link and enter game code <b style="color:var(--text);font-size:20px;letter-spacing:.08em">${esc(MQ.code)}</b></p></div></div>
+      <div class="onsite"><b>${onSite}</b> on the site <span>·</span> ${ps.length} joined${ch.length?` <span>·</span> ${ch.length} still choosing`:''}${ch.length?`<p class="mute">Anyone still choosing gets a random name or faction when you start, so nobody is left out.${ch.some(p=>p.n)?' Typing now: '+ch.filter(p=>p.n).map(p=>esc(p.n)).join(', ')+'.':''}</p>`:''}</div>
       <div class="facs">${ST.slice(0,H.ns).map((s,k)=>{const m=ps.filter(p=>p.s===k);return `<div class="fac" style="--c:${s.hex}"><div class="hd"><span class="glyph cn">${s.cn}</span><b>${s.name}</b><span class="num">${m.length}</span></div><ul>${m.map(p=>`<li>${esc(p.n)}</li>`).join('')||'<li>Waiting for players</li>'}</ul></div>`}).join('')}</div></div>
-     <div class="rail">${map}<button class="btn acc wide" id="adv" ${ps.length?'':'disabled'}>Start the slides<span class="k">Enter</span></button>${settingsHTML()}
+     <div class="rail">${map}<button class="btn acc wide" id="adv" ${onSite?'':'disabled'}>Start the slides<span class="k">Enter</span></button>${settingsHTML()}
       <div style="display:flex;justify-content:space-between;gap:12px">${H.bots.length?'<button class="link" id="nobots">Remove demo players</button>':'<button class="link" id="bots">Add 12 demo players</button>'}<button class="link" id="back">Exit host mode</button></div></div></div>`;
   } else if(H.ph==='slides'){
-    const sl=SLIDE_HTML(H.sl,`<h2>Battle time</h2><p>Answer on your phone. Every right answer takes a province for your faction.<br>${H.secs.length} ${H.secs.length===1?'battle':'battles'} of ${mmss(H.len)} each.</p>`);
+    if(!H.dk)H.dk=buildDeck();const sl=H.dk[H.sl]||H.dk[0];
     body=`<div class="deckwrap"><div class="frame"><div class="sd${sl.dark?' dk':''}">${sl.html}</div></div>
-      <div class="deckbar"><button class="btn line" id="sback" ${H.sl?'':'disabled'}>← Back</button><span class="count">${H.sl+1} / ${SLIDE_COUNT}</span><button class="btn acc" id="adv">${H.sl<SLIDE_COUNT-1?'Next':'Start Battle 1 · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
+      <div class="deckbar"><button class="btn line" id="sback" ${H.sl?'':'disabled'}>← Back</button><span class="count">${H.sl+1} / ${H.dk.length}</span><button class="btn acc" id="adv">${H.sl<H.dk.length-1?'Next':'Start Battle '+(H.si+1)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
   } else if(H.ph==='war'){
     body=`<div class="stage">${map}<div class="rail"><div class="box"><h3>Battle ${H.si+1} · ${esc(LESSONS[H.secs[H.si]].short)}</h3><div class="clock" id="clock">${mmss(H.endAt-Date.now())}</div><div class="burn"><b></b></div></div>
       <div class="box"><div class="rows" id="stand"></div></div><div class="box"><h3>Battle reports</h3><ul class="list feed" id="feed"></ul></div><div class="box"><h3>Top players</h3><ol class="list" id="topm"></ol></div>
@@ -1025,20 +999,24 @@ function renderHost(){
   } else if(H.ph==='recap'){
     const gained=Object.entries(H.board).map(([id,b])=>({n:b.n,s:b.s,v:b.p-(H.bstart[id]||0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
     const hard=hardOf(H.qstat[H.si]||{},2)[0],last=H.si+1>=H.secs.length;
-    body=`<div class="stage">${map}<div class="rail"><div class="box"><h2 style="font-size:30px;margin-bottom:16px">Battle ${H.si+1} results</h2><div class="rows">${standingsHTML(true)}</div></div>
+    body=`<div class="stage">${map}<div class="rail"><div class="box"><h2 style="font-size:30px;margin-bottom:4px">Battle ${H.si+1} results</h2><p class="lead">${last?'That was the final battle. Top player and winning faction are next.':leadLine(leaderOf(H.own))+' after '+(H.si+1)+' of '+H.secs.length+' battles.'}</p><div class="rows">${standingsHTML(true)}</div></div>
       <div class="box"><h3>Best this battle</h3><ol class="list">${topList(gained,3)}</ol></div>${hard?hqHTML(hard):''}
-      <button class="btn acc wide" id="adv">${last?'Reveal the winner':'Start Battle '+(H.si+2)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
+      <button class="btn acc wide" id="adv">${last?'Reveal the top player':H.sm==='between'?'Review for Battle '+(H.si+2):'Start Battle '+(H.si+2)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
   } else {
-    const w=ST[H.win],lead=Object.values(H.board).map(b=>({n:b.n,s:b.s,v:b.p})).sort((a,b)=>b.v-a.v);
+    const w=ST[H.win],lead=Object.values(H.board).map(b=>({n:b.n,s:b.s,v:b.p,c:b.c,w:b.w})).sort((a,b)=>b.v-a.v),mvp=lead[0];
     const all={};Object.values(H.qstat).forEach(qs=>Object.entries(qs).forEach(([q,s])=>{const a=all[q]||(all[q]=[0,0]);a[0]+=s[0];a[1]+=s[1]}));
-    const hard=hardOf(all,2).filter(h=>h.acc<.75).slice(0,4);H.before=[];
-    body=`<div class="stage">${map}<div class="rail"><div class="winner" style="background:${w.hex}"><span class="glyph cn">${w.cn}</span><div><h1>${w.name} wins the Mandate of Heaven</h1><p>${count(H.own,H.win)} of ${TILES.length} provinces after ${H.secs.length} ${H.secs.length===1?'battle':'battles'}</p></div></div>
-      <div class="box"><div class="rows">${standingsHTML(false)}</div></div><div class="box"><h3>Top players</h3><ol class="list">${topList(lead,5)}</ol></div>
+    const hard=hardOf(all,2).filter(h=>h.acc<.75).slice(0,4);
+    const mvpBox=mvp?`<div class="box mvp"><h3>Top player</h3><div class="mvpn">${esc(mvp.n)}</div><p class="mute">${ST[mvp.s].name} · ${mvp.v} points · ${mvp.c} right${mvp.c+mvp.w?' ('+Math.round(100*mvp.c/(mvp.c+mvp.w))+'%)':''}</p></div>`:'';
+    body=!H.rv?`<div class="stage">${map}<div class="rail">${mvpBox}<div class="box"><h3>Top players</h3><ol class="list">${topList(lead,5)}</ol></div>
+      <button class="btn acc wide" id="adv">Reveal the winning faction<span class="k">Enter</span></button></div></div>`
+    :`<div class="stage">${map}<div class="rail"><div class="winner" style="background:${w.hex}"><span class="glyph cn">${w.cn}</span><div><h1>${w.name} wins the Mandate of Heaven</h1><p>${count(H.own,H.win)} of ${TILES.length} provinces after ${H.secs.length} ${H.secs.length===1?'battle':'battles'}</p></div></div>
+      <div class="box"><div class="rows">${standingsHTML(false)}</div></div>${mvp?`<div class="box"><h3>Top player</h3><p style="font-size:18px"><b>${esc(mvp.n)}</b> <span class="mute">· ${ST[mvp.s].name} · ${mvp.v} points</span></p></div>`:''}
       <button class="btn line wide" id="again">New game with the same players</button></div></div>
       ${hard.length?`<h2 style="font-size:30px;margin:34px 0 0">Worth one more look</h2><div class="review">${hard.map(hqHTML).join('')}</div>`:''}`;
   }
+  const setOpen=!!(app.querySelector('details.set')||{}).open;
   app.innerHTML=`<div class="wrap">${hostBar()}${body}</div>`;
-  bindTop();
+  bindTop();{const d=app.querySelector('details.set');if(d&&setOpen)d.open=true}
   if(H.ph==='lobby'){bindSettings();const b=app.querySelector('#bots');if(b)b.onclick=addBots;const nb=app.querySelector('#nobots');if(nb)nb.onclick=()=>{H.bots=[];renderHost()};
     app.querySelector('#back').onclick=()=>{MQ.leaveHost();role=null;clearInterval(hostTimer);clearInterval(pulse);renderJoin()}}
   if(H.ph==='war')updateWar(H.endAt-Date.now());
@@ -1048,21 +1026,22 @@ function renderHost(){
 }
 
 // ================= PLAYER =================
-const pres=()=>{if(room&&!P.local)room.presence({id:P.id,n:P.n,s:P.s,g:P.g,c:P.c,w:P.w,p:P.p,l:P.cur&&P.pick>=0?{q:P.cur.qi,k:P.pick===Q[P.cur.qi].ans?1:0,i:P.i}:null}).catch(()=>{})};
+const pres=()=>{if(!room||P.local||role==='host'||(window.MQ&&MQ.host))return;const j=!!P.joined;room.presence({id:P.id,j:j?1:0,n:j?P.n:(P.dn??P.n??''),s:j?P.s:(P.s>=0?P.s:-1),g:P.g,c:P.c,w:P.w,p:P.p,l:P.cur&&P.pick>=0?{q:P.cur.qi,k:P.pick===Q[P.cur.qi].ans?1:0,i:P.i}:null}).catch(()=>{})};
+let presT=null;const presSoon=()=>{clearTimeout(presT);presT=setTimeout(pres,700)};
 const saveP=()=>ls.set('sages-player',{id:P.id,n:P.n,s:P.s,g:P.g,c:P.c,w:P.w,p:P.p,i:P.i});
 function renderJoin(){
   role=null;clearInterval(playTimer);document.body.dataset.mode='player';
-  const ns=P.hs?P.hs.ns:cfg.ns,r=Object.values(roster());
+  const ns=P.hs?P.hs.ns:cfg.ns,r=Object.values(roster()).filter(p=>p.j);
   const counts=ST.slice(0,ns).map((s,k)=>r.filter(p=>p.s===k&&p.id!==P.id).length);
   if(P.s>=ns)P.s=-1;
   const live=roomState!=='off';
   app.innerHTML=`<div class="phone"><div class="pbody">
    <div class="wordmark"><span class="glyph cn">命</span>Mandate of the Sages</div>
    <div><h1>Join the war</h1><p class="mute" style="margin-top:8px;font-size:16px">After a quick review on the big screen come the battles. Every right answer on your phone takes a province for your faction on the big screen.</p></div>
-   ${live?`<form id="jf" class="pcard" style="display:grid;gap:18px"><div class="field"><label for="nick">Your name</label><input id="nick" maxlength="18" autocomplete="off" autocapitalize="words" value="${esc(P.n)}" placeholder="First name"></div>
+   ${live?`<form id="jf" class="pcard" style="display:grid;gap:18px"><div class="field"><label for="nick">Your name</label><input id="nick" maxlength="18" autocomplete="off" autocapitalize="words" value="${esc(P.dn??P.n)}" placeholder="First name"></div>
      <div class="field"><label>Pick a faction</label>
-     <div class="pick">${ST.slice(0,ns).map((s,k)=>`<button type="button" style="--c:${s.hex}" aria-pressed="${P.s===k}" data-k="${k}"><span class="cn">${s.cn}</span><span><b>${s.name}</b><small>${counts[k]} ${counts[k]===1?'player':'players'}</small></span></button>`).join('')}
-      <button type="button" class="rand" aria-pressed="${P.s===-2}" data-k="-2"><b style="font-family:Archivo">Random</b><small class="mute">joins the smallest faction</small></button></div></div>
+     <div class="pick">${ST.slice(0,ns).map((s,k)=>`<button type="button" style="--c:${s.hex}" aria-pressed="${P.s===k}" data-k="${k}"><span class="cn">${s.cn}</span><span><b>${s.name}</b><small data-cnt="${k}">${counts[k]} ${counts[k]===1?'player':'players'}</small></span></button>`).join('')}
+      <button type="button" class="rand" aria-pressed="${P.s===-2}" data-k="-2"><b style="font-family:Archivo">Random faction</b><small class="mute">puts you where players are needed</small></button></div></div>
      <button class="btn acc wide" type="submit">Join the war</button></form>`
    :MQ.code?`<div class="pcard"><b>Connecting to game ${esc(MQ.code)}…</b><p class="mute" style="margin-top:6px;font-size:15px">${roomState==='off'?'Couldn\'t reach the game server. Check your Wi‑Fi and reload, or practice on your own.':'One moment.'}</p></div>`
    :`<form id="cf" class="pcard" style="display:grid;gap:14px"><div class="field"><label for="gcode">Game code</label><input id="gcode" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="On the big screen" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700"></div><button class="btn acc wide" type="submit">Find the game</button></form>`}
@@ -1070,7 +1049,9 @@ function renderJoin(){
   </div></div>`;
   bindTop();
   const f=app.querySelector('#jf');
-  if(f){app.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{P.s=+b.dataset.k;app.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  if(f){app.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{P.s=+b.dataset.k;app.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));presSoon()});
+    app.querySelector('#nick').oninput=e=>{P.dn=e.target.value.trim().slice(0,18);presSoon()};
+    pres();
     f.onsubmit=e=>{e.preventDefault();const n=app.querySelector('#nick').value.trim().slice(0,18);if(!n){app.querySelector('#nick').focus();return}
       if(P.s===-1){app.querySelector('.pick').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240});return}
       if(P.s<0){const min=Math.min(...counts);const o=counts.map((c,k)=>c===min?k:-1).filter(k=>k>=0);P.s=o[Math.floor(Math.random()*o.length)]}
@@ -1079,12 +1060,12 @@ function renderJoin(){
   app.querySelector('#host').onclick=()=>{if(MQ.host&&room){role='host';newHost();send();renderHost();hostLoop()}else MQ.newHost()};
   const cf=app.querySelector('#cf');if(cf)cf.onsubmit=e=>{e.preventDefault();if(!MQ.goCode(app.querySelector('#gcode').value))app.querySelector('#gcode').focus()};
   app.querySelector('#prac').onclick=()=>{role='player';P.local=true;P.joined=true;if(P.s<0)P.s=1;P.n=P.n||'You';
-    P.hs=null;P.g=null;apply({v:3,g:'solo'+Date.now(),ph:'war',ns:4,secs:cfg.secs.slice(),si:0,rem:60000,len:60000,own:'',tm:[],top:[],win:-1},true)};
+    P.hs=null;P.g=null;apply({v:3,g:'solo'+Date.now(),ph:'war',ns:4,secs:cfg.secs.slice(),si:0,rem:60000,len:60000,qn:planFor(cfg.mins,cfg.secs,cfg.sm).qn,own:'',tm:[],top:[],win:-1},true)};
 }
 function startBattle(d){
   P.bk=d.g+':'+d.si;
   if(P.g!==d.g){const sv=ls.get('sages-player');if(sv&&sv.g===d.g){P.c=sv.c|0;P.w=sv.w|0;P.p=sv.p|0;P.i=sv.i|0}else{P.c=P.w=P.p=P.i=0}P.g=d.g;P.missed=[]}
-  P.bc=P.bw=P.bp=0;P.streak=0;P.deck=shuffle(poolOf(d.secs[d.si]));P.di=0;P.endAt=Date.now()+d.rem;sGong();nextQ();
+  P.bc=P.bw=P.bp=0;P.streak=0;P.deck=shuffle(deckOf(d,d.secs[d.si]));P.di=0;P.endAt=Date.now()+d.rem;sGong();nextQ();
   clearInterval(playTimer);playTimer=setInterval(playTick,200);
 }
 function playTick(){
@@ -1093,7 +1074,7 @@ function playTick(){
   if(nb){if(Date.now()>=P.lockUntil){if(nb.disabled){nb.disabled=false;nb.textContent='Next question'}}else nb.textContent=`Next in ${Math.ceil((P.lockUntil-Date.now())/1000)}s`}
   if(left<=0){clearInterval(playTimer);if(P.local)localAdvance();else renderPlayer()}
 }
-function nextQ(){if(!P.deck.length)return;const qi=P.deck[P.di%P.deck.length];P.di++;if(P.di%P.deck.length===0)P.deck=shuffle(P.deck);P.cur={qi,ord:shuffle([0,1,2,3])};P.pick=-1;renderPlayer()}
+function nextQ(){if(!P.deck.length)return;const qi=P.deck[P.di%P.deck.length];P.di++;if(P.di%P.deck.length===0)P.deck=shuffle(P.deck);P.cur={qi,ord:shuffle(Q[qi].opts.map((o,i)=>i))};P.pick=-1;renderPlayer()}
 function pickAns(oi){
   if(P.pick>=0||Date.now()>P.endAt)return;const q=Q[P.cur.qi];P.pick=oi;P.i++;
   if(oi===q.ans){P.c++;P.bc++;P.streak++;const g=100+Math.min(100,20*(P.streak-1));P.p+=g;P.bp+=g;P.lockUntil=Date.now()+700;sGood()}
@@ -1108,10 +1089,12 @@ function localAdvance(){
 }
 function apply(d,force){
   const prev=P.hs;P.hs=d;
+  if(!P.joined&&!P.local&&d.ph!=='lobby'&&d.as&&Array.isArray(d.as[P.id])){const [n,k]=d.as[P.id];
+    if(typeof n==='string'&&Number.isInteger(k)&&k>=0&&k<d.ns){P.n=n.slice(0,18);P.s=k;P.joined=true;role='player';saveP();pres();force=true}}
   if(!P.joined){if((!prev||prev.ns!==d.ns)&&!app.querySelector('#nick:focus'))renderJoin();return}
   if(P.s>=d.ns){P.joined=false;P.s=-1;renderJoin();return}
   if(d.ph==='war'){if(P.bk!==d.g+':'+d.si)startBattle(d);else P.endAt=Math.min(P.endAt,Date.now()+d.rem+500);if(!prev||prev.ph!=='war')renderPlayer();return}
-  if(force||!prev||prev.ph!==d.ph||prev.si!==d.si){clearInterval(playTimer);if(d.ph==='end'||d.ph==='recap')sGong();if(d.ph==='lobby'&&P.g!==d.g){P.c=P.w=P.p=P.i=0;P.g=null}renderPlayer()}
+  if(force||!prev||prev.ph!==d.ph||prev.si!==d.si||prev.rv!==d.rv){clearInterval(playTimer);if((d.ph==='end'||d.ph==='recap')&&!(prev&&prev.ph===d.ph&&prev.si===d.si))sGong();if(d.ph==='lobby'&&P.g!==d.g){P.c=P.w=P.p=P.i=0;P.g=null}renderPlayer()}
 }
 function renderPlayer(){
   document.body.dataset.mode='player';
@@ -1120,14 +1103,14 @@ function renderPlayer(){
   const page=(right,inner)=>{app.innerHTML=`<div class="phone">${band(right)}<div class="pbody">${inner}</div></div>`;bindTop()};
   const tilesStat=myTiles!=null?`<div class="stat"><b>${myTiles}</b><span>provinces</span></div>`:'';
   if(!d||d.ph==='lobby'){
-    const mates=Object.values(roster()).filter(p=>p.s===P.s).length;
+    const mates=Object.values(roster()).filter(p=>p.j&&p.s===P.s).length;
     page('',`<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">You're with ${st.name}</div>
       <p class="mute" style="margin-top:8px">${mates} ${mates===1?'player':'players'} in your faction so far.<br>Watch the big screen. The review starts soon.</p></div>
       <div class="foot"><button class="link" id="chg">Change name or faction</button></div>`);
     app.querySelector('#chg').onclick=()=>{P.joined=false;renderJoin()};return}
   if(d.ph==='slides'){
     page(tilesStat,`<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">Eyes on the big screen</div>
-      <p class="mute" style="margin-top:8px">Quick review first. Battle 1 starts on your phone right after the slides.</p></div>`);return}
+      <p class="mute" style="margin-top:8px">Quick review first. Battle ${d.si+1} starts on your phone right after the slides.</p></div>`);return}
   if(d.ph==='war'){
     const clock=`<div class="stat"><b id="pclock">${mmss(P.endAt-Date.now())}</b><span>${P.p} pts${P.streak>1?' · '+P.streak+' streak':''}</span></div>`;
     if(Date.now()>P.endAt||!P.cur){
@@ -1144,11 +1127,12 @@ function renderPlayer(){
     const dl=d.tm&&d.tm[P.s]?d.tm[P.s][1]:null;
     page(tilesStat,`<div class="pcard"><div class="big">Battle ${d.si+1} results</div>
       ${dl!=null?`<p style="font-size:17px;margin:8px 0 0">${st.name} ${dl>=0?'gained':'lost'} <b class="${dl>=0?'up':'dn'}">${Math.abs(dl)}</b> ${Math.abs(dl)===1?'province':'provinces'} and now holds ${myTiles}.</p>`:''}
+      ${!P.local&&d.tm&&d.tm.length&&d.si+1<d.secs.length?`<p class="mute" style="margin-top:8px">${(()=>{const m=Math.max(...d.tm.map(t=>t[0])),ks=d.tm.map((t,k)=>t[0]===m?k:-1).filter(k=>k>=0);return ks.length===1?(ks[0]===P.s?'Your faction is in the lead.':ST[ks[0]].name+' is in the lead.'):'Tied for the lead: '+ks.map(k=>ST[k].name).join(' and ')+'.'})()}</p>`:''}
       <div class="stats" style="margin-top:16px"><div><b>${P.bc}</b><span>right</span></div><div><b>${P.bw}</b><span>wrong</span></div><div><b>+${P.bp}</b><span>points</span></div></div></div>
       ${P.local?`<button class="btn acc wide" id="ladv">${d.si+1<d.secs.length?'Start Battle '+(d.si+2):'See results'}</button>`:'<p class="mute center" style="font-size:14px">Look up for the hardest question of the round.</p>'}`);
     const la=app.querySelector('#ladv');if(la)la.onclick=localAdvance;return}
-  const w=!P.local?ST[d.win]:null;
-  page(tilesStat,`<div class="pcard center">${w?`<div class="waitglyph cn" style="--c:${w.hex}">${w.cn}</div><div class="big">${w.name} wins</div><p class="mute" style="margin-top:6px">${d.win===P.s?'Your faction won the realm.':`${st.name} finished with ${myTiles} ${myTiles===1?'province':'provinces'}.`}</p>`:'<div class="big">Practice complete</div>'}
+  const w=!P.local&&d.rv?ST[d.win]:null;
+  page(tilesStat,`<div class="pcard center">${w?`<div class="waitglyph cn" style="--c:${w.hex}">${w.cn}</div><div class="big">${w.name} wins</div><p class="mute" style="margin-top:6px">${d.win===P.s?'Your faction won the realm.':`${st.name} finished with ${myTiles} ${myTiles===1?'province':'provinces'}.`}</p>`:(P.local?'<div class="big">Practice complete</div>':'<div class="big">Final scores are in</div><p class="mute" style="margin-top:6px">Look up: top player first, then the winning faction.</p>')}
      <div class="stats" style="margin-top:16px"><div><b>${P.c}</b><span>right</span></div><div><b>${P.w}</b><span>wrong</span></div><div><b>${P.p}</b><span>points</span></div></div>
      ${d.top&&d.top.length?`<ol class="list" style="margin-top:18px;text-align:left">${d.top.map((x,i)=>`<li><span class="rk">${i+1}</span><span class="dot" style="background:${(ST[x[2]]||ST[0]).hex}"></span>${esc(x[0])}<span class="v">${+x[1]||0}</span></li>`).join('')}</ol>`:''}</div>
      ${P.local?'<button class="btn wide" id="re">Done</button>':''}
@@ -1174,7 +1158,7 @@ function boot(){
     room.on('state',onState,()=>{roomState='off';if(!role)renderJoin()});
     room.onPeers(ch=>{
       if(role==='host'&&H){if(ch.joined.length)send();if(H.ph==='lobby')renderHost();else{const pc=app.querySelector('#pcount');if(pc)pc.textContent=Object.keys(hostAll()).length}}
-      else if(!role&&!P.joined&&!app.querySelector('#nick:focus'))renderJoin();
+      else if(!role&&!P.joined){const r=Object.values(roster()).filter(p=>p.j&&p.id!==P.id);app.querySelectorAll('[data-cnt]').forEach(el=>{const n=r.filter(p=>p.s===+el.dataset.cnt).length;el.textContent=n+(n===1?' player':' players')})}
       else if(role==='player'&&(!P.hs||P.hs.ph==='lobby'))renderPlayer();
     },()=>{});
     if(MQ.host&&!role){role='host';newHost();send();renderHost();hostLoop()}else if(!role)renderJoin();

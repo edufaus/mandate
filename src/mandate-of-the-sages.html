@@ -1,0 +1,1106 @@
+<title>Mandate of the Sages</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Source+Serif+4:opsz,wght@8..60,700&family=Inter:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a class presentation; the projector is a game board, the phone is a controller
+   IDEA a Warring States war table: the hex map of the plains is the board, factions are inked regions with seal capitals
+   PICTURE the map, lit on a dark table for the host; the player's faction colour fills the phone header
+   COLOUR host: charcoal #111315 table, warm white text, vermilion action; player: warm white, ink, faction colour leads
+   TYPE Archivo for headings and numbers, Inter for reading, Ma Shan Zheng only for faction seals
+   LAYOUT host: board left, command rail right; phone: faction band, one column, thumb-sized answers */
+:root{color-scheme:light;--acc:#d9432a;--ok:#2f8a5b;--bad:#d9432a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
+body,body[data-mode=player]{--bg:#f5f2ec;--panel:#fff;--line:#e5ded1;--text:#1b1916;--mute:#6d665c;--soft:#f0ebe2;background:var(--bg);color:var(--text)}
+body[data-mode=host]{--bg:#111315;--panel:#1a1d21;--line:#2b3036;--text:#f3efe7;--mute:#9aa1a9;--soft:#22262b;color-scheme:dark}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+.cn{font-family:"Ma Shan Zheng",serif;font-weight:400;line-height:1}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1480px;margin:0 auto;padding-block:14px 32px;padding-left:max(2.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.5vw,16px,env(safe-area-inset-right,0px))}
+.mute{color:var(--mute)}
+.num{font-family:Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.glyph{display:inline-grid;place-items:center;border-radius:8px;color:#fff;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+/* buttons */
+.btn{background:var(--text);color:var(--bg);border:0;border-radius:12px;padding:13px 22px;font-weight:700;font-size:17px;min-height:52px;transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.35;cursor:default}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.wide{width:100%}
+.btn .k{font-weight:500;opacity:.7;font-size:13px;margin-left:8px}
+.link{background:none;border:0;padding:8px 2px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* host bar */
+.bar{display:flex;align-items:center;gap:20px;margin-bottom:16px;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Archivo;font-weight:800;font-size:18px;white-space:nowrap}
+.brand .glyph{width:30px;height:30px;font-size:20px;background:var(--acc)}
+.track{display:flex;align-items:center;margin:0 auto;padding:0;list-style:none;overflow-x:auto}
+.track li{display:flex;align-items:center;font-size:13px;color:var(--mute);white-space:nowrap}
+.track li+li::before{content:"";width:22px;height:1.5px;background:var(--line);margin:0 8px}
+.track li.done{color:var(--text)}
+.track li.done+li::before,.track li.on::before{background:var(--mute)}
+.track li.on{color:#fff;font-weight:700}
+.track li.on span{background:var(--acc);padding:4px 10px;border-radius:999px}
+.meta{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tag{font-size:14px;color:var(--mute);background:var(--soft);border-radius:999px;padding:6px 12px}
+.tag b{color:var(--text)}
+.toggle{background:var(--soft);border:0;border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mute)}
+/* host layout */
+.stage{display:grid;gap:18px}
+@media(min-width:1000px){.stage{grid-template-columns:minmax(0,1fr) 380px;align-items:start}}
+.rail{display:grid;gap:12px;align-content:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box h3{font-size:15px;font-family:Inter;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:10px}
+/* map */
+.map{position:relative;aspect-ratio:660/500;width:100%;border-radius:18px;overflow:hidden;background:#cdd7ce}
+body[data-mode=host] .map{box-shadow:0 0 0 1px #000,0 30px 60px -30px #000}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tile{transform-box:fill-box;transform-origin:center}
+.tile.new{animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.55)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.tile.new{animation:none}}
+/* standings */
+.rows{display:grid;gap:12px}
+.rr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center}
+.rr .glyph{width:36px;height:36px;font-size:23px}
+.rr .nm{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.rr .nm small{font-weight:500;color:var(--mute);font-size:13px}
+.rr .tr{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.rr .tr b{display:block;height:100%;border-radius:4px;transition:width .5s}
+.rr .v{font-family:Archivo;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.up{color:#4cc38a}.dn{color:#ff7a5c}
+body[data-mode=player] .up{color:var(--ok)}body[data-mode=player] .dn{color:var(--bad)}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{display:flex;gap:10px;align-items:center;font-size:15px}
+.list li .v{margin-left:auto;font-family:Archivo;font-weight:700;font-variant-numeric:tabular-nums}
+.list .rk{color:var(--mute);width:1.4em;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.feed li{font-size:14px;line-height:1.35;color:var(--text)}
+.clock{font-family:Archivo;font-size:92px;font-weight:900;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.03em}
+.clock.low{color:#ff7a5c}
+.burn{height:6px;background:var(--soft);border-radius:3px;margin-top:14px;overflow:hidden}.burn b{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform .25s linear}
+/* lobby */
+.lobby h1{font-size:clamp(48px,5vw,76px);font-weight:900}
+.joinrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin:22px 0}
+@media(max-width:700px){.joinrow{grid-template-columns:1fr}}
+.qr{width:min(300px,70vw);aspect-ratio:1;background:#fff;border-radius:18px;padding:14px}.qr svg{width:100%;height:100%;display:block}
+.steps3{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps3 li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;font-size:19px;counter-increment:s}
+.steps3 li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:Archivo;font-weight:800}
+.url{font-family:Archivo;font-weight:700;font-size:18px;color:var(--mute);overflow-wrap:anywhere;margin-top:16px}
+.facs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fac{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;min-height:150px}
+.fac .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fac .glyph{width:40px;height:40px;font-size:26px;background:var(--c)}
+.fac .hd b{font-family:Archivo;font-size:20px}
+.fac .hd .num{margin-left:auto;font-size:30px;font-weight:800}
+.fac ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)}
+details.set{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+details.set summary{cursor:pointer;font-weight:600;color:var(--mute);font-size:15px}
+.set .lab{font-size:13px;color:var(--mute);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.onsite{font-size:17px;margin:-4px 0 14px}.onsite b{font-family:Archivo;font-size:22px}.onsite span{color:var(--mute);margin:0 4px}.onsite p{font-size:14px;margin-top:4px}
+.lead{font-size:17px;color:var(--mute);margin:0 0 16px}
+.mvp .mvpn{font-family:Archivo;font-weight:800;font-size:44px;line-height:1.05;margin:4px 0 6px;overflow-wrap:anywhere}
+.slide-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.slide-row input{flex:1;accent-color:var(--text)}
+.slide-row output{font-family:Archivo;font-weight:700;min-width:56px;text-align:right}
+.chip{border:0;background:var(--soft);border-radius:999px;padding:8px 13px;font-size:14px;min-height:38px;color:var(--text)}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.chip small{opacity:.6}
+/* lesson */
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,44px)}
+.lesson .kick{color:var(--mute);font-size:17px;font-weight:500}
+.lesson h1{font-size:clamp(38px,4.2vw,64px);font-weight:900;margin:8px 0 6px}
+.lesson .sub{font-size:20px;color:var(--mute)}
+.thinkers{display:grid;gap:0;margin-top:34px}
+@media(min-width:800px){.thinkers{grid-template-columns:repeat(3,minmax(0,1fr))}.th+.th{border-left:1px solid var(--line)}.th{padding:0 26px}.th:first-child{padding-left:0}.th:last-child{padding-right:0}}
+@media(max-width:799px){.th+.th{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}}
+.th .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.th .glyph{width:48px;height:48px;font-size:30px;background:var(--acc)}
+.th.clash .glyph{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mute);color:var(--text)}
+.th .who b{display:block;font-family:Archivo;font-size:24px;font-weight:800;line-height:1.1}
+.th .who div span{color:var(--mute);font-size:14px}
+.th ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.th li{font-size:clamp(16px,1.35vw,20px);line-height:1.4;padding-left:16px;position:relative}
+.th li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.next{font-size:15px;color:var(--mute)}
+/* recap question */
+.hq .q{font-weight:600;font-size:17px;line-height:1.35}
+.hq .a{color:#4cc38a;font-weight:600;margin-top:8px}
+.hq .e{color:var(--mute);font-size:14px;margin-top:6px}
+.winner{border-radius:20px;padding:24px 26px;color:#fff;display:grid;gap:14px;justify-items:start}
+.winner .glyph{width:72px;height:72px;font-size:48px;background:rgba(0,0,0,.25)}
+.winner h1{font-size:clamp(30px,2.5vw,40px);font-weight:900}
+.winner p{opacity:.85;margin-top:6px;font-size:17px}
+.review{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:14px}
+/* ---------- player ---------- */
+.phone{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.band{background:var(--c,#1b1916);color:#fff;padding:14px max(16px,env(safe-area-inset-left,0px)) 16px;padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px}
+.band .glyph{width:44px;height:44px;font-size:29px;background:rgba(0,0,0,.22)}
+.band .who b{display:block;font-family:Archivo;font-size:19px;font-weight:800;line-height:1.1}
+.band .who span{font-size:13px;opacity:.85}
+.band .stat{margin-left:auto;text-align:right}
+.band .stat b{display:block;font-family:Archivo;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.band .stat span{font-size:12px;opacity:.85}
+.pbody{padding:18px 16px 28px;display:grid;gap:14px;align-content:start;flex:1}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wordmark{display:flex;align-items:center;gap:8px;font-family:Archivo;font-weight:800;font-size:16px}
+.wordmark .glyph{width:26px;height:26px;font-size:17px;background:var(--acc)}
+.phone h1{font-size:34px;font-weight:900}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:15px}
+.field input{font-size:18px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
+.field input:focus{border-color:var(--text);outline:0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick button{border:0;border-radius:16px;background:var(--c);color:#fff;padding:14px;text-align:left;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:transform .1s}
+.pick button .cn{font-size:36px}
+.pick button b{font-family:Archivo;font-size:19px;display:block}
+.pick button small{opacity:.85;font-size:13px}
+.pick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c)}
+.pick button[aria-pressed=true]::after{content:"✓";position:absolute;right:12px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font-weight:800;font-size:14px}
+.pick button.rand{grid-column:1/-1;min-height:56px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;background:var(--panel);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pick button.rand[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--text)}
+.pick button.rand[aria-pressed=true]::after{background:var(--text);color:#fff}
+.qmeta{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:500}
+.qmeta .glyph{width:28px;height:28px;font-size:18px;background:var(--acc)}
+.q{font-size:21px;line-height:1.35;font-weight:700;margin:12px 0 16px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;line-height:1.35;min-height:64px;width:100%;transition:border-color .12s,background .12s}
+.opt .l{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;font-family:Archivo;font-weight:800;font-size:14px}
+button.opt:hover:not(:disabled){border-color:var(--text)}
+button.opt:active:not(:disabled){background:var(--soft)}
+.opt:disabled{cursor:default;color:inherit}
+.opt.right{background:#e3f3ea;border-color:var(--ok)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{background:#fbe5df;border-color:var(--bad)}.opt.wrong .l{background:var(--bad);color:#fff}
+.opt.dim{opacity:.45}
+.verdict{border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px;line-height:1.45}
+.verdict b{display:block;font-family:Archivo;font-size:18px}
+.verdict.good{background:#e3f3ea}.verdict.good b{color:var(--ok)}
+.verdict.badv{background:#fbe5df}.verdict.badv b{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-family:Archivo;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stats span{font-size:13px;color:var(--mute)}
+.big{font-family:Archivo;font-weight:900;font-size:32px;line-height:1.05;letter-spacing:-.02em}
+.plist{display:grid;gap:16px}
+.plist .who{display:flex;align-items:center;gap:10px;font-family:Archivo;font-weight:800;font-size:18px;margin-bottom:8px}
+.plist .glyph{width:32px;height:32px;font-size:21px;background:var(--acc)}
+.plist ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.plist li::marker{color:var(--acc)}
+.waitglyph{width:96px;height:96px;font-size:62px;border-radius:24px;margin:8px auto 14px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.center{text-align:center}
+.rev{display:grid;gap:10px}
+.rev .pcard{padding:14px 16px}
+.rev .w{font-size:13px;color:var(--mute)}.rev .q2{font-weight:600;margin:2px 0 6px}.rev .a{color:var(--ok);font-weight:600}.rev .e{color:var(--mute);font-size:14px;margin-top:4px}
+.foot{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding-bottom:12px}
+.sd{--u:1cqw;--sd-ink:#1c1a17;--sd-mute:#5b5650;--sd-card:#f2f0ed;--sd-red:#b33a24;--sd-teal:#1f4e5f;--sd-dark:#1c1a17;--sd-light:#f4f0ea;container-type:inline-size;position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:10px;background:#fff;color:var(--sd-ink);font-family:Inter,Calibri,system-ui,sans-serif;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.sd *{box-sizing:border-box;min-width:0}
+.sd-in{position:absolute;inset:0;padding:calc(var(--u)*4.5) calc(var(--u)*4.5) calc(var(--u)*3.6);display:flex;flex-direction:column}
+.sd.dk{background:var(--sd-dark);color:var(--sd-light)}
+.sd h2{font-family:'Source Serif 4',Cambria,Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0;font-size:calc(var(--u)*3.6);color:inherit}
+.sd .hero{justify-content:center}
+.sd .hero h2{font-size:calc(var(--u)*5.4)}
+.sd .hero p{font-size:calc(var(--u)*1.75);color:#c9c1b6;margin:calc(var(--u)*1.2) 0 0;line-height:1.4}
+.sd .hero .cta{display:inline-block;margin-top:calc(var(--u)*2.6);background:var(--sd-red);color:#fff;font-weight:700;font-size:calc(var(--u)*1.5);padding:calc(var(--u)*.9) calc(var(--u)*1.6);border-radius:calc(var(--u)*.6);align-self:flex-start}
+.sd .cards{display:grid;gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*3.2);align-items:start}
+.sd .c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sd .c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sd .card{background:var(--sd-card);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*2.4) calc(var(--u)*2.3) calc(var(--u)*1.8)}
+.sd .card h3{font-family:inherit;font-size:calc(var(--u)*2.5);font-weight:700;margin:0;line-height:1.15;color:var(--sd-ink)}
+.sd .src{font-size:calc(var(--u)*1.2);color:var(--sd-mute);margin-top:calc(var(--u)*.2)}
+.sd .idea{color:var(--sd-teal);font-weight:700;font-size:calc(var(--u)*1.75);line-height:1.28;margin:calc(var(--u)*1.5) 0 calc(var(--u)*1.3)}
+.sd ul{margin:0;padding-left:calc(var(--u)*1.7);font-size:calc(var(--u)*1.45);line-height:1.42}
+.sd li{margin-bottom:calc(var(--u)*.7)}
+.sd .tl{margin-top:calc(var(--u)*3.2);display:grid;gap:calc(var(--u)*1.75)}
+.sd .tr{display:grid;grid-template-columns:calc(var(--u)*14) minmax(0,1fr);align-items:center}
+.sd .tr b{font-size:calc(var(--u)*1.6);font-weight:700}
+.sd .trk{position:relative;height:calc(var(--u)*1.9)}
+.sd .trk i{position:absolute;top:0;height:100%;border-radius:calc(var(--u)*.95);background:var(--sd-red)}
+.sd .trk i.u{background:transparent;border:2px dashed var(--sd-red)}
+.sd .trk span{position:absolute;top:50%;transform:translateY(-50%);font-size:calc(var(--u)*1.2);color:var(--sd-mute);white-space:nowrap}
+.sd .ax{position:relative;height:calc(var(--u)*1.6)}
+.sd .ax span{position:absolute;transform:translateX(-50%);font-size:calc(var(--u)*1.2);color:var(--sd-mute)}
+.sd .note{font-size:calc(var(--u)*1.15);color:var(--sd-mute);margin-top:auto}
+.sd .one{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:calc(var(--u)*4.5);align-items:center}
+.sd .one h2{font-size:calc(var(--u)*4.6)}
+.sd .one .src{font-size:calc(var(--u)*1.35);margin-top:calc(var(--u)*.8)}
+.sd .one .idea{font-size:calc(var(--u)*2.3);margin:calc(var(--u)*2.4) 0 0}
+.sd .one dl{margin:0;display:grid;gap:calc(var(--u)*1.7)}
+.sd .one dt{font-size:calc(var(--u)*1.15);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sd-mute);margin-bottom:calc(var(--u)*.3)}
+.sd .one dd{margin:0;font-size:calc(var(--u)*1.7);line-height:1.36}
+.sd .steps{list-style:none;margin:calc(var(--u)*4) 0 0;padding:0;display:grid;gap:calc(var(--u)*2.4);counter-reset:st}
+.sd .steps li{display:grid;grid-template-columns:calc(var(--u)*4.4) 1fr;column-gap:calc(var(--u)*1.6);counter-increment:st;margin:0}
+.sd .steps li::before{content:counter(st);grid-row:span 2;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;background:var(--sd-card);display:grid;place-items:center;font-weight:700;font-size:calc(var(--u)*1.7)}
+.sd .steps b{font-size:calc(var(--u)*2.2)}.sd .steps span{font-size:calc(var(--u)*1.55);color:var(--sd-mute)}
+.sd .pg{position:absolute;right:calc(var(--u)*4.5);bottom:calc(var(--u)*1.6);font-size:calc(var(--u)*.9);color:#8c8279}
+@media(max-width:700px){.sd.flow .one{grid-template-columns:minmax(0,1fr)}.sd.flow{--u:8.5px;aspect-ratio:auto}.sd.flow .sd-in{position:relative;inset:auto;padding:22px 18px 30px}.sd.flow .c3,.sd.flow .c2{grid-template-columns:minmax(0,1fr)}.sd.flow ul{font-size:15px}.sd.flow .src,.sd.flow .note,.sd.flow .trk span,.sd.flow .ax span{font-size:12px}.sd.flow .tr{grid-template-columns:76px minmax(0,1fr)}.sd.flow .tr b{font-size:13px}.sd.flow .trk span{display:none}.sd.flow .hero{min-height:260px}.sd.flow .note{margin-top:14px}.sd.flow .pg{display:none}}
+.deckwrap{display:grid;gap:16px;justify-items:center;padding-top:8px}
+.deckwrap .frame{width:min(100%,calc((100vh - 210px) * 16 / 9))}
+.deckbar{display:flex;align-items:center;gap:12px}
+.deckbar .count{color:var(--mute);font-variant-numeric:tabular-nums;min-width:60px;text-align:center}
+</style>
+
+<div id="app"><p style="padding:40px 20px;font-family:Archivo,sans-serif;font-size:22px;font-weight:800">Loading…</p></div>
+
+<script type="text/plain" id="qbank">
+@analects
+Who produced the Analects?
+- Confucius himself, in a single sitting
++ Confucius's followers and successors, over 200+ years
+- Sima Qian, a Han dynasty historian
+- Mengzi, about a century later
+@analects
+According to the Analects, what does ritual (li) do?
+- Forces obedience through fear of punishment
+- Proves that Heaven rewards the virtuous
+- Keeps rulers' power hereditary
++ Cultivates moral habits so people internalize what is right
+@analects
+What happens when people are governed mainly through punishment?
++ They only learn to evade punishment and feel no shame
+- They become more virtuous and filial
+- They develop a strong sense of shame
+- They internalize ritual more quickly
+@analects
+Should a gentleman (junzi) expect recognition or reward for good conduct?
+- Yes, Heaven and ghosts reward him in this life
+- Yes, rewards are what motivate virtue
++ No, he does right because it is right, even if unrecognized
+- Only if he serves as a ruler
+@mozi
+What external standard does Mozi use to evaluate practices and policies?
+- Whether they match early Zhou ritual
+- Whether they nurture innate sprouts
++ Benefit and harm (total benefit)
+- Whether the ruler's family approves
+@mozi
+Which set best matches what Mozi means by "benefit"?
++ Food, shelter, and population
+- Honor, ritual, and music
+- Fame, wealth, and long life
+- Land, armies, and ancestral sacrifices
+@mozi
+What is Mozi's memorable argument against aggressive warfare?
+- War is wrong only when a state loses
++ Be consistent: stealing a chicken is wrong, seizing a state is worse
+- Heaven forbids all fighting, even defense
+- Ancient rulers never waged war
+@mozi
+What is Mozi's precise target in condemning musical performances?
+- Music itself, because it is immoral
+- Songs sung at funerals only
++ Costly elite performances that drain resources from the people
+- Foreign instruments
+@mengzi
+What is the central claim of Mengzi's theory of human nature?
+- Humans are born with no moral inclinations
+- Humans are born fully virtuous and need no care
+- Human nature is a blank slate that goes in any direction
++ Humans have innate moral "sprouts" that must be cultivated
+@mengzi
+The child at the well (2A.6) reveals which sprout, and which virtue does it grow into?
+- Shame → righteousness
++ Compassion → humaneness
+- Deference → ritual propriety
+- Approval/disapproval → wisdom
+@mengzi
+Why does the farmer from Song kill his sprouts?
+- He forgets to water them
+- Pests eat them
++ He pulls them up to make them grow faster
+- He plants them in the wrong season
+@mengzi
+If human nature is good, why do some people turn out bad? (Ox Mountain, 6A.8)
++ Environment and neglect destroy the sprouts, like a stripped mountain
+- They were born without sprouts
+- Heaven punishes them
+- Their sprouts were never real
+@ddj
+True or false: Laozi is verified to have existed and wrote the entire Daodejing himself.
+- True
++ False
+@ddj
+How does the Daodejing define Dao?
+- A knife that can be used to cut wood
+- A way to fix society through filial piety and ritual
++ A "way" never fully defined, because it cannot be defined
+- Doing actions without interference
+@ddj
+Is the Daodejing more associated with yin or yang?
++ Yin
+- Yang
+@ddj
+What is wuwei?
+- Doing things the "natural" way
+- A Chinese master known for his lost philosophy of "Wuwei-ism"
++ Doing actions without interference
+- Confucius's rule to aid your father if he steals a sheep
+@ddj
+What does the Daodejing say about Heaven?
+- It is humane.
++ It is inhumane.
+- It sends ghosts and spirits to enforce its will.
+- It selects rulers by merit.
+@zhuangzi
+What do the cicada, the morning mushroom, and the cap seller of Song traveling to Yue represent?
+- Every reason Confucius's philosophy was wrong
++ People have a limited perspective on life
+- People have a wide perspective on life
+- The risks of desiring artificial needs and wants
+@zhuangzi
+What does the Zhuangzi think about labels?
+- Arbitrary but necessary to preserve order
+- They were left by the Yellow Emperor
++ Arbitrary: making them creates a standard we judge things by
+- Only rulers can make them, since Heaven sent them
+@zhuangzi
+Swoosh and Oblivion drill holes in Hundun (Chaotic Blob) to help him, and he dies. What does this suggest?
+- Hundun was a tyrant, so killing him wasn't murdering a ruler
+- It was regrettable, but he is in a better place now
+- Gently cultivate virtues instead of forcing sprouts to grow
++ Trying to help someone "gain" virtues can actually harm them
+@xunzi
+What does Xunzi really mean when he says "human nature is bad"?
+- People are born evil and can never improve
++ We're born with desires; unregulated, they lead to conflict and chaos
+- Heaven made humans to suffer
+- People are born with moral sprouts that eventually rot
+@xunzi
+Xunzi's images of straightening wood and sharpening metal suggest what about education?
+- It should be gentle, like letting a sprout grow
+- Learning is useless, like Zhuangzi's twisted tree
+- Only craftsmen can be educated
++ It actively reshapes our raw material
+@xunzi
+"Heaven's activities do not persist because of Yao, nor perish because of Jie." What does Xunzi mean?
+- Heaven rewards good kings like Yao
+- Heaven destroyed the tyrant Jie
+- Yao and Jie controlled the seasons
++ Heaven is constant and indifferent; disasters aren't punishments
+@hanfei
+Han Feizi warns the ruler never to reveal his desires. Why?
++ Ministers will wear whatever mask pleases him and manipulate him
+- Heaven punishes rulers who show emotion
+- Revealing desires breaks ritual propriety
+- The people would demand the same things
+@hanfei
+Why doesn't Han Feizi just tell the ruler to pick virtuous ministers and trust them?
+- There are no wise people in his state
+- Heaven chooses the ministers
+- Trusting people goes against the Daodejing
++ Ministers have their own interests: "lose an inch, they gain a yard"
+@hanfei
+What does it mean for Han Feizi's ruler to make "name and result" match?
+- Officials must use their family names at court
+- Every object needs a clear label
++ Compare what an official promised with what he did, then reward or punish
+- The ruler should change his title every year
+@debate3
+Xunzi emphasizes ritual; Han Feizi emphasizes rewards and punishments. Which best describes the difference?
++ Xunzi reshapes desires from within; Han Feizi steers behavior from outside
+- Both rely only on punishment
+- Han Feizi transforms desires; Xunzi only uses rewards
+- Neither cares about guiding behavior
+@analects
+Analects 3.17: "You begrudge the lamb, I begrudge the ritual." What does this show?
+- Costly rituals should be dropped whenever possible
++ Tradition can be adapted to the present, but only up to a limit
+- Tradition must be copied exactly, with no change
+- Animal sacrifice matters more than filial piety
+@analects
+The "golden rule" in Analects 15.24 (reciprocity) quietly assumes what?
+- That Heaven enforces reciprocity
+- That punishment is needed to make people kind
+- That rulers are always virtuous
++ That people are fundamentally similar in what they want
+@mozi
+In Mozi's meritocracy, rulers may still inherit power. Who or what holds the ruler accountable?
+- A popular election
+- The ruler's own family
+- Hereditary nobles
++ Heaven (and the ghosts that watch over rulers)
+@mozi
+Why does Mozi reject fatalism?
++ It undercuts responsibility and his system of rewards and punishments
+- It contradicts the ritual of mourning
+- It denies that Heaven has a will
+- He believes ghosts do not exist
+@mengzi
+How does Mengzi justify the execution of King Zhòu (1B.8)?
+- Any subject may kill a ruler who taxes heavily
++ Zhòu forfeited his title by plundering humanity: an outcast, not a lord
+- Heaven requires every bad ruler to die
+- Mengzi condemns regicide but excuses King Wu
+@mengzi
+Why does Mengzi say Shun was still filial when he married without telling his parents?
+- Filiality is obedience, and his parents secretly approved
+- Rulers are exempt from filial duties
+- Heaven ordered the marriage
++ An heir fulfills filiality's deeper purpose; his father would block it
+@debate1
+Mengzi uses the "sprout" metaphor for ___, and the "root" metaphor (Analects 1.2) for ___.
++ Human nature; the family as the foundation of society
+- The family; human nature
+- Heaven; the ruler
+- Ritual; music
+@debate1
+Mengzi says a man should save his drowning sister-in-law even though men and women shouldn't touch. This shows:
+- Ritual is meaningless
+- Ritual binds only women
++ Ritual rules can have exceptions when circumstances demand it
+- Compassion applies only to family
+@debate1
+Which pairing correctly contrasts the Analects and Mozi on motivation for good conduct?
+- Analects: Heaven's rewards; Mozi: internal virtue
++ Analects: internal virtue; Mozi: Heaven's and ghosts' rewards/punishments
+- Both rely on punishment as the main tool
+- Both reject every form of motivation
+@debate1
+How do Mozi and Mengzi differ on funerals (3A.5)?
+- Mozi demands three years of mourning; Mengzi wants none
+- Both abolish funerals
+- Mengzi wants lavish funerals; Mozi wants none
++ Mozi: frugal funerals; Mengzi: proper burial expresses real love
+@debate1
+How do Mengzi and Mozi differ on rulers enjoying music?
++ Mozi: wasteful; Mengzi: fine if the people are secure and share the joy
+- Mengzi bans music; Mozi permits it
+- Both ban it completely
+- Both approve it if Heaven wills it
+@debate1
+Mengzi accuses Mohists of giving love "two roots." What does he mean?
+- Mohists follow two rulers at once
+- Mohists have two sets of sprouts
++ Equal love for all conflicts with natural love that starts with parents
+- Mohists rely on both Heaven and ghosts
+@ddj
+True or false: The Daodejing called for being immoral.
+- True
++ False
+@ddj
+Why does the Daodejing call for keeping states and populations small?
+- Because Laozi hates people
+- A natural life means giving up all desires, even for children
++ Small, self-sustaining populations have no desire to wage war
+- Tight-knit communities don't want to fight each other
+@ddj
+Why should the ideal community have boats, carriages, armor, and weapons but never use them?
+- As a deterrent against other states
+- To waste surplus resources and spur competition
++ People would have enough that they'd never need to visit other states
+- So the ruler can cement his rule
+@zhuangzi
+Historians classify followers of Zhuangzi under which school of thought?
+- Zhuangism
++ Daoism
+- Confucianism
+- Legalism
+@zhuangzi
+What story does the Zhuangzi use as an analogy for death?
+- Cook Ding and the King
+- The carpenter and the crooked tree
+- Confucius and Yan Hui
++ Lady Li
+@zhuangzi
+Why does the Zhuangzi's Confucius call the ex-convict with an amputated foot a sage?
+- He followed all the ways of the old kings
+- He practiced filial piety
+- His wise words on wuwei genuinely enlightened Confucius
++ Despite losing a foot, he didn't seem bothered by it
+@zhuangzi
+What does Confucius mean by "heart-fasting" in the Zhuangzi?
++ Don't approach things in life with a fixed agenda
+- Exercise daily to live a long and healthy life
+- Save food for your parents, even if you want to eat it
+- To sway a ruler, appeal to his desires
+@zhuangzi
+True or false: The Zhuangzi offers an accurate portrayal of Confucius's teachings.
+- True
++ False
+@xunzi
+Does Xunzi think people can become good?
+- No, only sages are born good
+- Only if Heaven rewards them
++ Yes, through education, ritual, and deliberate effort
+- Only if they leave society behind
+@xunzi
+Xunzi: a fragrant root soaked in foul water becomes repellent. Which part of education does this show?
++ Environment
+- Accumulation
+- Heaven's will
+- Innate goodness
+@xunzi
+According to Xunzi, where does ritual come from, and what does it do to our desires?
++ Sages created it; it sets measures so desires and resources fit
+- It grows from moral sprouts and eliminates all desire
+- Heaven handed it down to make people want nothing
+- Ghosts invented it to punish the greedy
+@xunzi
+If Heaven doesn't respond to humans, why does Xunzi still defend the rain sacrifice?
+- It secretly does make it rain
+- Heaven gets angry without it
++ It comforts people and holds society and hierarchy together
+- He doesn't; he wants it banned
+@hanfei
+How can Han Feizi's ruler lead the worthy without being worthy himself?
+- By praying to Heaven and the ghosts
++ Techniques: check claims vs. results, reward/punish, hide his desires
+- By studying the classics until he becomes a sage
+- By letting the most virtuous minister rule in his place
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const JOIN_URL='https://claude.ai/artifact/15v7Ddkh1n3JysQ6vM5xuj';
+// Shared review slides: SLIDE_HTML(i, last) returns one slide's inner markup; SLIDE_COUNT slides in total.
+const SLIDE_THINKERS=[
+ {t:'Confucius, Mozi and Mengzi: becoming good',k:'c3',c:[
+  ['Confucius','The Analects','Ritual and role models, not punishment',['Ritual (li) builds habits until you want to do right','Govern by punishment and people dodge it with no shame','The junzi does right even if no one notices']],
+  ['Mozi','The Mozi','Judge everything by benefit to all',['Benefit means food, shelter and population','Heaven and ghosts reward and punish','Against aggressive war, lavish music and costly funerals']],
+  ['Mengzi','The Mengzi','Human nature is good, starting as sprouts',['Child at the well: compassion is instant','Don’t yank sprouts (the farmer of Song)','A ruler who abandons humaneness is no ruler']]]},
+ {t:'Daodejing and Zhuangzi: stop forcing it',k:'c2',c:[
+  ['The Daodejing','Attributed to Laozi, “Old Master”','The Dao can’t be defined; the soft (yin) wins',['Wuwei: act without interfering','Heaven and Earth are not humane: they play no favorites','Small states with few desires don’t wage war']],
+  ['Zhuangzi','The Zhuangzi','Every perspective is limited',['Cicada and morning mushroom: our view is small','Labels are arbitrary standards we invent','Hundun: “helping” someone can destroy them']]]},
+ {t:'Xunzi and Han Feizi: order has to be built',k:'c2',c:[
+  ['Xunzi','The Xunzi','Human nature is bad: desires need shaping',['Straighten wood, sharpen metal: education reshapes us','Sages made ritual so desires and resources fit','Heaven is constant; disasters aren’t punishments']],
+  ['Han Feizi','The Han Feizi','Rule by system, not by trusting virtue',['Never show your desires; ministers will fake them','Match name and result, then reward or punish','A ruler can lead the wise without being wise']]]}];
+const SLIDE_COUNT=6;
+function SLIDE_HTML(i,last){
+  const pg=n=>`<div class="pg">${n}</div>`;
+  if(i===0)return {dark:true,html:`<div class="sd-in hero"><h2>ASIAN 263 Final Project</h2><p>Classical Chinese Philosophy</p></div>`};
+  if(i===1){
+    const A=560,B=220,pos=y=>((A-y)/(A-B)*100).toFixed(2);
+    const P=[['Confucius',551,479],['Mozi',470,391],['Mengzi',372,289],['Daodejing',400,250,1],['Zhuangzi',369,286],['Xunzi',310,235],['Han Feizi',280,233]];
+    const rows=P.map(([n,s,e,u])=>{const late=e<=300,lab=u?'c. 400–250, compiled':`c. ${s}–${e}`;
+      return `<div class="tr"><b>${n}</b><div class="trk"><i class="${u?'u':''}" style="left:${pos(s)}%;width:${(pos(e)-pos(s)).toFixed(2)}%"></i><span style="${late?`right:${(100-pos(s)).toFixed(2)}%;padding-right:.8em`:`left:${pos(e)}%;padding-left:.8em`}">${lab}</span></div></div>`}).join('');
+    const ax=[550,500,450,400,350,300,250].map(y=>`<span style="left:${pos(y)}%">${y}</span>`).join('');
+    return {dark:false,html:`<div class="sd-in"><h2>When they lived</h2><div class="tl">${rows}<div class="tr"><span></span><div class="ax">${ax}</div></div></div><p class="note">Years BCE, traditional estimates. The Daodejing (dashed) was compiled over time; “Laozi” is likely legendary. Qin unifies China in 221 BCE.</p>${pg(2)}</div>`};
+  }
+  if(i>=2&&i<=4){const s=SLIDE_THINKERS[i-2];
+    return {dark:false,html:`<div class="sd-in"><h2>${s.t}</h2><div class="cards ${s.k}">${s.c.map(c=>`<div class="card"><h3>${c[0]}</h3><div class="src">${c[1]}</div><p class="idea">${c[2]}</p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>${pg(i+1)}</div>`};}
+  return {dark:true,html:`<div class="sd-in hero">${last}</div>`};
+}
+
+// Longer deck for "slides before each battle": one fuller slide per thinker.
+const DEEP={
+ 1:[['Confucius','c. 551–479 BCE · The Analects, compiled by his followers over 200+ years','Good order comes from virtue and ritual, not punishment.',[
+   ['The problem','Rule by laws and punishments and people only learn to dodge them. They feel no shame.'],
+   ['His answer','Ritual (li) and good role models train habits until people want to do right on their own.'],
+   ['The ideal person','The junzi does right because it is right, even when nobody notices or rewards him.'],
+   ['Tradition','Rituals can adapt to the present, but only so far: “You begrudge the lamb, I begrudge the ritual.”']]],
+  ['Mozi','c. 470–391 BCE · The Mozi, from the Mohist school','Judge every practice by one test: does it benefit everyone?',[
+   ['The problem','Rulers waste resources on war, lavish music and costly funerals while the people go without.'],
+   ['His answer','Measure everything by benefit to all: food, shelter and a growing population.'],
+   ['Why be good','Heaven and the ghosts watch rulers and reward or punish them. Fate decides nothing; we are responsible.'],
+   ['Against war','Everyone agrees stealing a chicken is wrong. Seizing a whole state is the same act, only far worse.']]],
+  ['Mengzi','c. 372–289 BCE · The Mengzi (Mencius)','Human nature is good: everyone is born with moral sprouts.',[
+   ['The evidence','See a child about to fall into a well and anyone feels alarm and compassion. That is the sprout of humaneness.'],
+   ['Growing it','Sprouts need steady care. The farmer of Song pulled on his to speed them up and killed them all.'],
+   ['Why people go bad','Ox Mountain was green until people cut and grazed it bare. A bad environment strips goodness away.'],
+   ['Rulers','A king who plunders his people loses the title. Killing King Zhòu was killing an outcast, not a ruler.']]]],
+ 2:[['The Daodejing','c. 400–250 BCE, compiled over time · attributed to Laozi, “Old Master,” who may be legendary','The Dao, the way, can’t be put into words. The soft and yielding wins.',[
+   ['The problem','Forcing things, with rules, ambition and war, creates the very disorder it tries to fix.'],
+   ['Its answer','Wuwei: act without interfering. Like water (yin), stay soft and low, and you still wear down stone.'],
+   ['Heaven','Heaven and Earth are not humane. They play no favorites and treat all things alike.'],
+   ['The ideal state','Small, with few desires. It has boats and weapons but never uses them, and no reason to go to war.']]],
+  ['Zhuangzi','c. 369–286 BCE · The Zhuangzi, a Daoist text','Every perspective is limited, so hold your views loosely.',[
+   ['Small views','The cicada laughs at the giant bird, and the morning mushroom never sees a full month. Our view of life is that small.'],
+   ['Labels','Right and wrong, useful and useless: these are standards we invent and then judge everything by.'],
+   ['Helping','Two friends drilled holes in faceless Hundun to give him senses, and he died. Forcing “improvement” can destroy.'],
+   ['Death','Lady Li wept when she was taken from home, then loved her new life. Maybe death is like that.']]]],
+ 3:[['Xunzi','c. 310–235 BCE · The Xunzi','Human nature is bad, but anyone can become good through effort.',[
+   ['The problem','We are born with desires. With too few goods to go around, unregulated desire leads to conflict.'],
+   ['His answer','Education reshapes us, the way steam straightens wood and a whetstone sharpens metal.'],
+   ['Ritual','The sages created ritual to set limits, so people’s desires and the world’s resources fit.'],
+   ['Heaven','Heaven is constant. It doesn’t change for a good king or a bad one, so disasters aren’t punishments.']]],
+  ['Han Feizi','c. 280–233 BCE · The Han Feizi, a Legalist text','Don’t trust anyone’s virtue. Rule by a system.',[
+   ['The problem','Ministers serve their own interests. Lose an inch to them and they gain a yard.'],
+   ['Hide your desires','A ruler who shows what he likes lets ministers fake it and manipulate him.'],
+   ['Name and result','Compare what an official promised with what he actually did.'],
+   ['The two handles','Then reward or punish. With this system, even an ordinary ruler can lead the wise.']]]]};
+function deepSlides(u,n,len,qn,first){
+  const S=[],D=DEEP[u];
+  if(first){S.push(SLIDE_HTML(0));S.push(SLIDE_HTML(1));
+    S.push({dark:false,html:`<div class="sd-in"><h2>How the game works</h2><ol class="steps"><li><b>Answer on your phone</b><span>Questions come one after another for the whole battle.</span></li><li><b>Right answer: take a province</b><span>Wrong answer: your faction loses one.</span></li><li><b>A short review before each battle</b><span>Most provinces after the last battle wins the Mandate of Heaven.</span></li></ol></div>`})}
+  D.forEach(t=>S.push({dark:false,html:`<div class="sd-in one"><div class="lf"><h2>${t[0]}</h2><div class="src">${t[1]}</div><p class="idea">${t[2]}</p></div><dl>${t[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div>`}));
+  S.push({dark:true,html:`<div class="sd-in hero"><h2>Battle ${n}</h2><p>${LESSONS[u].short} · ${qn} questions · ${mmss(len)}<br>Answer on your phone.</p></div>`});
+  return S;
+}
+function buildDeck(){
+  if(H.sm==='between')return deepSlides(H.secs[H.si],H.si+1,H.len,H.qn[H.secs[H.si]],H.si===0);
+  const last=`<h2>Battle time</h2><p>Answer on your phone. Every right answer takes a province for your faction.<br>${H.secs.length} ${H.secs.length===1?'battle':'battles'} of ${mmss(H.len)} each.</p>`;
+  return Array.from({length:SLIDE_COUNT},(x,i)=>SLIDE_HTML(i,last));
+}
+
+const SAGES={
+  analects:{cn:'孔',name:'Kongzi',unit:1},mozi:{cn:'墨',name:'Mozi',unit:1},mengzi:{cn:'孟',name:'Mengzi',unit:1},debate1:{cn:'百',name:'Hundred Schools',unit:1},
+  ddj:{cn:'老',name:'Laozi',unit:2},zhuangzi:{cn:'莊',name:'Zhuangzi',unit:2},debate2:{cn:'百',name:'Hundred Schools',unit:2},
+  xunzi:{cn:'荀',name:'Xunzi',unit:3},hanfei:{cn:'韓',name:'Han Feizi',unit:3},debate3:{cn:'百',name:'Hundred Schools',unit:3}};
+const LESSONS={
+ 1:{short:'Confucius, Mozi, Mengzi',title:'How should a ruler bring order?',sub:'Ritual, benefit, or sprouts',cards:[
+  ['孔','Kongzi','The Analects',['Ritual (li) builds habits until people want to do right','Govern mainly by punishment and people only learn to dodge it, with no shame','The junzi does right even if no one ever rewards him']],
+  ['墨','Mozi','The Mohists',['Judge every policy by its benefit to all: food, shelter, population','Heaven has a will, and it rewards or punishes rulers','If stealing a chicken is wrong, seizing a whole state is far worse']],
+  ['孟','Mengzi','Mencius',['Human nature has moral sprouts: anyone feels alarm at a child near a well','Cultivate them gently; the farmer of Song killed his by pulling','Ox Mountain: a bad environment strips goodness away']]]},
+ 2:{short:'Daodejing, Zhuangzi',title:'The Dao that cannot be spoken',sub:'Non-action, water, and perspective',cards:[
+  ['老','Laozi','The Daodejing',['Wuwei means acting without forcing, not doing nothing','The highest good is like water: soft, nourishing, never contending','Heaven treats all things as straw dogs: impartial, no favorites']],
+  ['莊','Zhuangzi','The Zhuangzi',['The cicada laughs at the giant bird: every view is limited','The useless twisted tree survives because nobody can use it','Cook Ding follows the gaps, so his knife never dulls']],
+  ['百','The clash','Same image, different jobs',['Mengzi: people tend to goodness the way water flows downhill','Laozi: water wins by yielding','Mengzi grows sprouts; Zhuangzi leaves the tree alone']]]},
+ 3:{short:'Xunzi, Han Feizi',title:'Order from the outside',sub:'Reshaping desire, and the two handles',cards:[
+  ['荀','Xunzi','The Xunzi',['"Human nature is bad": unregulated desire plus scarce goods means conflict','Education straightens us like warped wood','Heaven runs its seasons and does not judge rulers']],
+  ['韓','Han Feizi','The Han Feizi',['A ruler hides his desires so ministers cannot flatter him','Match name and result, then reward or punish','Rely on systems, never on anyone\'s virtue']],
+  ['百','The clash','Three ways to make people good',['Mengzi: grow the sprouts already there','Xunzi: reshape the raw material with ritual','Han Feizi: steer behavior with rewards and punishments']]]}};
+const ST=[
+  {cn:'秦',name:'Qin',hex:'#2b2824',at:[90,230]},{cn:'楚',name:'Chu',hex:'#c0452c',at:[340,410]},
+  {cn:'齊',name:'Qi',hex:'#2f4f8f',at:[565,180]},{cn:'趙',name:'Zhao',hex:'#2e7a58',at:[270,85]},
+  {cn:'燕',name:'Yan',hex:'#7a4b9a',at:[470,65]},{cn:'魏',name:'Wei',hex:'#b7801a',at:[330,235]}];
+const mix=(hex,to,f)=>{const a=parseInt(hex.slice(1),16),b=parseInt(to.slice(1),16);const c=[16,8,0].map(s=>Math.round(((a>>s)&255)*(1-f)+((b>>s)&255)*f));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+ST.forEach(s=>{s.dark=mix(s.hex,'#000000',.45);s.line=mix(s.hex,'#ffffff',.16)});
+const STEMS=['甲','乙','丙','丁'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const app=document.getElementById('app');
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- questions ----------
+const Q=[];
+document.getElementById('qbank').textContent.split('\n@').forEach(b=>{
+  const L=b.replace(/^@/,'').trim().split('\n').map(s=>s.trim()).filter(Boolean);if(L.length<4)return;
+  const q={sage:L[0],text:L[1],opts:[],ans:0};
+  L.slice(2).forEach(l=>{if(l[0]==='+'||l[0]==='-'){if(l[0]==='+')q.ans=q.opts.length;q.opts.push(l.slice(1).trim())}});
+  if(SAGES[q.sage]&&q.opts.length>=2)Q.push(q);
+});
+const poolOf=u=>Q.map((q,i)=>i).filter(i=>SAGES[Q[i].sage].unit===u);
+// The bank lists the Quick Round (Kahoot short) questions first, so a short game uses the first CORE[u].
+const CORE={1:12,2:8,3:7},SHORT_MIN=13,LONG_MIN=25;
+// Turn "how long is the presentation" into battle length and questions per section.
+function planFor(mins,secs,sm){
+  const n=secs.length,slides=sm==='between'?1.5+n*1.3:3,battle=Math.max(45,Math.min(300,Math.round(((mins-1-slides-n)*60/n)/15)*15));
+  const f=Math.max(0,Math.min(1,(mins-SHORT_MIN)/(LONG_MIN-SHORT_MIN))),qn={};
+  secs.forEach(u=>{const full=poolOf(u).length;qn[u]=Math.min(full,Math.round(CORE[u]+f*(full-CORE[u])))});
+  return {len:battle,qn,slides,total:Object.values(qn).reduce((a,b)=>a+b,0)};
+}
+const deckOf=(d,u)=>{const p=poolOf(u);return d.qn&&d.qn[u]?p.slice(0,d.qn[u]):p};
+
+// ---------- map ----------
+const R=28,HW=Math.sqrt(3)*R;
+const LAND=[[70,70],[200,40],[330,52],[450,38],[560,80],[600,160],[560,215],[600,290],[540,380],[430,440],[290,445],[170,410],[80,330],[40,220]];
+const inPoly=(x,y)=>{let c=false;for(let i=0,j=LAND.length-1;i<LAND.length;j=i++){const[a,b]=LAND[i],[d,e]=LAND[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const TILES=[];
+for(let r=0;r<11;r++)for(let c=0;c<13;c++){const x=40+c*HW+(r%2?HW/2:0),y=44+r*1.5*R;if(inPoly(x-10,y-10))TILES.push({x,y})}
+const vert=(t,k)=>{const a=Math.PI/180*(60*k-30);return [t.x+R*Math.cos(a),t.y+R*Math.sin(a)]};
+TILES.forEach((t,i)=>{
+  t.nb=[];t.edge=[-1,-1,-1,-1,-1,-1];
+  TILES.forEach((u,j)=>{if(j===i)return;const dx=u.x-t.x,dy=u.y-t.y;if(Math.hypot(dx,dy)>HW*1.15)return;t.nb.push(j);
+    const k=Math.round(((Math.atan2(dy,dx)*180/Math.PI)+360)%360/60)%6;t.edge[k]=j});
+  t.pts=[0,1,2,3,4,5].map(k=>vert(t,k).map(v=>v.toFixed(1)).join(',')).join(' ');
+});
+function capitals(ns){const caps=[];for(let k=0;k<ns;k++){const[px,py]=ST[k].at;let b=-1,bd=1e9;TILES.forEach((t,i)=>{const d=Math.hypot(t.x-px-10,t.y-py-10);if(d<bd&&!caps.includes(i)){bd=d;b=i}});caps.push(b)}return caps}
+const count=(own,k)=>own.reduce((a,v)=>a+(v===k),0);
+function grow(own,caps,o){ // take an unclaimed neighbour, else a frontier tile of the strongest rival
+  const mine=new Set(),adj=new Set();own.forEach((v,i)=>{if(v===o)mine.add(i)});
+  mine.forEach(i=>TILES[i].nb.forEach(j=>{if(!mine.has(j))adj.add(j)}));
+  const nbOwn=i=>TILES[i].nb.filter(j=>own[j]===o).length;
+  let c=[...adj].filter(j=>own[j]<0);
+  if(c.length)c.sort((a,b)=>nbOwn(b)-nbOwn(a)||Math.random()-.5);
+  else{c=[...adj].filter(j=>!caps.includes(j));c.sort((a,b)=>count(own,own[b])-count(own,own[a])||nbOwn(b)-nbOwn(a)||Math.random()-.5)}
+  if(!c.length)c=own.map((v,i)=>v<0?i:-1).filter(i=>i>=0);
+  if(!c.length)return -2;const from=own[c[0]];own[c[0]]=o;return from;
+}
+function lose(own,caps,o){ // the most exposed frontier tile breaks away
+  const c=own.map((v,i)=>v===o&&!caps.includes(i)?i:-1).filter(i=>i>=0);if(!c.length)return;
+  c.sort((a,b)=>TILES[a].nb.filter(j=>own[j]===o).length-TILES[b].nb.filter(j=>own[j]===o).length||Math.random()-.5);own[c[0]]=-1;
+}
+const fillOf=o=>o>=0?ST[o].hex:'#f1e6cc',strokeOf=o=>o>=0?ST[o].line:'#e0d1ae';
+function bordersSVG(own){
+  const d={};
+  TILES.forEach((t,i)=>{const o=own[i];if(o<0)return;
+    for(let k=0;k<6;k++){const j=t.edge[k];if(j>=0&&own[j]===o)continue;const a=vert(t,k),b=vert(t,(k+1)%6);(d[o]=d[o]||[]).push(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`)}});
+  return Object.keys(d).map(o=>`<path d="${d[o].join('')}" stroke="${ST[o].dark}" stroke-width="3.4" stroke-linecap="round" fill="none"/>`).join('');
+}
+function labelsSVG(own,caps,ns){
+  let out='';
+  for(let k=0;k<ns;k++){const idx=own.map((v,i)=>v===k?i:-1).filter(i=>i>=0);if(idx.length<5)continue;
+    const cx=idx.reduce((a,i)=>a+TILES[i].x,0)/idx.length,cy=idx.reduce((a,i)=>a+TILES[i].y,0)/idx.length;
+    let b=-1,bd=1e9;idx.forEach(i=>{if(i===caps[k])return;const dd=Math.hypot(TILES[i].x-cx,TILES[i].y-cy);if(dd<bd){bd=dd;b=i}});if(b<0)continue;
+    out+=`<text x="${TILES[b].x}" y="${TILES[b].y+6}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#fffaf0" stroke="${ST[k].dark}" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${ST[k].name}</text>`}
+  return out;
+}
+function mapSVG(own,caps,ns,label){
+  const coast=TILES.map(t=>`<polygon points="${t.pts}"/>`).join('');
+  return `<svg viewBox="0 0 660 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}">
+  <defs><pattern id="waves" width="28" height="16" patternUnits="userSpaceOnUse"><path d="M0 12 Q7 6 14 12 T28 12" fill="none" stroke="#b9c7bf" stroke-width="1.3"/></pattern>
+  <radialGradient id="sea" cx="40%" cy="40%" r="75%"><stop offset="0" stop-color="#dde3d5"/><stop offset="1" stop-color="#c6d1c6"/></radialGradient></defs>
+  <rect width="660" height="500" fill="url(#sea)"/><rect width="660" height="500" fill="url(#waves)" opacity=".7"/>
+  <g fill="#8a7550" stroke="#8a7550" stroke-width="12" stroke-linejoin="round">${coast}</g>
+  <g fill="#efe2c2" stroke="#efe2c2" stroke-width="5" stroke-linejoin="round">${coast}</g>
+  <g id="tiles">${TILES.map((t,i)=>`<polygon class="tile" points="${t.pts}" fill="${fillOf(own[i])}" stroke="${strokeOf(own[i])}" stroke-width="1"/>`).join('')}</g>
+  <g id="borders">${bordersSVG(own)}</g>
+  <g id="labels" pointer-events="none">${labelsSVG(own,caps,ns)}</g>
+  <g pointer-events="none">${caps.slice(0,ns).map((ci,k)=>{const t=TILES[ci];return `<g transform="translate(${t.x} ${t.y})"><rect x="-15" y="-13" width="30" height="30" rx="4" fill="#000" opacity=".22"/><rect x="-16" y="-16" width="32" height="32" rx="4" fill="${ST[k].hex}" stroke="#fff8ea" stroke-width="2.5"/><rect x="-12" y="-12" width="24" height="24" rx="2" fill="none" stroke="#fff8ea" stroke-width="1" opacity=".6"/><text y="8" text-anchor="middle" font-size="21" fill="#fff8ea" font-family="Ma Shan Zheng,serif">${ST[k].cn}</text></g>`}).join('')}</g>
+  <g transform="translate(626 34)" pointer-events="none"><circle r="17" fill="#f6eedb" stroke="#8a7550" stroke-width="1.5"/><path d="M0 -24 L4 -14 L-4 -14Z" fill="#b3261e"/><text y="7" text-anchor="middle" font-size="19" fill="#b3261e" font-family="Ma Shan Zheng,serif">北</text></g>
+  </svg>`;
+}
+function paintMap(box,own,caps,ns){
+  const g=box&&box.querySelector('#tiles');if(!g)return false;
+  g.querySelectorAll('polygon').forEach((p,i)=>{const f=fillOf(own[i]);if(p.getAttribute('fill')!==f){p.setAttribute('fill',f);p.setAttribute('stroke',strokeOf(own[i]));p.classList.remove('new');p.getBoundingClientRect();p.classList.add('new')}});
+  box.querySelector('#borders').innerHTML=bordersSVG(own);box.querySelector('#labels').innerHTML=labelsSVG(own,caps,ns);
+  return true;
+}
+
+// ---------- sound ----------
+let AC=null,sound=ls.get('sages-sound')??true;
+const tone=(f,t0,dur,type,vol)=>{if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur)}catch(e){}};
+const sGood=()=>[523,659,784].forEach((f,i)=>tone(f,i*.06,.6,'triangle',.15));
+const sBad=()=>{tone(110,0,1.2,'sine',.3);tone(165,0,.9,'sine',.1)};
+const sGong=()=>{tone(110,0,3,'sine',.3);tone(165,0,2.2,'sine',.12);tone(231,0,1.4,'sine',.06)};
+function trackHTML(secs,ph,si){
+  const items=[['lobby','Join'],['slides','Review']];secs.forEach((u,i)=>items.push(['war'+i,'Battle '+(i+1)]));items.push(['end','Victory']);
+  const cur=ph==='lobby'||ph==='end'||(ph==='slides'&&!si)?ph:'war'+si;const ci=items.findIndex(x=>x[0]===cur);
+  return `<ol class="track">${items.map((x,i)=>`<li class="${i===ci?'on':i<ci?'done':''}"><span>${x[1]}</span></li>`).join('')}</ol>`;
+}
+function hostBar(){
+  return `<div class="bar"><div class="brand"><span class="glyph cn">命</span>Mandate of the Sages</div>${trackHTML(H.secs,H.ph,H.si)}<div class="meta"><span class="tag"><b id="pcount">${Object.keys(hostAll()).length}</b> players${room&&room.connected()?'':' · offline'}</span><button class="toggle" id="snd">Sound ${sound?'on':'off'}</button></div></div>`;
+}
+function bindTop(){const b=app.querySelector('#snd');if(b)b.onclick=()=>{sound=!sound;ls.set('sages-sound',sound);b.textContent='Sound '+(sound?'on':'off')}}
+function band(right){const st=ST[P.s]||ST[0];return `<div class="band" style="--c:${st.hex}"><span class="glyph cn">${st.cn}</span><div class="who"><b>${esc(P.n)}</b><span>${st.name}</span></div>${right||''}</div>`}
+
+// ---------- runtime ----------
+let room=null,canHost=false,roomState='connecting',role=null,H=null,hostTimer=null,pulse=null,playTimer=null;
+let cfg=Object.assign({ns:4,secs:[1,2,3],mins:SHORT_MIN,sm:'first'},ls.get('sages-cfg4')||{});
+let P=Object.assign({id:Math.random().toString(36).slice(2,10),n:'',s:-1},ls.get('sages-player')||{});
+Object.assign(P,{joined:false,hs:null,g:null,bk:null,deck:[],di:0,c:0,w:0,p:0,bc:0,bw:0,bp:0,streak:0,i:0,cur:null,pick:-1,lockUntil:0,missed:[],endAt:0,local:false});
+
+function roster(){
+  const out={};if(!room)return out;
+  room.peers().forEach(p=>{const v=p.presence||{};
+    if(typeof v.id!=='string'||typeof v.n!=='string'||!Number.isInteger(v.s)||v.s<-2||v.s>5)return;
+    const j=v.j===undefined?(v.s>=0&&!!v.n):v.j===1;if(j&&v.s<0)return;
+    out[v.id.slice(0,12)]={id:v.id.slice(0,12),j,n:v.n.slice(0,18)||(j?'Minister':''),s:v.s,g:typeof v.g==='string'?v.g:'',
+      c:Math.max(0,+v.c|0),w:Math.max(0,+v.w|0),p:Math.max(0,+v.p|0),l:v.l&&typeof v.l==='object'?v.l:null}});
+  return out;
+}
+
+// ================= HOST =================
+function newHost(){
+  const caps=capitals(cfg.ns),bots=H?H.bots:[];
+  const pl=planFor(cfg.mins,cfg.secs,cfg.sm);
+  H={g:Math.random().toString(36).slice(2,8),ph:'lobby',ns:cfg.ns,secs:cfg.secs.slice(),si:0,len:pl.len*1000,qn:pl.qn,sm:cfg.sm,endAt:0,own:TILES.map(()=>-1),caps,
+     seen:{},board:{},qstat:{},feed:[],streak:{},bots,win:-1,before:[],bstart:{}};
+  caps.forEach((c,k)=>H.own[c]=k);
+  H.bots.forEach(b=>Object.assign(b,{c:0,w:0,p:0,st:0,l:null,g:'',s:b.s%H.ns}));
+}
+function hostAll(){const r=roster();H.bots.forEach(b=>r[b.id]=b);Object.values(r).forEach(p=>{if(p.j===false||p.s>=H.ns)delete r[p.id]});return r}
+const choosing=()=>Object.values(roster()).filter(p=>!p.j);
+const RNAMES=['Jade Crane','Bamboo Fox','Quiet River','Iron Lotus','Red Kite','Cloud Heron','Stone Tiger','Silver Carp','Pine Owl','Autumn Wolf','River Otter','Mountain Ox','Night Swallow','Golden Pheasant','Willow Hare','Thunder Ram','Misty Deer','Ember Crow','Snow Magpie','Plum Sparrow'];
+// When the host starts, anyone still choosing gets the missing name and/or faction filled in.
+function assignChoosers(){
+  const as={},taken=new Set(Object.values(hostAll()).map(p=>p.n.toLowerCase())),sizes=ST.slice(0,H.ns).map((s,k)=>Object.values(hostAll()).filter(p=>p.s===k).length);
+  let ri=Math.floor(Math.random()*RNAMES.length);
+  choosing().forEach(p=>{
+    let n=(p.n||'').trim().slice(0,18);
+    if(!n){for(let t=0;t<40;t++){const c=RNAMES[(ri++)%RNAMES.length]+(t>=RNAMES.length?' '+(t-RNAMES.length+2):'');if(!taken.has(c.toLowerCase())){n=c;break}}}
+    taken.add(n.toLowerCase());
+    let k=p.s>=0&&p.s<H.ns?p.s:-1;
+    if(k<0){const m=Math.min(...sizes),o=sizes.map((c,i)=>c===m?i:-1).filter(i=>i>=0);k=o[Math.floor(Math.random()*o.length)]}
+    sizes[k]++;as[p.id]=[n,k]});
+  H.as=as;
+}
+const leaderOf=own=>{const c=ST.slice(0,H.ns).map((s,k)=>count(own,k)),m=Math.max(...c);return c.map((v,k)=>v===m?k:-1).filter(k=>k>=0)};
+const leadLine=ks=>ks.length===1?`${ST[ks[0]].name} is in the lead`:`${ks.map(k=>ST[k].name).join(' and ')} are tied for the lead`;
+const teamTotals=k=>Object.values(H.board).filter(b=>b.s===k).reduce((a,b)=>({c:a.c+b.c,w:a.w+b.w}),{c:0,w:0});
+function payload(){
+  const tm=ST.slice(0,H.ns).map((s,k)=>[count(H.own,k),count(H.own,k)-(H.before[k]??count(H.own,k))]);
+  const top=Object.values(H.board).sort((a,b)=>b.p-a.p).slice(0,5).map(b=>[b.n,b.p,b.s]);
+  return {v:3,g:H.g,ph:H.ph,ns:H.ns,secs:H.secs,si:H.si,rem:H.ph==='war'?Math.max(0,H.endAt-Date.now()):0,len:H.len,qn:H.qn,as:H.as||{},rv:H.rv?1:0,own:H.own.map(o=>o<0?'.':String(o)).join(''),tm,top,win:H.win};
+}
+function send(){if(room)room.emit('state',payload()).catch(()=>{})}
+function syncSeen(){Object.values(hostAll()).forEach(p=>{H.seen[p.id]={c:p.c,w:p.w,i:p.l?p.l.i:-1}})}
+function hostProcess(){
+  if(!H||H.ph!=='war')return false;let moved=false;const qs=H.qstat[H.si]||(H.qstat[H.si]={});
+  Object.values(hostAll()).forEach(p=>{
+    if(p.g!==H.g)return;
+    let prev=H.seen[p.id]||{c:0,w:0,i:-1};if(p.c<prev.c||p.w<prev.w)prev={c:0,w:0,i:-1};
+    const dc=Math.min(5,p.c-prev.c),dw=Math.min(5,p.w-prev.w);
+    for(let k=0;k<dc;k++){const from=grow(H.own,H.caps,p.s);moved=true;if(from>=0&&from!==p.s)H.feed.unshift({t:`${p.n} of ${ST[p.s].name} seized a ${ST[from].name} province`,c:p.s})}
+    for(let k=0;k<dw;k++){lose(H.own,H.caps,p.s);moved=true}
+    if(dw>0)H.streak[p.id]=0;else if(dc>0){const was=H.streak[p.id]||0,now=was+dc;H.streak[p.id]=now;const hit=[3,5,8,12,20].find(m=>was<m&&now>=m);if(hit)H.feed.unshift({t:`${p.n} of ${ST[p.s].name} is on a ${hit}-answer streak`,c:p.s})}
+    if(p.l&&p.l.i!==prev.i&&Number.isInteger(p.l.q)&&Q[p.l.q]){const s=qs[p.l.q]||(qs[p.l.q]=[0,0]);s[p.l.k?0:1]++}
+    H.seen[p.id]={c:p.c,w:p.w,i:p.l?p.l.i:prev.i};
+    H.board[p.id]={n:p.n,s:p.s,c:p.c,w:p.w,p:p.p};
+  });
+  H.feed=H.feed.slice(0,5);return moved;
+}
+function botsTick(){
+  if(!H||H.ph!=='war')return;const now=Date.now();
+  H.bots.forEach(b=>{if(now<b.next)return;const d=deckOf(H,H.secs[H.si]),qi=d[(b.c+b.w)%d.length],ok=Math.random()<b.acc;
+    if(ok){b.c++;b.st++;b.p+=100+Math.min(100,20*(b.st-1))}else{b.w++;b.st=0}
+    b.l={q:qi,k:ok?1:0,i:b.c+b.w};b.g=H.g;b.next=now+(ok?3000:5500)+Math.random()*5000});
+}
+function addBots(){
+  const names=['Mei','Jordan','Ava','Kenji','Priya','Sam','Lena','Diego','Noor','Theo','Ruth','Ivan'];
+  H.bots=names.map((n,i)=>({id:'bot'+i,n:n+' (demo)',s:i%H.ns,c:0,w:0,p:0,st:0,acc:.45+Math.random()*.45,next:0,g:'',l:null}));renderHost();
+}
+function hostGo(ph){ // move the class to a phase
+  H.ph=ph;
+  if(ph==='war'){syncSeen();H.before=ST.slice(0,H.ns).map((s,k)=>count(H.own,k));H.bstart={};Object.entries(H.board).forEach(([id,b])=>H.bstart[id]=b.p);
+    H.feed=[];H.endAt=Date.now()+H.len;H.bots.forEach(b=>b.next=Date.now()+2500+Math.random()*4000);sGong()}
+  if(ph==='recap'){hostProcess();sGong()}
+  if(ph==='end'){H.rv=0;H.win=ST.slice(0,H.ns).map((s,k)=>k).sort((a,b)=>count(H.own,b)-count(H.own,a)||teamTotals(b).c-teamTotals(a).c)[0];sGong()}
+  send();renderHost();
+}
+function hostAdvance(){
+  if(H.ph==='lobby'){assignChoosers();H.sl=0;H.dk=buildDeck();hostGo('slides')}
+  else if(H.ph==='end'){if(!H.rv){H.rv=1;sGong();send();renderHost()}}
+  else if(H.ph==='slides'){if(H.sl<H.dk.length-1){H.sl++;renderHost()}else hostGo('war')}
+  else if(H.ph==='war')hostGo('recap');
+  else if(H.ph==='recap'){if(H.si+1<H.secs.length){H.si++;if(H.sm==='between'){H.sl=0;H.dk=buildDeck();hostGo('slides')}else hostGo('war')}else hostGo('end')}
+}
+function hostLoop(){
+  clearInterval(hostTimer);clearInterval(pulse);
+  pulse=setInterval(()=>{if(role==='host'&&H)send()},1500);
+  hostTimer=setInterval(()=>{
+    if(role!=='host'||!H||H.ph!=='war')return;
+    botsTick();const moved=hostProcess(),left=H.endAt-Date.now();
+    if(left<=0){hostGo('recap');return}
+    if(moved)paintMap(app.querySelector('#hostmap'),H.own,H.caps,H.ns);
+    updateWar(left);
+  },250);
+}
+function standingsHTML(showDelta){
+  const order=ST.slice(0,H.ns).map((s,k)=>k).sort((a,b)=>count(H.own,b)-count(H.own,a));
+  return order.map(k=>{const s=ST[k],n=count(H.own,k),t=teamTotals(k),d=n-(H.before[k]??n);
+    const sub=showDelta?`<small class="${d>=0?'up':'dn'}">${d>=0?'+':'−'}${Math.abs(d)} this battle</small>`:`<small>${t.c} right${t.c+t.w?' · '+Math.round(100*t.c/(t.c+t.w))+'%':''}</small>`;
+    return `<div class="rr"><span class="glyph cn" style="background:${s.hex}">${s.cn}</span><div><div class="nm"><span>${s.name}</span>${sub}</div><div class="tr"><b style="width:${n/TILES.length*100}%;background:${k===0?'#8a8378':s.hex}"></b></div></div><span class="v">${n}</span></div>`}).join('');
+}
+const topList=(arr,n)=>arr.slice(0,n).map((x,i)=>`<li><span class="rk">${i+1}</span><span class="dot" style="background:${ST[x.s].hex}"></span>${esc(x.n)}<span class="v">${x.v}</span></li>`).join('')||'<li class="mute">No answers yet</li>';
+function updateWar(left){
+  const t=app.querySelector('#clock'),bn=app.querySelector('.burn b');
+  if(t){t.textContent=mmss(left);t.classList.toggle('low',left<10000)}if(bn)bn.style.transform=`scaleX(${Math.max(0,left/H.len)})`;
+  const sd=app.querySelector('#stand');if(sd)sd.innerHTML=standingsHTML(false);
+  const fd=app.querySelector('#feed');if(fd)fd.innerHTML=H.feed.map(f=>`<li><span class="dot" style="background:${ST[f.c].hex}"></span>${esc(f.t)}</li>`).join('')||'<li class="mute">Armies are marching…</li>';
+  const tp=app.querySelector('#topm');if(tp)tp.innerHTML=topList(Object.values(H.board).map(b=>({n:b.n,s:b.s,v:b.p})).sort((a,b)=>b.v-a.v),5);
+  const pc=app.querySelector('#pcount');if(pc)pc.textContent=Object.keys(hostAll()).length;
+}
+function qrSVG(){try{const q=qrcode(0,'M');q.addData(JOIN_URL);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){return ''}}
+function settingsHTML(){
+  const pl=planFor(cfg.mins,cfg.secs,cfg.sm),bl=pl.len<120?pl.len+' sec':(pl.len/60)+' min';
+  return `<details class="set"><summary>Settings · ${cfg.mins} min presentation · ${cfg.ns} factions</summary>
+   <div class="lab">How long is the presentation?</div>
+   <div class="chips" id="c-mode"><button class="chip" aria-pressed="${cfg.mins===SHORT_MIN}" data-v="${SHORT_MIN}">Short · ${SHORT_MIN} min</button><button class="chip" aria-pressed="${cfg.mins===LONG_MIN}" data-v="${LONG_MIN}">Long · ${LONG_MIN} min</button></div>
+   <div class="slide-row"><input type="range" id="c-min" min="8" max="30" step="1" value="${cfg.mins}" aria-label="Presentation minutes"><output id="o-min">${cfg.mins} min</output></div>
+   <p class="mute" id="o-plan" style="font-size:13px;margin-top:6px">${planLine(pl,cfg.secs)}</p>
+   <div class="lab">Slides</div><div class="chips" id="c-sm"><button class="chip" aria-pressed="${cfg.sm!=='between'}" data-v="0">All at the start · 6 slides</button><button class="chip" aria-pressed="${cfg.sm==='between'}" data-v="1">Before each battle · longer</button></div>
+   <div class="lab">Factions</div><div class="chips" id="c-ns">${[2,3,4,5,6].map(v=>`<button class="chip" aria-pressed="${cfg.ns===v}" data-v="${v}">${v}</button>`).join('')}</div>
+   <div class="lab">Sections</div><div class="chips" id="c-sc">${[1,2,3].map(u=>`<button class="chip" aria-pressed="${cfg.secs.includes(u)}" data-v="${u}">${LESSONS[u].short}</button>`).join('')}</div></details>`;
+}
+function planLine(pl,secs){const bl=pl.len<120?pl.len+' sec':(pl.len%60?mmss(pl.len*1000):pl.len/60+' min');
+  return `${secs.length} ${secs.length===1?'battle':'battles'} of ${bl} · ${pl.total} questions (${secs.map(u=>pl.qn[u]).join(' / ')}) · about ${Math.round(1+pl.slides+secs.length*(pl.len/60+1))} min in all with slides and recaps`}
+function bindSettings(){
+  const redo=()=>{ls.set('sages-cfg4',cfg);newHost();send();renderHost();const d=app.querySelector('details.set');if(d)d.open=true};
+  const bind=(id,f)=>app.querySelectorAll('#'+id+' .chip').forEach(b=>b.onclick=()=>{f(+b.dataset.v);redo()});
+  bind('c-ns',v=>cfg.ns=v);bind('c-mode',v=>cfg.mins=v);bind('c-sm',v=>cfg.sm=v?'between':'first');
+  bind('c-sc',v=>{cfg.secs=cfg.secs.includes(v)?cfg.secs.filter(u=>u!==v):[...cfg.secs,v].sort();if(!cfg.secs.length)cfg.secs=[v]});
+  const r=app.querySelector('#c-min');if(r){
+    r.oninput=()=>{const m=+r.value;app.querySelector('#o-min').textContent=m+' min';app.querySelector('#o-plan').textContent=planLine(planFor(m,cfg.secs,cfg.sm),cfg.secs)};
+    r.onchange=()=>{cfg.mins=+r.value;redo()}}
+}
+function hardOf(stats,min){return Object.entries(stats).filter(([q,s])=>s[0]+s[1]>=min).map(([q,s])=>({q:+q,acc:s[0]/(s[0]+s[1]),n:s[0]+s[1]})).sort((a,b)=>a.acc-b.acc)}
+const hqHTML=h=>{const q=Q[h.q];return `<div class="box hq"><h3>${esc(SAGES[q.sage].name)} · ${Math.round(h.acc*100)}% of ${h.n} answers right</h3><p class="q">${esc(q.text)}</p><p class="a">${esc(q.opts[q.ans])}</p></div>`};
+function renderHost(){
+  document.body.dataset.mode='host';
+  const map=`<div class="map" id="hostmap">${mapSVG(H.own,H.caps,H.ns,'Territory map')}</div>`;
+  let body='';
+  if(H.ph==='lobby'){
+    const ps=Object.values(hostAll()),ch=choosing(),onSite=ps.length+ch.length;
+    body=`<div class="stage"><div class="lobby"><h1>Join the war</h1>
+      <div class="joinrow"><div class="qr">${qrSVG()}</div><div><ol class="steps3"><li>Scan the code with your phone camera</li><li>Type your name, then pick a faction or tap Random</li><li>Watch this screen: a quick review, then three battles</li></ol><div class="url">${esc(JOIN_URL.replace('https://',''))}</div><p class="mute" style="font-size:14px;margin-top:4px">Sign in to Claude on your phone first.</p></div></div>
+      <div class="onsite"><b>${onSite}</b> on the site <span>·</span> ${ps.length} joined${ch.length?` <span>·</span> ${ch.length} still choosing`:''}${ch.length?`<p class="mute">Anyone still choosing gets a random name or faction when you start, so nobody is left out.${ch.some(p=>p.n)?' Typing now: '+ch.filter(p=>p.n).map(p=>esc(p.n)).join(', ')+'.':''}</p>`:''}</div>
+      <div class="facs">${ST.slice(0,H.ns).map((s,k)=>{const m=ps.filter(p=>p.s===k);return `<div class="fac" style="--c:${s.hex}"><div class="hd"><span class="glyph cn">${s.cn}</span><b>${s.name}</b><span class="num">${m.length}</span></div><ul>${m.map(p=>`<li>${esc(p.n)}</li>`).join('')||'<li>Waiting for players</li>'}</ul></div>`}).join('')}</div></div>
+     <div class="rail">${map}<button class="btn acc wide" id="adv" ${onSite?'':'disabled'}>Start the slides<span class="k">Enter</span></button>${settingsHTML()}
+      <div style="display:flex;justify-content:space-between;gap:12px">${H.bots.length?'<button class="link" id="nobots">Remove demo players</button>':'<button class="link" id="bots">Add 12 demo players</button>'}<button class="link" id="back">Exit host mode</button></div></div></div>`;
+  } else if(H.ph==='slides'){
+    if(!H.dk)H.dk=buildDeck();const sl=H.dk[H.sl]||H.dk[0];
+    body=`<div class="deckwrap"><div class="frame"><div class="sd${sl.dark?' dk':''}">${sl.html}</div></div>
+      <div class="deckbar"><button class="btn line" id="sback" ${H.sl?'':'disabled'}>← Back</button><span class="count">${H.sl+1} / ${H.dk.length}</span><button class="btn acc" id="adv">${H.sl<H.dk.length-1?'Next':'Start Battle '+(H.si+1)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
+  } else if(H.ph==='war'){
+    body=`<div class="stage">${map}<div class="rail"><div class="box"><h3>Battle ${H.si+1} · ${esc(LESSONS[H.secs[H.si]].short)}</h3><div class="clock" id="clock">${mmss(H.endAt-Date.now())}</div><div class="burn"><b></b></div></div>
+      <div class="box"><div class="rows" id="stand"></div></div><div class="box"><h3>Battle reports</h3><ul class="list feed" id="feed"></ul></div><div class="box"><h3>Top players</h3><ol class="list" id="topm"></ol></div>
+      <button class="link" id="adv">End this battle early</button></div></div>`;
+  } else if(H.ph==='recap'){
+    const gained=Object.entries(H.board).map(([id,b])=>({n:b.n,s:b.s,v:b.p-(H.bstart[id]||0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+    const hard=hardOf(H.qstat[H.si]||{},2)[0],last=H.si+1>=H.secs.length;
+    body=`<div class="stage">${map}<div class="rail"><div class="box"><h2 style="font-size:30px;margin-bottom:4px">Battle ${H.si+1} results</h2><p class="lead">${last?'That was the final battle. Top player and winning faction are next.':leadLine(leaderOf(H.own))+' after '+(H.si+1)+' of '+H.secs.length+' battles.'}</p><div class="rows">${standingsHTML(true)}</div></div>
+      <div class="box"><h3>Best this battle</h3><ol class="list">${topList(gained,3)}</ol></div>${hard?hqHTML(hard):''}
+      <button class="btn acc wide" id="adv">${last?'Reveal the top player':H.sm==='between'?'Review for Battle '+(H.si+2):'Start Battle '+(H.si+2)+' · '+mmss(H.len)}<span class="k">Enter</span></button></div></div>`;
+  } else {
+    const w=ST[H.win],lead=Object.values(H.board).map(b=>({n:b.n,s:b.s,v:b.p,c:b.c,w:b.w})).sort((a,b)=>b.v-a.v),mvp=lead[0];
+    const all={};Object.values(H.qstat).forEach(qs=>Object.entries(qs).forEach(([q,s])=>{const a=all[q]||(all[q]=[0,0]);a[0]+=s[0];a[1]+=s[1]}));
+    const hard=hardOf(all,2).filter(h=>h.acc<.75).slice(0,4);
+    const mvpBox=mvp?`<div class="box mvp"><h3>Top player</h3><div class="mvpn">${esc(mvp.n)}</div><p class="mute">${ST[mvp.s].name} · ${mvp.v} points · ${mvp.c} right${mvp.c+mvp.w?' ('+Math.round(100*mvp.c/(mvp.c+mvp.w))+'%)':''}</p></div>`:'';
+    body=!H.rv?`<div class="stage">${map}<div class="rail">${mvpBox}<div class="box"><h3>Top players</h3><ol class="list">${topList(lead,5)}</ol></div>
+      <button class="btn acc wide" id="adv">Reveal the winning faction<span class="k">Enter</span></button></div></div>`
+    :`<div class="stage">${map}<div class="rail"><div class="winner" style="background:${w.hex}"><span class="glyph cn">${w.cn}</span><div><h1>${w.name} wins the Mandate of Heaven</h1><p>${count(H.own,H.win)} of ${TILES.length} provinces after ${H.secs.length} ${H.secs.length===1?'battle':'battles'}</p></div></div>
+      <div class="box"><div class="rows">${standingsHTML(false)}</div></div>${mvp?`<div class="box"><h3>Top player</h3><p style="font-size:18px"><b>${esc(mvp.n)}</b> <span class="mute">· ${ST[mvp.s].name} · ${mvp.v} points</span></p></div>`:''}
+      <button class="btn line wide" id="again">New game with the same players</button></div></div>
+      ${hard.length?`<h2 style="font-size:30px;margin:34px 0 0">Worth one more look</h2><div class="review">${hard.map(hqHTML).join('')}</div>`:''}`;
+  }
+  const setOpen=!!(app.querySelector('details.set')||{}).open;
+  app.innerHTML=`<div class="wrap">${hostBar()}${body}</div>`;
+  bindTop();{const d=app.querySelector('details.set');if(d&&setOpen)d.open=true}
+  if(H.ph==='lobby'){bindSettings();const b=app.querySelector('#bots');if(b)b.onclick=addBots;const nb=app.querySelector('#nobots');if(nb)nb.onclick=()=>{H.bots=[];renderHost()};
+    app.querySelector('#back').onclick=()=>{role=null;clearInterval(hostTimer);clearInterval(pulse);renderJoin()}}
+  if(H.ph==='war')updateWar(H.endAt-Date.now());
+  const ag=app.querySelector('#again');if(ag)ag.onclick=()=>{newHost();send();renderHost()};
+  const adv=app.querySelector('#adv');if(adv)adv.onclick=hostAdvance;
+  const sb=app.querySelector('#sback');if(sb)sb.onclick=()=>{if(H.sl>0){H.sl--;renderHost()}};
+}
+
+// ================= PLAYER =================
+const pres=()=>{if(!room||P.local||role==='host'||(window.MQ&&MQ.host))return;const j=!!P.joined;room.presence({id:P.id,j:j?1:0,n:j?P.n:(P.dn??P.n??''),s:j?P.s:(P.s>=0?P.s:-1),g:P.g,c:P.c,w:P.w,p:P.p,l:P.cur&&P.pick>=0?{q:P.cur.qi,k:P.pick===Q[P.cur.qi].ans?1:0,i:P.i}:null}).catch(()=>{})};
+let presT=null;const presSoon=()=>{clearTimeout(presT);presT=setTimeout(pres,700)};
+const saveP=()=>ls.set('sages-player',{id:P.id,n:P.n,s:P.s,g:P.g,c:P.c,w:P.w,p:P.p,i:P.i});
+function renderJoin(){
+  role=null;clearInterval(playTimer);document.body.dataset.mode='player';
+  const ns=P.hs?P.hs.ns:cfg.ns,r=Object.values(roster()).filter(p=>p.j);
+  const counts=ST.slice(0,ns).map((s,k)=>r.filter(p=>p.s===k&&p.id!==P.id).length);
+  if(P.s>=ns)P.s=-1;
+  const live=roomState!=='off';
+  app.innerHTML=`<div class="phone"><div class="pbody">
+   <div class="wordmark"><span class="glyph cn">命</span>Mandate of the Sages</div>
+   <div><h1>Join the war</h1><p class="mute" style="margin-top:8px;font-size:16px">After a quick review on the big screen come the battles. Every right answer on your phone takes a province for your faction on the big screen.</p></div>
+   ${live?`<form id="jf" class="pcard" style="display:grid;gap:18px"><div class="field"><label for="nick">Your name</label><input id="nick" maxlength="18" autocomplete="off" autocapitalize="words" value="${esc(P.dn??P.n)}" placeholder="First name"></div>
+     <div class="field"><label>Pick a faction</label>
+     <div class="pick">${ST.slice(0,ns).map((s,k)=>`<button type="button" style="--c:${s.hex}" aria-pressed="${P.s===k}" data-k="${k}"><span class="cn">${s.cn}</span><span><b>${s.name}</b><small data-cnt="${k}">${counts[k]} ${counts[k]===1?'player':'players'}</small></span></button>`).join('')}
+      <button type="button" class="rand" aria-pressed="${P.s===-2}" data-k="-2"><b style="font-family:Archivo">Random faction</b><small class="mute">puts you where players are needed</small></button></div></div>
+     <button class="btn acc wide" type="submit">Join the war</button></form>`
+   :`<div class="pcard"><b>The live game isn't available here.</b><p class="mute" style="margin-top:6px;font-size:15px">Everyone needs to be signed in to Claude and invited to this page. You can still practice on your own.</p></div>`}
+   <div class="foot"><button class="link" id="prac">Practice on my own</button><button class="link" id="host">Host on this screen</button></div>
+  </div></div>`;
+  bindTop();
+  const f=app.querySelector('#jf');
+  if(f){app.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{P.s=+b.dataset.k;app.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));presSoon()});
+    app.querySelector('#nick').oninput=e=>{P.dn=e.target.value.trim().slice(0,18);presSoon()};
+    pres();
+    f.onsubmit=e=>{e.preventDefault();const n=app.querySelector('#nick').value.trim().slice(0,18);if(!n){app.querySelector('#nick').focus();return}
+      if(P.s===-1){app.querySelector('.pick').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240});return}
+      if(P.s<0){const min=Math.min(...counts);const o=counts.map((c,k)=>c===min?k:-1).filter(k=>k>=0);P.s=o[Math.floor(Math.random()*o.length)]}
+      P.n=n;P.joined=true;P.local=false;role='player';saveP();pres();
+      if(P.hs)apply(P.hs,true);else renderPlayer()}}
+  app.querySelector('#host').onclick=()=>{role='host';newHost();send();renderHost();hostLoop()};
+  app.querySelector('#prac').onclick=()=>{role='player';P.local=true;P.joined=true;if(P.s<0)P.s=1;P.n=P.n||'You';
+    P.hs=null;P.g=null;apply({v:3,g:'solo'+Date.now(),ph:'war',ns:4,secs:cfg.secs.slice(),si:0,rem:60000,len:60000,qn:planFor(cfg.mins,cfg.secs,cfg.sm).qn,own:'',tm:[],top:[],win:-1},true)};
+}
+function startBattle(d){
+  P.bk=d.g+':'+d.si;
+  if(P.g!==d.g){const sv=ls.get('sages-player');if(sv&&sv.g===d.g){P.c=sv.c|0;P.w=sv.w|0;P.p=sv.p|0;P.i=sv.i|0}else{P.c=P.w=P.p=P.i=0}P.g=d.g;P.missed=[]}
+  P.bc=P.bw=P.bp=0;P.streak=0;P.deck=shuffle(deckOf(d,d.secs[d.si]));P.di=0;P.endAt=Date.now()+d.rem;sGong();nextQ();
+  clearInterval(playTimer);playTimer=setInterval(playTick,200);
+}
+function playTick(){
+  const left=P.endAt-Date.now(),c=app.querySelector('#pclock'),nb=app.querySelector('#nxt');
+  if(c)c.textContent=mmss(left);
+  if(nb){if(Date.now()>=P.lockUntil){if(nb.disabled){nb.disabled=false;nb.textContent='Next question'}}else nb.textContent=`Next in ${Math.ceil((P.lockUntil-Date.now())/1000)}s`}
+  if(left<=0){clearInterval(playTimer);if(P.local)localAdvance();else renderPlayer()}
+}
+function nextQ(){if(!P.deck.length)return;const qi=P.deck[P.di%P.deck.length];P.di++;if(P.di%P.deck.length===0)P.deck=shuffle(P.deck);P.cur={qi,ord:shuffle(Q[qi].opts.map((o,i)=>i))};P.pick=-1;renderPlayer()}
+function pickAns(oi){
+  if(P.pick>=0||Date.now()>P.endAt)return;const q=Q[P.cur.qi];P.pick=oi;P.i++;
+  if(oi===q.ans){P.c++;P.bc++;P.streak++;const g=100+Math.min(100,20*(P.streak-1));P.p+=g;P.bp+=g;P.lockUntil=Date.now()+700;sGood()}
+  else{P.w++;P.bw++;P.streak=0;P.lockUntil=Date.now()+1500;P.missed.push(P.cur.qi);sBad()}
+  saveP();pres();renderPlayer();
+}
+function localAdvance(){
+  const d=Object.assign({},P.hs);
+  if(d.ph==='war'){d.ph='recap'}
+  else if(d.ph==='recap'){if(d.si+1<d.secs.length){d.si++;d.ph='war';d.rem=d.len}else d.ph='end'}
+  apply(d,true);
+}
+function apply(d,force){
+  const prev=P.hs;P.hs=d;
+  if(!P.joined&&!P.local&&d.ph!=='lobby'&&d.as&&Array.isArray(d.as[P.id])){const [n,k]=d.as[P.id];
+    if(typeof n==='string'&&Number.isInteger(k)&&k>=0&&k<d.ns){P.n=n.slice(0,18);P.s=k;P.joined=true;role='player';saveP();pres();force=true}}
+  if(!P.joined){if((!prev||prev.ns!==d.ns)&&!app.querySelector('#nick:focus'))renderJoin();return}
+  if(P.s>=d.ns){P.joined=false;P.s=-1;renderJoin();return}
+  if(d.ph==='war'){if(P.bk!==d.g+':'+d.si)startBattle(d);else P.endAt=Math.min(P.endAt,Date.now()+d.rem+500);if(!prev||prev.ph!=='war')renderPlayer();return}
+  if(force||!prev||prev.ph!==d.ph||prev.si!==d.si||prev.rv!==d.rv){clearInterval(playTimer);if((d.ph==='end'||d.ph==='recap')&&!(prev&&prev.ph===d.ph&&prev.si===d.si))sGong();if(d.ph==='lobby'&&P.g!==d.g){P.c=P.w=P.p=P.i=0;P.g=null}renderPlayer()}
+}
+function renderPlayer(){
+  document.body.dataset.mode='player';
+  const d=P.hs,st=ST[P.s]||ST[0];
+  const myTiles=d&&d.tm&&d.tm[P.s]?d.tm[P.s][0]:null;
+  const page=(right,inner)=>{app.innerHTML=`<div class="phone">${band(right)}<div class="pbody">${inner}</div></div>`;bindTop()};
+  const tilesStat=myTiles!=null?`<div class="stat"><b>${myTiles}</b><span>provinces</span></div>`:'';
+  if(!d||d.ph==='lobby'){
+    const mates=Object.values(roster()).filter(p=>p.j&&p.s===P.s).length;
+    page('',`<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">You're with ${st.name}</div>
+      <p class="mute" style="margin-top:8px">${mates} ${mates===1?'player':'players'} in your faction so far.<br>Watch the big screen. The review starts soon.</p></div>
+      <div class="foot"><button class="link" id="chg">Change name or faction</button></div>`);
+    app.querySelector('#chg').onclick=()=>{P.joined=false;renderJoin()};return}
+  if(d.ph==='slides'){
+    page(tilesStat,`<div class="pcard center"><div class="waitglyph cn" style="--c:${st.hex}">${st.cn}</div><div class="big">Eyes on the big screen</div>
+      <p class="mute" style="margin-top:8px">Quick review first. Battle ${d.si+1} starts on your phone right after the slides.</p></div>`);return}
+  if(d.ph==='war'){
+    const clock=`<div class="stat"><b id="pclock">${mmss(P.endAt-Date.now())}</b><span>${P.p} pts${P.streak>1?' · '+P.streak+' streak':''}</span></div>`;
+    if(Date.now()>P.endAt||!P.cur){
+      page(clock,`<div class="pcard center"><div class="big">Battle over</div><p class="mute" style="margin:8px 0 14px">Look up: the map shows who won ground.</p><div class="stats"><div><b>${P.bc}</b><span>right</span></div><div><b>${P.bw}</b><span>wrong</span></div><div><b>${P.bp}</b><span>points</span></div></div></div>`);return}
+    const q=Q[P.cur.qi],sg=SAGES[q.sage],done=P.pick>=0,ok=done&&P.pick===q.ans;
+    page(clock,`<div class="pcard"><div class="qmeta"><span class="glyph cn">${sg.cn}</span>${esc(sg.name)} · Battle ${d.si+1}</div>
+      <div class="q">${esc(q.text)}</div>
+      <div class="opts">${P.cur.ord.map((oi,pos)=>{let cls='opt';if(done){cls+=oi===q.ans?' right':oi===P.pick?' wrong':' dim'}return `<button class="${cls}" data-o="${oi}" ${done?'disabled':''}><span class="l">${'ABCD'[pos]}</span><span>${esc(q.opts[oi])}</span></button>`}).join('')}</div>
+      ${done?`<div class="verdict ${ok?'good':'badv'}"><b>${ok?`+1 province for ${st.name}`:`${st.name} loses a province`}</b></div>`:''}</div>
+      ${done?`<button class="btn wide" id="nxt" ${Date.now()<P.lockUntil?'disabled':''}>Next question</button>`:''}`);
+    app.querySelectorAll('button.opt').forEach(b=>b.onclick=()=>pickAns(+b.dataset.o));
+    const nb=app.querySelector('#nxt');if(nb)nb.onclick=()=>{if(Date.now()>=P.lockUntil)nextQ()};return}
+  if(d.ph==='recap'){
+    const dl=d.tm&&d.tm[P.s]?d.tm[P.s][1]:null;
+    page(tilesStat,`<div class="pcard"><div class="big">Battle ${d.si+1} results</div>
+      ${dl!=null?`<p style="font-size:17px;margin:8px 0 0">${st.name} ${dl>=0?'gained':'lost'} <b class="${dl>=0?'up':'dn'}">${Math.abs(dl)}</b> ${Math.abs(dl)===1?'province':'provinces'} and now holds ${myTiles}.</p>`:''}
+      ${!P.local&&d.tm&&d.tm.length&&d.si+1<d.secs.length?`<p class="mute" style="margin-top:8px">${(()=>{const m=Math.max(...d.tm.map(t=>t[0])),ks=d.tm.map((t,k)=>t[0]===m?k:-1).filter(k=>k>=0);return ks.length===1?(ks[0]===P.s?'Your faction is in the lead.':ST[ks[0]].name+' is in the lead.'):'Tied for the lead: '+ks.map(k=>ST[k].name).join(' and ')+'.'})()}</p>`:''}
+      <div class="stats" style="margin-top:16px"><div><b>${P.bc}</b><span>right</span></div><div><b>${P.bw}</b><span>wrong</span></div><div><b>+${P.bp}</b><span>points</span></div></div></div>
+      ${P.local?`<button class="btn acc wide" id="ladv">${d.si+1<d.secs.length?'Start Battle '+(d.si+2):'See results'}</button>`:'<p class="mute center" style="font-size:14px">Look up for the hardest question of the round.</p>'}`);
+    const la=app.querySelector('#ladv');if(la)la.onclick=localAdvance;return}
+  const w=!P.local&&d.rv?ST[d.win]:null;
+  page(tilesStat,`<div class="pcard center">${w?`<div class="waitglyph cn" style="--c:${w.hex}">${w.cn}</div><div class="big">${w.name} wins</div><p class="mute" style="margin-top:6px">${d.win===P.s?'Your faction won the realm.':`${st.name} finished with ${myTiles} ${myTiles===1?'province':'provinces'}.`}</p>`:(P.local?'<div class="big">Practice complete</div>':'<div class="big">Final scores are in</div><p class="mute" style="margin-top:6px">Look up: top player first, then the winning faction.</p>')}
+     <div class="stats" style="margin-top:16px"><div><b>${P.c}</b><span>right</span></div><div><b>${P.w}</b><span>wrong</span></div><div><b>${P.p}</b><span>points</span></div></div>
+     ${d.top&&d.top.length?`<ol class="list" style="margin-top:18px;text-align:left">${d.top.map((x,i)=>`<li><span class="rk">${i+1}</span><span class="dot" style="background:${(ST[x[2]]||ST[0]).hex}"></span>${esc(x[0])}<span class="v">${+x[1]||0}</span></li>`).join('')}</ol>`:''}</div>
+     ${P.local?'<button class="btn wide" id="re">Done</button>':''}
+     ${P.missed.length?`<div class="big" style="font-size:22px;margin-top:8px">Review what you missed</div><div class="rev">${[...new Set(P.missed)].map(qi=>{const q=Q[qi];return `<div class="pcard"><div class="w">${esc(SAGES[q.sage].name)}</div><div class="q2">${esc(q.text)}</div><div class="a">${esc(q.opts[q.ans])}</div></div>`}).join('')}</div>`:''}`);
+  const re=app.querySelector('#re');if(re)re.onclick=()=>{P.local=false;P.joined=false;P.hs=null;P.g=null;renderJoin()};
+}
+function onState(m){
+  if(role==='host'||P.local)return;
+  const d=m&&m.data;if(!d||d.v!==3||typeof d.own!=='string'||!Array.isArray(d.secs)||!Array.isArray(d.tm))return;
+  apply(d,false);
+}
+
+// ================= boot =================
+function boot(){
+  renderJoin();
+  if(!window.claude||!window.claude.use){roomState='off';renderJoin();return}
+  const watchdog=setTimeout(()=>{if(roomState==='connecting'){roomState='off';if(!role)renderJoin()}},10000);
+  claude.use('user').then(async u=>{try{canHost=!!(u&&await u.canEdit())}catch(e){}}).catch(()=>{});
+  claude.use('room').then(r=>{clearTimeout(watchdog);
+    if(!r){roomState='off';if(!role)renderJoin();return}
+    room=r;roomState='on';if(P.joined&&!P.local)pres();
+    room.on('state',onState,()=>{roomState='off';if(!role)renderJoin()});
+    room.onPeers(ch=>{
+      if(role==='host'&&H){if(ch.joined.length)send();if(H.ph==='lobby')renderHost();else{const pc=app.querySelector('#pcount');if(pc)pc.textContent=Object.keys(hostAll()).length}}
+      else if(!role&&!P.joined){const r=Object.values(roster()).filter(p=>p.j&&p.id!==P.id);app.querySelectorAll('[data-cnt]').forEach(el=>{const n=r.filter(p=>p.s===+el.dataset.cnt).length;el.textContent=n+(n===1?' player':' players')})}
+      else if(role==='player'&&(!P.hs||P.hs.ph==='lobby'))renderPlayer();
+    },()=>{});
+    if(!role)renderJoin();
+  }).catch(()=>{roomState='off';if(!role)renderJoin()});
+}
+document.addEventListener('keydown',e=>{
+  if(role!=='host'||!H||e.metaKey||e.ctrlKey||e.altKey||/INPUT|BUTTON/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'&&H.ph==='slides'&&H.sl>0){e.preventDefault();H.sl--;renderHost();return}
+  if((e.key==='Enter'||e.key==='ArrowRight')&&H.ph!=='war'&&H.ph!=='end'){const a=app.querySelector('#adv');if(a&&!a.disabled){e.preventDefault();hostAdvance()}}
+});
+boot();
+}
+</script>

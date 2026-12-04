@@ -1,7 +1,7 @@
 # Builds the public site (index.html) from the artifact version of the game.
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', '..', 'mandate-of-the-sages.html')
+SRC = os.path.join(HERE, '..', 'src', 'mandate-of-the-sages.html')
 OUT = os.path.join(HERE, '..', 'index.html')
 s = open(SRC).read()
 shim = open(os.path.join(HERE, 'shim.js')).read()
